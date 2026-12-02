@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="314" viewBox="0 0 720 314" role="img">
+  <defs>
+    <marker id="yb-a" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#176779"/>
+    </marker>
+    <marker id="yb-r" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#b44032"/>
+    </marker>
+  </defs>
+  <rect width="720" height="314" fill="#ffffff"/>
+
+  <!-- R5 (Top External) -->
+  <rect x="296" y="12" width="128" height="44" rx="6" fill="#f7f5ee" stroke="#9b8348" stroke-width="1.5"/>
+  <text x="360" y="31" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13.5" font-weight="700" fill="#20323b">R5（模拟外网）</text>
+  <text x="360" y="48" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="10.5" fill="#6b5827">10.0.0.1/24</text>
+
+  <!-- Link R5 <-> R3 -->
+  <line x1="360" y1="56" x2="360" y2="96" stroke="#20323b" stroke-width="2"/>
+  <text x="370" y="70" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.2" font-weight="700" fill="#8f2d21">GE0/0/3 (实操连线口)</text>
+  <text x="370" y="90" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.2" fill="#176779">GE0/0/1 · 10.0.0.254/24</text>
+  <rect x="172" y="64" width="174" height="22" rx="4" fill="#f7f5ee" stroke="#9b8348"/>
+  <text x="259" y="79" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.8" font-weight="700" fill="#6b5827">外网段：10.0.0.0/24</text>
+
+  <!-- R3 (Exit) -->
+  <rect x="296" y="96" width="128" height="44" rx="6" fill="#edf4f5" stroke="#176779" stroke-width="1.5"/>
+  <text x="360" y="115" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13.5" font-weight="700" fill="#176779">R3（出口）</text>
+  <text x="360" y="132" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#51626c">回程 1.0 / 3.0 → .5.1</text>
+
+  <!-- Link R3 <-> R2 -->
+  <line x1="360" y1="140" x2="360" y2="180" stroke="#20323b" stroke-width="2"/>
+  <text x="370" y="153" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.2" fill="#176779">GE0/0/0 · 192.168.5.2/24</text>
+  <text x="370" y="174" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.2" fill="#176779">GE0/0/2 · 192.168.5.1/24</text>
+  <rect x="172" y="148" width="174" height="22" rx="4" fill="#edf4f5" stroke="#94b2ba"/>
+  <text x="259" y="163" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.8" font-weight="700" fill="#176779">出口段：192.168.5.0/24</text>
+
+  <!-- R2 (Center Hub) -->
+  <rect x="286" y="180" width="148" height="48" rx="7" fill="#e6f2ef" stroke="#176779" stroke-width="1.8"/>
+  <text x="360" y="200" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="700" fill="#176779">R2（中心枢纽）</text>
+  <text x="360" y="218" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#20323b">三条明细：1.0 / 3.0 / 10.0</text>
+
+  <!-- Link R2 <-> R1 (Left branch) -->
+  <line x1="286" y1="204" x2="156" y2="204" stroke="#20323b" stroke-width="2"/>
+  <text x="254" y="196" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10" font-weight="700" fill="#20323b">G0/0/0</text>
+  <text x="254" y="218" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#176779">.2.2/24</text>
+  <text x="188" y="196" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10" font-weight="700" fill="#20323b">G0/0/1</text>
+  <text x="188" y="218" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#176779">.2.1/24</text>
+
+  <!-- Link R2 <-> R4 (Right branch) -->
+  <line x1="434" y1="204" x2="564" y2="204" stroke="#20323b" stroke-width="2"/>
+  <text x="466" y="196" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10" font-weight="700" fill="#20323b">G0/0/1</text>
+  <text x="466" y="218" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#176779">.4.1/24</text>
+  <text x="532" y="196" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10" font-weight="700" fill="#8f2d21">G0/0/0</text>
+  <text x="532" y="218" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#8f2d21">.4.2/24</text>
+
+  <!-- R1 (Left Branch) -->
+  <rect x="24" y="180" width="132" height="48" rx="6" fill="#edf4f5" stroke="#176779" stroke-width="1.5"/>
+  <text x="90" y="200" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13.5" font-weight="700" fill="#20323b">R1（左分支）</text>
+  <text x="90" y="218" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.2" fill="#176779">默认 0/0 → .2.2</text>
+
+  <!-- R4 (Right Branch) -->
+  <rect x="564" y="180" width="132" height="48" rx="6" fill="#edf4f5" stroke="#176779" stroke-width="1.5"/>
+  <text x="630" y="200" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13.5" font-weight="700" fill="#20323b">R4（右分支）</text>
+  <text x="630" y="218" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.2" fill="#176779">默认 0/0 → .4.1</text>
+
+  <!-- Link R1 <-> PC1 -->
+  <line x1="90" y1="228" x2="90" y2="262" stroke="#20323b" stroke-width="2"/>
+  <text x="98" y="248" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.2" fill="#176779">G0/0/0 · .1.254/24</text>
+
+  <!-- PC1 -->
+  <rect x="18" y="262" width="188" height="42" rx="5" fill="#f8fafb" stroke="#94b2ba" stroke-width="1.4"/>
+  <text x="112" y="280" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" font-weight="700" fill="#20323b">PC1（192.168.1.0/24）</text>
+  <text x="112" y="297" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="10.2" fill="#51626c">IP .1.1 · GW .1.254</text>
+
+  <!-- Link R4 <-> PC2 -->
+  <line x1="630" y1="228" x2="630" y2="262" stroke="#20323b" stroke-width="2"/>
+  <text x="620" y="248" text-anchor="end" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.2" fill="#8f2d21">G0/0/1 · .3.254/24</text>
+
+  <!-- PC2 -->
+  <rect x="514" y="262" width="188" height="42" rx="5" fill="#f8fafb" stroke="#94b2ba" stroke-width="1.4"/>
+  <text x="608" y="280" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" font-weight="700" fill="#20323b">PC2（192.168.3.0/24）</text>
+  <text x="608" y="297" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="10.2" fill="#51626c">IP .3.1 · GW .3.254</text>
+
+  <!-- Bottom center callout note -->
+  <rect x="216" y="262" width="288" height="42" rx="5" fill="#f4f8f9" stroke="#94b2ba"/>
+  <text x="360" y="280" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.4" font-weight="700" fill="#176779">互联段：左 192.168.2.0/24 · 右 192.168.4.0/24</text>
+  <text x="360" y="296" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.2" fill="#51626c">边缘 R1 / R4 / R5 走默认路由，R2 / R3 配明细路由</text>
+</svg>

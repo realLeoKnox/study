@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="248" viewBox="0 0 720 248" role="img">
+  <defs>
+    <marker id="ts-a" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#176779"/>
+    </marker>
+    <marker id="ts-r" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#b44032"/>
+    </marker>
+  </defs>
+  <rect width="720" height="248" fill="#ffffff"/>
+
+  <!-- Left Case: R5 Wrong Interface -->
+  <rect x="14" y="10" width="338" height="228" rx="6" fill="#f8fafb" stroke="#176779" stroke-width="1.5"/>
+  <text x="183" y="32" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#176779">现场排错 1：R5 路由不进表（物理错口）</text>
+  <line x1="26" y1="42" x2="340" y2="42" stroke="#c8d7dc"/>
+
+  <rect x="28" y="52" width="310" height="40" rx="4" fill="#fdf2f0" stroke="#b44032" stroke-dasharray="4 3"/>
+  <text x="38" y="69" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="700" fill="#8f2d21">① 现象：R5 仅 2 条 127.0 环回，10.0 与 0/0 消失</text>
+  <text x="38" y="85" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.8" fill="#51626c">对端 R3 的 GE0/0/1 已 UP，说明线插在 R5 别的口</text>
+
+  <path d="M183 92 L183 108" fill="none" stroke="#176779" stroke-width="1.6" marker-end="url(#ts-a)"/>
+
+  <rect x="28" y="110" width="310" height="46" rx="4" fill="#edf4f5" stroke="#94b2ba"/>
+  <text x="38" y="128" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="700" fill="#20323b">② 定位：display ip interface brief 实拍</text>
+  <text x="38" y="146" font-family="SF Mono, Menlo, monospace" font-size="10.2" fill="#176779">GE0/0/0: 10.0.0.1 down │ GE0/0/3: unassigned up</text>
+
+  <path d="M183 156 L183 172" fill="none" stroke="#176779" stroke-width="1.6" marker-end="url(#ts-a)"/>
+
+  <rect x="28" y="174" width="310" height="50" rx="4" fill="#e6f2ef" stroke="#176779"/>
+  <text x="38" y="193" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="700" fill="#176779">③ 修复：清空 G0/0/0，将 10.0.0.1/24 迁至 G0/0/3</text>
+  <text x="38" y="211" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#20323b">复查结果：5 条路由全进表（10.0 直连 + 0/0 静态）</text>
+
+  <!-- Right Case: PC1 Host Unreachable -->
+  <rect x="368" y="10" width="338" height="228" rx="6" fill="#f8fafb" stroke="#176779" stroke-width="1.5"/>
+  <text x="537" y="32" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#176779">现场排错 2：PC1 报本机目标不可达</text>
+  <line x1="380" y1="42" x2="694" y2="42" stroke="#c8d7dc"/>
+
+  <rect x="382" y="52" width="310" height="44" rx="4" fill="#fdf2f0" stroke="#b44032" stroke-dasharray="4 3"/>
+  <text x="392" y="69" font-family="SF Mono, Menlo, monospace" font-size="10.2" font-weight="700" fill="#8f2d21">PC&gt; ping 192.168.3.1</text>
+  <text x="392" y="86" font-family="SF Mono, Menlo, monospace" font-size="10.2" font-weight="700" fill="#8f2d21">From 192.168.1.1: Destination host unreachable</text>
+
+  <path d="M537 96 L537 112" fill="none" stroke="#b44032" stroke-width="1.6" marker-end="url(#ts-r)"/>
+
+  <rect x="382" y="114" width="310" height="50" rx="4" fill="#edf4f5" stroke="#94b2ba"/>
+  <text x="392" y="132" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="700" fill="#20323b">② 秒判关键：看「From 谁」报错！</text>
+  <text x="392" y="150" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.8" fill="#51626c">是 PC1 自己（.1.1）报的，包压根没发出给 R1</text>
+
+  <path d="M537 164 L537 178" fill="none" stroke="#176779" stroke-width="1.6" marker-end="url(#ts-a)"/>
+
+  <rect x="382" y="180" width="310" height="44" rx="4" fill="#e6f2ef" stroke="#176779"/>
+  <text x="392" y="198" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.8" font-weight="700" fill="#176779">③ 对策：填网关并点「应用」+ ipconfig 复核</text>
+  <text x="392" y="214" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#20323b">PC1 GW=.1.254，PC2 GW=.3.254（补测结果待截图）</text>
+</svg>
