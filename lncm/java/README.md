@@ -23,6 +23,7 @@
 | 17 | [运行时多态与抽象类](class17/class17.md) | [PDF](class17/Java入门笔记-第十七课.pdf) |
 | 18 | [泛型与通配符](class18/class18.md) | [PDF](class18/Java入门笔记-第十八课.pdf) |
 | 19 | [Java 接口与抽象类辨析](class19/class19.md) | [PDF](class19/Java入门笔记-第十九课.pdf) |
+| 20 | [接口多态复习、随堂测验解析与阶段总复习](class20/class20.md) | [PDF](class20/Java入门笔记-第二十课.pdf) |
 
 ## 说明
 
