@@ -24,6 +24,8 @@
 | 18 | [泛型与通配符](class18/class18.md) | [PDF](class18/Java入门笔记-第十八课.pdf) |
 | 19 | [Java 接口与抽象类辨析](class19/class19.md) | [PDF](class19/Java入门笔记-第十九课.pdf) |
 | 20 | [接口多态复习、随堂测验解析与阶段总复习](class20/class20.md) | [PDF](class20/Java入门笔记-第二十课.pdf) |
+| 21 | [接口设计原则、多实现与功能扩展](class21/class21.md) | [PDF](class21/Java入门笔记-第二十一课.pdf) |
+| 22 | [Lambda 表达式、方法引用与枚举](class22/class22.md) | [PDF](class22/Java入门笔记-第二十二课.pdf) |
 
 ## 说明
 
