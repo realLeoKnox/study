@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="252" viewBox="0 0 720 252" role="img">
+  <defs>
+    <marker id="ws-a" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#176779"/>
+    </marker>
+    <marker id="ws-r" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#b44032"/>
+    </marker>
+  </defs>
+  <rect width="720" height="252" fill="#ffffff"/>
+
+  <!-- Two Endpoints in Domain B -->
+  <rect x="28" y="12" width="218" height="40" rx="5" fill="#edf4f5" stroke="#176779" stroke-width="1.5"/>
+  <text x="137" y="29" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" font-weight="700" fill="#176779">R1 GE0/0/1（192.168.2.254）</text>
+  <text x="137" y="45" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="10" fill="#51626c">MAC: 54:89:98:fb:55:d9</text>
+
+  <rect x="474" y="12" width="218" height="40" rx="5" fill="#f7f5ee" stroke="#9b8348" stroke-width="1.5"/>
+  <text x="583" y="29" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" font-weight="700" fill="#6b5827">PC3（192.168.2.1）</text>
+  <text x="583" y="45" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="10" fill="#51626c">MAC: 54:89:98:d3:46:b2</text>
+
+  <!-- Lifelines -->
+  <line x1="137" y1="52" x2="137" y2="226" stroke="#b6c8cd" stroke-dasharray="4 4"/>
+  <line x1="583" y1="52" x2="583" y2="226" stroke="#c5b48a" stroke-dasharray="4 4"/>
+
+  <!-- No.13 -->
+  <path d="M139 76 L579 76" fill="none" stroke="#176779" stroke-width="1.8" marker-end="url(#ws-a)"/>
+  <text x="360" y="69" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="700" fill="#176779">No.13 (24.757s)：ICMP Request 1.1 → 2.1（seq=1, ttl=127）</text>
+  <rect x="592" y="64" width="114" height="22" rx="3" fill="#fdf2f0" stroke="#b44032"/>
+  <text x="649" y="79" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.2" font-weight="700" fill="#8f2d21">无网关 MAC 超时</text>
+
+  <!-- No.14 -->
+  <path d="M581 112 L141 112" fill="none" stroke="#b44032" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#ws-r)"/>
+  <text x="360" y="105" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="700" fill="#8f2d21">No.14 (24.757s)：ARP 广播 Who has 192.168.2.254? Tell 192.168.2.1</text>
+
+  <!-- No.15 -->
+  <path d="M139 148 L579 148" fill="none" stroke="#176779" stroke-width="1.9" marker-end="url(#ws-a)"/>
+  <text x="360" y="141" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="700" fill="#176779">No.15 (25.771s)：ARP 单播 Reply — .2.254 is at 54:89:98:fb:55:d9</text>
+
+  <!-- No.17 -->
+  <path d="M139 184 L579 184" fill="none" stroke="#176779" stroke-width="1.8" marker-end="url(#ws-a)"/>
+  <text x="360" y="177" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#20323b">No.17 (26.754s)：ICMP Request 1.1 → 2.1（seq=2, ttl=127）</text>
+
+  <!-- No.18 -->
+  <path d="M581 214 L141 214" fill="none" stroke="#176779" stroke-width="1.8" marker-end="url(#ws-a)"/>
+  <text x="360" y="207" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="700" fill="#176779">No.18 (26.754s)：ICMP Reply 2.1 → 1.1（seq=2, ttl=128，互通成功）</text>
+
+  <text x="360" y="242" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#64727c">实拍注：No.13 经 R1 转发故 ttl=127；No.18 为 PC3 刚发出故 ttl=128；实证“首次 Ping 第一包常超时”</text>
+</svg>

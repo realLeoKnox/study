@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="244" viewBox="0 0 720 244" role="img">
+  <defs>
+    <marker id="ar-a" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#176779"/>
+    </marker>
+  </defs>
+  <rect width="720" height="244" fill="#ffffff"/>
+
+  <!-- 4 Step Cards -->
+  <rect x="14" y="14" width="154" height="128" rx="6" fill="#edf4f5" stroke="#176779" stroke-width="1.4"/>
+  <rect x="24" y="24" width="22" height="20" rx="4" fill="#176779"/>
+  <text x="35" y="38" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="700" fill="#ffffff">1</text>
+  <text x="54" y="39" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#20323b">查缓存表</text>
+  <text x="24" y="64" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#20323b">先查目标 IP 对应</text>
+  <text x="24" y="80" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#20323b">MAC；命中即直接</text>
+  <text x="24" y="96" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#20323b">封装，不再发请求</text>
+  <rect x="24" y="110" width="134" height="22" rx="3" fill="#ffffff" stroke="#94b2ba"/>
+  <text x="91" y="125" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="10.2" fill="#176779">PC: arp -a</text>
+
+  <path d="M168 78 L190 78" fill="none" stroke="#176779" stroke-width="1.8" marker-end="url(#ar-a)"/>
+
+  <rect x="194" y="14" width="154" height="128" rx="6" fill="#fdf2f0" stroke="#b44032" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <rect x="204" y="24" width="22" height="20" rx="4" fill="#b44032"/>
+  <text x="215" y="38" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="700" fill="#ffffff">2</text>
+  <text x="234" y="39" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#8f2d21">广播请求</text>
+  <text x="204" y="64" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#20323b">未命中则全网广播</text>
+  <text x="204" y="80" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#20323b">外层目的 MAC 全 F</text>
+  <text x="204" y="96" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#20323b">内层目标 MAC 全 0</text>
+  <rect x="204" y="110" width="134" height="22" rx="3" fill="#ffffff" stroke="#b44032"/>
+  <text x="271" y="125" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="9.6" fill="#8f2d21">FF-FF-FF-FF-FF-FF</text>
+
+  <path d="M348 78 L370 78" fill="none" stroke="#176779" stroke-width="1.8" marker-end="url(#ar-a)"/>
+
+  <rect x="374" y="14" width="154" height="128" rx="6" fill="#edf4f5" stroke="#176779" stroke-width="1.4"/>
+  <rect x="384" y="24" width="22" height="20" rx="4" fill="#176779"/>
+  <text x="395" y="38" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="700" fill="#ffffff">3</text>
+  <text x="414" y="39" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#20323b">单播应答</text>
+  <text x="384" y="64" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#20323b">仅 IP 相符者回应</text>
+  <text x="384" y="80" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#20323b">其余主机直接丢弃</text>
+  <text x="384" y="96" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#20323b">按请求源 MAC 单播</text>
+  <rect x="384" y="110" width="134" height="22" rx="3" fill="#ffffff" stroke="#94b2ba"/>
+  <text x="451" y="125" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="10.2" fill="#176779">Opcode = 2 (Reply)</text>
+
+  <path d="M528 78 L550 78" fill="none" stroke="#176779" stroke-width="1.8" marker-end="url(#ar-a)"/>
+
+  <rect x="554" y="14" width="152" height="128" rx="6" fill="#e6f2ef" stroke="#176779" stroke-width="1.5"/>
+  <rect x="564" y="24" width="22" height="20" rx="4" fill="#176779"/>
+  <text x="575" y="38" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="700" fill="#ffffff">4</text>
+  <text x="594" y="39" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#176779">缓存封装</text>
+  <text x="564" y="64" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#20323b">IP–MAC 写入缓存</text>
+  <text x="564" y="80" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#20323b">封装数据帧并发送</text>
+  <text x="564" y="96" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#20323b">动态表项会定时老化</text>
+  <rect x="564" y="110" width="132" height="22" rx="3" fill="#ffffff" stroke="#176779"/>
+  <text x="630" y="125" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="10.2" fill="#176779">aging timer</text>
+
+  <!-- Bottom 3 Key Takeaways -->
+  <rect x="14" y="158" width="218" height="36" rx="5" fill="#f4f8f9" stroke="#94b2ba"/>
+  <text x="123" y="180" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="700" fill="#20323b">请求用广播，应答用单播</text>
+
+  <rect x="246" y="158" width="218" height="36" rx="5" fill="#f4f8f9" stroke="#94b2ba"/>
+  <text x="355" y="180" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="700" fill="#20323b">一次询问，多次查表复用</text>
+
+  <rect x="478" y="158" width="228" height="36" rx="5" fill="#176779"/>
+  <text x="592" y="180" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="700" fill="#ffffff">首次 Ping 第一包常超时，正常</text>
+
+  <text x="360" y="222" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.2" fill="#51626c">原因：第 1 个 ICMP 包触发 ARP 请求-应答，若尚未取回 MAC 即超时；第 2–5 包命中缓存后立即全通</text>
+</svg>

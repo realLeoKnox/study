@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="254" viewBox="0 0 720 254" role="img">
+  <rect width="720" height="254" fill="#ffffff"/>
+
+  <!-- Layer 1: Ethernet Header (14 B) + ARP Payload (28 B) + Padding (18 B) -->
+  <text x="16" y="22" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" font-weight="700" fill="#176779">外层封装：以太网 II 帧（总长 60 B，加 4 B FCS 满足 64 B 最小帧）</text>
+
+  <rect x="16" y="32" width="142" height="40" rx="4" fill="#edf4f5" stroke="#176779" stroke-width="1.4"/>
+  <text x="87" y="49" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="700" fill="#20323b">目的 MAC (6 B)</text>
+  <text x="87" y="65" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="9.5" fill="#176779">54:89:98:d3:46:b2</text>
+
+  <rect x="162" y="32" width="142" height="40" rx="4" fill="#edf4f5" stroke="#176779" stroke-width="1.4"/>
+  <text x="233" y="49" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="700" fill="#20323b">源 MAC (6 B)</text>
+  <text x="233" y="65" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="9.5" fill="#176779">54:89:98:fb:55:d9</text>
+
+  <rect x="308" y="32" width="92" height="40" rx="4" fill="#e6f2ef" stroke="#176779" stroke-width="1.5"/>
+  <text x="354" y="49" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.2" font-weight="700" fill="#176779">帧类型 (2 B)</text>
+  <text x="354" y="65" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="10.2" font-weight="700" fill="#176779">0x0806</text>
+
+  <rect x="404" y="32" width="204" height="40" rx="4" fill="#f7f5ee" stroke="#9b8348" stroke-width="1.5"/>
+  <text x="506" y="49" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="700" fill="#6b5827">ARP 报文载荷（28 B）</text>
+  <text x="506" y="65" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.2" fill="#6b5827">下方展开逐字段解码 ▼</text>
+
+  <rect x="612" y="32" width="92" height="40" rx="4" fill="#f1f3f4" stroke="#94b2ba" stroke-dasharray="4 3"/>
+  <text x="658" y="49" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" font-weight="700" fill="#51626c">零填充 (18 B)</text>
+  <text x="658" y="65" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="9.5" fill="#64727c">00 00 ... 00</text>
+
+  <!-- Connector lines to expanded ARP box -->
+  <line x1="404" y1="72" x2="16" y2="96" stroke="#9b8348" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <line x1="608" y1="72" x2="704" y2="96" stroke="#9b8348" stroke-width="1.1" stroke-dasharray="4 3"/>
+
+  <!-- Expanded ARP Payload (28 B) -->
+  <rect x="16" y="96" width="688" height="122" rx="6" fill="#fcfbf7" stroke="#9b8348" stroke-width="1.5"/>
+  <text x="28" y="114" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="700" fill="#6b5827">内层 ARP 报文（28 B）· 映射本次 Wireshark 实拍 No. 15 应答帧（R1 GE0/0/1 → PC3）</text>
+
+  <!-- Row A: Fixed header fields (8 B) -->
+  <rect x="28" y="122" width="128" height="38" rx="4" fill="#ffffff" stroke="#94b2ba"/>
+  <text x="92" y="138" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.8" font-weight="700" fill="#20323b">硬件类型 (2 B)</text>
+  <text x="92" y="153" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="10" fill="#176779">00 01（以太网）</text>
+
+  <rect x="162" y="122" width="128" height="38" rx="4" fill="#ffffff" stroke="#94b2ba"/>
+  <text x="226" y="138" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.8" font-weight="700" fill="#20323b">协议类型 (2 B)</text>
+  <text x="226" y="153" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="10" fill="#176779">08 00（IPv4）</text>
+
+  <rect x="296" y="122" width="136" height="38" rx="4" fill="#ffffff" stroke="#94b2ba"/>
+  <text x="364" y="138" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.8" font-weight="700" fill="#20323b">地址长度 (1+1 B)</text>
+  <text x="364" y="153" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="10" fill="#51626c">06 (MAC) / 04 (IP)</text>
+
+  <rect x="438" y="122" width="254" height="38" rx="4" fill="#fdf2f0" stroke="#b44032" stroke-width="1.3"/>
+  <text x="565" y="138" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" font-weight="700" fill="#8f2d21">操作码 Opcode (2 B)：00 02（应答）</text>
+  <text x="565" y="153" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#8f2d21">1 = Request 请求　│　2 = Reply 应答</text>
+
+  <!-- Row B: Address fields (20 B) -->
+  <rect x="28" y="168" width="162" height="40" rx="4" fill="#edf4f5" stroke="#176779"/>
+  <text x="109" y="184" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.8" font-weight="700" fill="#176779">发送方 MAC (6 B)</text>
+  <text x="109" y="200" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="9.6" fill="#20323b">54:89:98:fb:55:d9</text>
+
+  <rect x="196" y="168" width="160" height="40" rx="4" fill="#edf4f5" stroke="#176779"/>
+  <text x="276" y="184" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.8" font-weight="700" fill="#176779">发送方 IP (4 B)</text>
+  <text x="276" y="200" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="9.6" fill="#20323b">c0 a8 02 fe (.2.254)</text>
+
+  <rect x="362" y="168" width="164" height="40" rx="4" fill="#e6f2ef" stroke="#176779"/>
+  <text x="444" y="184" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.8" font-weight="700" fill="#176779">目标 MAC (6 B)</text>
+  <text x="444" y="200" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="9.6" fill="#20323b">54:89:98:d3:46:b2</text>
+
+  <rect x="532" y="168" width="160" height="40" rx="4" fill="#e6f2ef" stroke="#176779"/>
+  <text x="612" y="184" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.8" font-weight="700" fill="#176779">目标 IP (4 B)</text>
+  <text x="612" y="200" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="9.6" fill="#20323b">c0 a8 02 01 (.2.1)</text>
+
+  <text x="360" y="240" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.2" fill="#51626c">易混辨析：发 ARP 请求时，外层以太网目的 MAC 填全 F（广播），内层 ARP 目标 MAC 填全 0（占位）</text>
+</svg>
