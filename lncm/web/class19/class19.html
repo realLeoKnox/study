@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+</head>
+<body>
+<p>请输入数据1:<input id="ipt1" type="text"></p>
+<p>请输入数据2:<input id="ipt2" type="text"></p>
+<p>
+  <input type="button" value="+" onclick="qiuhe()">
+  <input type="button" value="-" onclick="xiangjian()">
+  <input type="button" value="*" onclick="xiangcheng()">
+  <input type="button" value="/" onclick="xiangchu()">
+  <input type="button" value="%" onclick="quyu()">
+  <input type="button" value="**" onclick="mi()">
+</p>
+<p>结果是：<input id="ipt3" type="text"></p>
+
+<script>
+  function qiuhe(){
+    let n1 = parseFloat(document.getElementById('ipt1').value);
+    let n2 = parseFloat(document.getElementById('ipt2').value);
+    let result = n1 + n2;
+    document.getElementById('ipt3').value = result;
+  }
+
+  function xiangjian(){
+    let n1 = parseFloat(document.getElementById('ipt1').value);
+    let n2 = parseFloat(document.getElementById('ipt2').value);
+    let result = n1 - n2;
+    document.getElementById('ipt3').value = result;
+  }
+
+  function xiangcheng(){
+    let n1 = parseFloat(document.getElementById('ipt1').value);
+    let n2 = parseFloat(document.getElementById('ipt2').value);
+    let result = n1 * n2;
+    document.getElementById('ipt3').value = result;
+  }
+
+  function xiangchu(){
+    let n1 = parseFloat(document.getElementById('ipt1').value);
+    let n2 = parseFloat(document.getElementById('ipt2').value);
+    let result = n1 / n2;
+    document.getElementById('ipt3').value = result;
+  }
+
+  function quyu(){
+    let n1 = parseFloat(document.getElementById('ipt1').value);
+    let n2 = parseFloat(document.getElementById('ipt2').value);
+    let result = n1 % n2;
+    document.getElementById('ipt3').value = result;
+  }
+
+  function mi(){
+    let n1 = parseFloat(document.getElementById('ipt1').value);
+    let n2 = parseFloat(document.getElementById('ipt2').value);
+    let result = n1 ** n2;
+    document.getElementById('ipt3').value = result;
+  }
+
+  let a = 100
+  let b = 50
+  let c = 150
+  let year = 2000
+
+  console.log(a+b>c);
+  console.log(a+b>=c);
+  console.log((a-b)**2==c*c);
+  console.log((a/b)**2!=c%6);
+
+  console.log(a == '100');
+  console.log(a === '100');
+
+  console.log(a>c && a>b)
+  console.log(a>c || a>b)
+  console.log(!(a>c-b))
+
+  function pan(){
+    if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)){
+      console.log(year+'是闰年')
+    }
+    else
+      console.log(year+'是平年');
+  }
+  pan()
+
+</script>
+</body>
+</html>

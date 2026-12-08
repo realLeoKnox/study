@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+</head>
+<body>
+<p>请输入成绩<input type="text" id="score"></p>
+<p><input type="button" value="提交" onclick="panduan()"></p>
+
+<script>
+
+
+  function panduan(){
+    let score = document.getElementById('score').value;
+
+    if (score >= 90){
+      alert('优秀')
+    }
+    else if (score >= 80){
+      alert('良好')
+    }
+    else if (score >= 70){
+      alert('中等')
+    }
+    else if (score >= 60){
+      alert('及格')
+    }
+    else{
+      alert('不及格')
+    }
+  }
+</script>
+</body>
+</html>

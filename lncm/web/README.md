@@ -22,6 +22,9 @@
 | 16 | [JavaScript 入门与引入方式](class16/class16.md) | [手抄](class16/class16-手抄版.md) | [PDF](class16/Web前端笔记-第十六课.pdf) |
 | 17 | [JavaScript 变量、类型、函数与对象](class17/class17.md) | [手抄](class17/class17-手抄版.md) | [PDF](class17/Web前端笔记-第十七课.pdf) |
 | 18 | [JavaScript 数据转换、作用域与运算符](class18/class18.md) | [手抄](class18/class18-手抄版.md) | [PDF](class18/Web前端笔记-第十八课.pdf) |
+| 19 | [JavaScript 比较运算符、逻辑运算符与综合案例](class19/class19.md) | [手抄](class19/class19-手抄版.md) | [PDF](class19/Web前端笔记-第十九课.pdf) |
+| 20 | [JavaScript 流程控制与 if 条件分支](class20/class20.md) | [手抄](class20/class20-手抄版.md) | [PDF](class20/Web前端笔记-第二十课.pdf) |
+| 21 | [三目运算符、switch 语句与循环结构](class21/class21.md) | [手抄](class21/class21-手抄版.md) | [PDF](class21/Web前端笔记-第二十一课.pdf) |
 
 ## 说明
 
