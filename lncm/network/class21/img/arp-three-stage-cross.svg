@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="222" viewBox="0 0 720 222" role="img">
+  <defs>
+    <marker id="ts3-a" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#176779"/>
+    </marker>
+    <marker id="ts3-r" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#b44032"/>
+    </marker>
+  </defs>
+  <rect width="720" height="222" fill="#ffffff"/>
+
+  <!-- 3 Nodes -->
+  <rect x="28" y="14" width="150" height="40" rx="5" fill="#edf4f5" stroke="#176779" stroke-width="1.5"/>
+  <text x="103" y="32" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" font-weight="700" fill="#20323b">PC1 (.1.1)</text>
+  <text x="103" y="47" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="9.5" fill="#176779">54:89:98:32:38:bd</text>
+
+  <rect x="285" y="14" width="150" height="40" rx="5" fill="#e6f2ef" stroke="#176779" stroke-width="1.6"/>
+  <text x="360" y="32" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" font-weight="700" fill="#176779">R1（.1.254 / .2.254）</text>
+  <text x="360" y="47" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="9.5" fill="#176779">G0/0/0: 14:09:98:58:1c:a1</text>
+
+  <rect x="542" y="14" width="150" height="40" rx="5" fill="#f7f5ee" stroke="#9b8348" stroke-width="1.5"/>
+  <text x="617" y="32" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" font-weight="700" fill="#6b5827">PC3 (.2.1)</text>
+  <text x="617" y="47" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9.5" fill="#6b5827">广播域 B 目标主机</text>
+
+  <!-- Lifelines -->
+  <line x1="103" y1="54" x2="103" y2="196" stroke="#b6c8cd" stroke-dasharray="4 4"/>
+  <line x1="360" y1="54" x2="360" y2="196" stroke="#94b2ba" stroke-dasharray="4 4"/>
+  <line x1="617" y1="54" x2="617" y2="196" stroke="#c5b48a" stroke-dasharray="4 4"/>
+
+  <!-- Row 1: Round 1 (Broadcast Domain A) -->
+  <path d="M105 80 L356 80" fill="none" stroke="#176779" stroke-width="1.9" marker-end="url(#ts3-a)"/>
+  <path d="M358 98 L107 98" fill="none" stroke="#176779" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#ts3-a)"/>
+  <text x="231" y="73" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" font-weight="700" fill="#176779">第 1 轮（表 4 第 1 行）：PC1 问网关 .1.254</text>
+  <text x="231" y="112" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.2" fill="#51626c">R1 G0/0/0 单播应答（实拍第 7–8 帧）</text>
+
+  <!-- Row 2: Round 2 (Broadcast Domain B) -->
+  <path d="M362 128 L613 128" fill="none" stroke="#b44032" stroke-width="1.9" marker-end="url(#ts3-r)"/>
+  <path d="M615 146 L364 146" fill="none" stroke="#b44032" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#ts3-r)"/>
+  <text x="488" y="121" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" font-weight="700" fill="#8f2d21">第 2 轮（表 4 第 2 行）：R1 问 PC3 (.2.1)</text>
+  <text x="488" y="160" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.2" fill="#51626c">ARP 不跨路由器，R1 独立解析并转发</text>
+
+  <!-- Row 3: Row 3 (Cached unicast forwarding) -->
+  <path d="M105 180 L613 180" fill="none" stroke="#176779" stroke-width="2" marker-end="url(#ts3-a)"/>
+  <rect x="190" y="166" width="340" height="20" rx="3" fill="#e6f2ef" stroke="#176779"/>
+  <text x="360" y="180" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" font-weight="700" fill="#176779">第 3 步（表 4 第 3 行）：缓存已建立，ICMP 双向单播（ttl=127）</text>
+
+  <text x="360" y="212" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.8" fill="#64727c">对应 arp题目.docx 表 4 的 3 个数据行；实拍第 9–16 帧验证 PC1 ↔ PC3 4 包全通</text>
+</svg>

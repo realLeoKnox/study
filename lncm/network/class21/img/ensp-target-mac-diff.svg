@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="226" viewBox="0 0 720 226" role="img">
+  <rect width="720" height="226" fill="#ffffff"/>
+
+  <!-- Header -->
+  <rect x="16" y="10" width="196" height="30" rx="4" fill="#edf4f5" stroke="#176779"/>
+  <text x="114" y="30" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="700" fill="#20323b">ARP 请求帧核心字段</text>
+
+  <rect x="220" y="10" width="236" height="30" rx="4" fill="#f8fafb" stroke="#94b2ba"/>
+  <text x="338" y="30" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="700" fill="#51626c">教材标准口径（RFC 826）</text>
+
+  <rect x="464" y="10" width="240" height="30" rx="4" fill="#fdf2f0" stroke="#b44032" stroke-dasharray="4 3"/>
+  <text x="584" y="30" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="700" fill="#8f2d21">eNSP 实机抓包（第 11 / 37 帧）</text>
+
+  <!-- Row 1: Outer Dst MAC -->
+  <rect x="16" y="48" width="196" height="44" rx="4" fill="#f8fafb" stroke="#94b2ba"/>
+  <text x="114" y="68" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="700" fill="#20323b">外层以太网 · 目的 MAC</text>
+  <text x="114" y="84" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.2" fill="#51626c">决定二层交换机如何泛洪</text>
+
+  <rect x="220" y="48" width="236" height="44" rx="4" fill="#ffffff" stroke="#c8d7dc"/>
+  <text x="338" y="68" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="11.2" font-weight="700" fill="#176779">ff:ff:ff:ff:ff:ff</text>
+  <text x="338" y="84" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.2" fill="#51626c">全 F 广播地址（相同）</text>
+
+  <rect x="464" y="48" width="240" height="44" rx="4" fill="#ffffff" stroke="#c8d7dc"/>
+  <text x="584" y="68" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="11.2" font-weight="700" fill="#176779">ff:ff:ff:ff:ff:ff</text>
+  <text x="584" y="84" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.2" fill="#51626c">全 F 广播地址（相同）</text>
+
+  <!-- Row 2: Inner Target MAC (Diff) -->
+  <rect x="16" y="100" width="196" height="58" rx="4" fill="#f8fafb" stroke="#94b2ba"/>
+  <text x="114" y="123" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="700" fill="#20323b">内层 ARP · 目标 MAC</text>
+  <text x="114" y="141" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.2" fill="#8f2d21">Target MAC address（差异点）</text>
+
+  <rect x="220" y="100" width="236" height="58" rx="4" fill="#edf4f5" stroke="#176779"/>
+  <text x="338" y="123" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="11.2" font-weight="700" fill="#176779">00:00:00:00:00:00</text>
+  <text x="338" y="142" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#20323b">全 0 占位（表示尚未得知）</text>
+
+  <rect x="464" y="100" width="240" height="58" rx="4" fill="#fdf2f0" stroke="#b44032" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="584" y="123" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="11.2" font-weight="700" fill="#8f2d21">ff:ff:ff:ff:ff:ff</text>
+  <text x="584" y="142" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#8f2d21">Wireshark 实显 Broadcast (全 F)</text>
+
+  <!-- Bottom takeaway -->
+  <rect x="16" y="168" width="688" height="44" rx="5" fill="#f4f8f9" stroke="#94b2ba"/>
+  <text x="360" y="187" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="700" fill="#176779">填表与考试口径区分：实机实验报告（表 3）按 Wireshark 实测填 ff:ff:ff:ff:ff:ff；</text>
+  <text x="360" y="203" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#20323b">理论考试若问标准 ARP 请求格式，按教材与课件规范作答全 0（00:00:00:00:00:00）</text>
+</svg>
