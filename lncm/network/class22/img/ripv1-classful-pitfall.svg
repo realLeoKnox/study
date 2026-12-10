@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="218" viewBox="0 0 720 218" role="img">
+  <rect width="720" height="218" fill="#ffffff"/>
+
+  <!-- Top: Packet Structure -->
+  <text x="16" y="22" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" font-weight="700" fill="#176779">RIPv1 更新报文结构（UDP 520 · 长度 = 4 B 报头 + N × 20 B 路由条目 RTE）</text>
+
+  <rect x="16" y="34" width="152" height="44" rx="4" fill="#edf4f5" stroke="#176779" stroke-width="1.4"/>
+  <text x="92" y="53" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="700" fill="#20323b">RIP 报头（4 B）</text>
+  <text x="92" y="69" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="9.5" fill="#176779">Cmd=2 │ Ver=1 │ 00</text>
+
+  <rect x="174" y="34" width="260" height="44" rx="4" fill="#f7f5ee" stroke="#9b8348" stroke-width="1.5"/>
+  <text x="304" y="53" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="700" fill="#6b5827">第 1 条 RTE（20 B）：仅有网络号 + Cost</text>
+  <text x="304" y="69" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="9.5" fill="#8f2d21">IP 地址 │ 无掩码字段(全0) │ Metric(1–16)</text>
+
+  <rect x="440" y="34" width="264" height="44" rx="4" fill="#f8fafb" stroke="#94b2ba" stroke-dasharray="4 3"/>
+  <text x="572" y="53" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="700" fill="#51626c">第 2..N 条 RTE（每条 +20 B）</text>
+  <text x="572" y="69" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="9.5" fill="#51626c">实测：1条=24B · 2条=44B · 4条=84B</text>
+
+  <!-- Bottom: Classful Rule Comparison -->
+  <rect x="16" y="94" width="336" height="110" rx="6" fill="#e6f2ef" stroke="#176779" stroke-width="1.4"/>
+  <text x="184" y="116" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" font-weight="700" fill="#176779">情况一：同一主类网络内（如 R1 ↔ R2）</text>
+  <text x="28" y="138" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#20323b">• 两端都属于 10.0.0.0/8 主类，且接口同为 /16</text>
+  <text x="28" y="156" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#20323b">• R2 直接发送子网号 10.3.0.0，R1 用自己接口</text>
+  <text x="28" y="174" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#20323b">  掩码 /16 去“套”，恰好套对 10.3.0.0/16</text>
+  <text x="28" y="193" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.5" font-weight="700" fill="#8f2d21">隐患：若两端掩码不一致（如 /16 配 /24）就会猜错</text>
+
+  <rect x="368" y="94" width="336" height="110" rx="6" fill="#fdf2f0" stroke="#b44032" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <text x="536" y="116" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" font-weight="700" fill="#8f2d21">情况二：跨主类边界（如 R2 ↔ R3）</text>
+  <text x="380" y="138" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#20323b">• 必须强制自动汇总为主类网络号（无法关闭）：</text>
+  <text x="380" y="156" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#20323b">  - R2 发往 R1：172.16.1/172.16.2 → 172.16.0.0/16</text>
+  <text x="380" y="174" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#20323b">  - R2 发往 R3：10.1/10.2/10.3 → 10.0.0.0/8</text>
+  <text x="380" y="193" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.5" font-weight="700" fill="#176779">结果：路由表条数呈 4 / 5 / 3 不对称</text>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="258" viewBox="0 0 720 258" role="img">
+  <defs>
+    <marker id="df-a" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#176779"/>
+    </marker>
+    <marker id="df-r" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#b44032"/>
+    </marker>
+  </defs>
+  <rect width="720" height="258" fill="#ffffff"/>
+
+  <!-- 3 Nodes -->
+  <rect x="20" y="14" width="150" height="40" rx="5" fill="#f8fafb" stroke="#94b2ba" stroke-width="1.4"/>
+  <text x="95" y="32" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" font-weight="700" fill="#20323b">PC1 侧（GE0/0/0）</text>
+  <text x="95" y="47" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="9.5" fill="#51626c">10.1.0.254/16</text>
+
+  <rect x="280" y="14" width="160" height="40" rx="5" fill="#e6f2ef" stroke="#176779" stroke-width="1.7"/>
+  <text x="360" y="32" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#176779">R1（本次 Debug 实测）</text>
+  <text x="360" y="47" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="9.5" fill="#176779">10.1.0.254 / 10.2.0.1</text>
+
+  <rect x="550" y="14" width="150" height="40" rx="5" fill="#edf4f5" stroke="#176779" stroke-width="1.4"/>
+  <text x="625" y="32" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" font-weight="700" fill="#20323b">R2（GE0/0/1）</text>
+  <text x="625" y="47" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="9.5" fill="#51626c">10.2.0.2/16</text>
+
+  <!-- Lifelines -->
+  <line x1="95" y1="54" x2="95" y2="232" stroke="#c8d7dc" stroke-dasharray="4 4"/>
+  <line x1="360" y1="54" x2="360" y2="232" stroke="#94b2ba" stroke-dasharray="4 4"/>
+  <line x1="625" y1="54" x2="625" y2="232" stroke="#b6c8cd" stroke-dasharray="4 4"/>
+
+  <!-- Event 1: 09:38:35 R2 -> R1 (2 RTEs) -->
+  <path d="M623 82 L364 82" fill="none" stroke="#176779" stroke-width="1.9" marker-end="url(#df-a)"/>
+  <text x="494" y="75" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.2" font-weight="700" fill="#176779">09:38:35 收 v1 Response（2 RTEs, 44 B）</text>
+  <text x="494" y="97" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="9.8" fill="#20323b">Dest 10.3.0.0 (Cost 1) · Dest 172.16.0.0 (Cost 1)</text>
+
+  <!-- Event 2: 09:38:38 R1 -> G0/0/0 (4 RTEs, Cost 1->2) -->
+  <path d="M358 134 L99 134" fill="none" stroke="#176779" stroke-width="2" marker-end="url(#df-a)"/>
+  <text x="228" y="126" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.2" font-weight="700" fill="#176779">09:38:38 发广播 255.255.255.255（4 RTEs, 84 B）</text>
+  <text x="228" y="150" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="9.6" fill="#20323b">直连 10.1/10.2 Cost=1 │ 学来 10.3/172.16 Cost=2</text>
+
+  <!-- Event 3: 09:38:45 R1 -> R2 (1 RTE, Split Horizon) -->
+  <path d="M362 184 L621 184" fill="none" stroke="#b44032" stroke-width="1.9" stroke-dasharray="5 3" marker-end="url(#df-r)"/>
+  <text x="494" y="176" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.2" font-weight="700" fill="#8f2d21">09:38:45 发广播 255.255.255.255（仅 1 RTE, 24 B）</text>
+  <text x="494" y="200" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.2" fill="#8f2d21">只发 Dest 10.1.0.0, Cost 1（水平分割屏蔽 10.3/172.16）</text>
+
+  <!-- Event 4: 30s Timer -->
+  <rect x="20" y="214" width="680" height="32" rx="4" fill="#f4f8f9" stroke="#94b2ba"/>
+  <text x="360" y="234" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" font-weight="700" fill="#176779">30 秒周期验证：G0/0/0 在 09:38:36 与 09:39:06 两次触发 Periodic timer expired（精确间隔 30 s）</text>
+</svg>
