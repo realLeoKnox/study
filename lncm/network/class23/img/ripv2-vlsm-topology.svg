@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="270" viewBox="0 0 720 270" role="img">
+  <rect width="720" height="270" fill="#ffffff"/>
+
+  <!-- Outer /24 Domain -->
+  <rect x="14" y="10" width="692" height="200" rx="8" fill="#f6f9fa" stroke="#94b2ba" stroke-width="1.4" stroke-dasharray="6 3"/>
+  <text x="26" y="29" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.2" font-weight="700" fill="#176779">单一 C 类主类网络：192.168.1.0/24（同主类内混切 4 × /27 + 1 × /30）</text>
+  <text x="694" y="29" text-anchor="end" font-family="SF Mono, Menlo, monospace" font-size="9.5" font-weight="700" fill="#6b5827">version 2 + undo summary</text>
+
+  <!-- Links -->
+  <line x1="128" y1="74" x2="220" y2="96" stroke="#20323b" stroke-width="1.8"/>
+  <line x1="128" y1="158" x2="220" y2="128" stroke="#20323b" stroke-width="1.8"/>
+  <line x1="296" y1="112" x2="424" y2="112" stroke="#176779" stroke-width="2.4"/>
+  <line x1="500" y1="96" x2="592" y2="74" stroke="#20323b" stroke-width="1.8"/>
+  <line x1="500" y1="128" x2="592" y2="158" stroke="#20323b" stroke-width="1.8"/>
+
+  <!-- Link Labels -->
+  <text x="176" y="71" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="8.2" fill="#20323b">G0/0/0 .62/27</text>
+  <text x="176" y="167" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="8.2" fill="#20323b">G0/0/1 .94/27</text>
+  <text x="360" y="96" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="8.8" font-weight="700" fill="#176779">192.168.1.96/30</text>
+  <text x="328" y="128" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="8.3" fill="#176779">G0/0/2 .97</text>
+  <text x="392" y="128" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="8.3" fill="#176779">.98 G0/0/2</text>
+  <text x="544" y="71" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="8.2" fill="#20323b">G0/0/0 .190/27</text>
+  <text x="544" y="167" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="8.2" fill="#20323b">G0/0/1 .158/27</text>
+
+  <!-- Silent Interface Badges -->
+  <rect x="139" y="88" width="60" height="15" rx="7" fill="#fdf2f0" stroke="#b44032" stroke-width="0.9"/>
+  <text x="169" y="99" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8" font-weight="700" fill="#8f2d21">静默接口</text>
+  <rect x="139" y="122" width="60" height="15" rx="7" fill="#fdf2f0" stroke="#b44032" stroke-width="0.9"/>
+  <text x="169" y="133" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8" font-weight="700" fill="#8f2d21">静默接口</text>
+
+  <rect x="521" y="88" width="60" height="15" rx="7" fill="#fdf2f0" stroke="#b44032" stroke-width="0.9"/>
+  <text x="551" y="99" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8" font-weight="700" fill="#8f2d21">静默接口</text>
+  <rect x="521" y="122" width="60" height="15" rx="7" fill="#fdf2f0" stroke="#b44032" stroke-width="0.9"/>
+  <text x="551" y="133" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8" font-weight="700" fill="#8f2d21">静默接口</text>
+
+  <!-- PC1 - PC4 -->
+  <rect x="24" y="48" width="104" height="44" rx="5" fill="#ffffff" stroke="#94b2ba" stroke-width="1.3"/>
+  <text x="76" y="65" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.8" font-weight="700" fill="#20323b">PC1 (.32/27)</text>
+  <text x="76" y="81" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="8.6" fill="#51626c">.33 | GW .62</text>
+
+  <rect x="24" y="138" width="104" height="44" rx="5" fill="#ffffff" stroke="#94b2ba" stroke-width="1.3"/>
+  <text x="76" y="155" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.8" font-weight="700" fill="#20323b">PC2 (.64/27)</text>
+  <text x="76" y="171" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="8.6" fill="#51626c">.65 | GW .94</text>
+
+  <rect x="592" y="48" width="104" height="44" rx="5" fill="#ffffff" stroke="#94b2ba" stroke-width="1.3"/>
+  <text x="644" y="65" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.8" font-weight="700" fill="#20323b">PC3 (.160/27)</text>
+  <text x="644" y="81" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="8.6" fill="#51626c">.161 | GW .190</text>
+
+  <rect x="592" y="138" width="104" height="44" rx="5" fill="#ffffff" stroke="#94b2ba" stroke-width="1.3"/>
+  <text x="644" y="155" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.8" font-weight="700" fill="#20323b">PC4 (.128/27)</text>
+  <text x="644" y="171" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="8.6" fill="#51626c">.129 | GW .158</text>
+
+  <!-- R1 & R2 -->
+  <rect x="220" y="84" width="76" height="56" rx="8" fill="#e6f2ef" stroke="#176779" stroke-width="1.8"/>
+  <text x="258" y="107" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13.5" font-weight="700" fill="#176779">R1</text>
+  <text x="258" y="125" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9.6" font-weight="700" fill="#20323b">5 条明细(实测)</text>
+
+  <rect x="424" y="84" width="76" height="56" rx="8" fill="#edf4f5" stroke="#176779" stroke-width="1.6"/>
+  <text x="462" y="107" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13.5" font-weight="700" fill="#176779">R2</text>
+  <text x="462" y="125" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9.6" font-weight="700" fill="#20323b">5 条明细(预期)</text>
+
+  <!-- Bottom Subnet Map Bar -->
+  <rect x="14" y="218" width="692" height="44" rx="5" fill="#edf4f5" stroke="#94b2ba"/>
+  <text x="360" y="235" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.2" font-weight="700" fill="#176779">192.168.1.0/24 地址块切分总览（最小可用给 PC，最大可用给网关）</text>
+  <text x="360" y="252" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="8.8" fill="#20323b">[.0-.31 留空]  [.32/27 PC1]  [.64/27 PC2]  [.96/30 R1-R2]  [.100-.127 留空]  [.128/27 PC4]  [.160/27 PC3]</text>
+</svg>

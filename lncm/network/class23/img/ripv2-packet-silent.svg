@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="206" viewBox="0 0 720 206" role="img">
+  <rect width="720" height="206" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="16" y="20" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.2" font-weight="700" fill="#176779">RIPv2 更新报文（UDP 520 · 组播 224.0.0.9 · 长度 = 4 B 报头 + N × 20 B 路由条目）</text>
+
+  <!-- Packet Layout -->
+  <rect x="16" y="30" width="136" height="50" rx="5" fill="#edf4f5" stroke="#176779" stroke-width="1.4"/>
+  <text x="84" y="50" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.2" font-weight="700" fill="#176779">RIP 报头 (4 B)</text>
+  <text x="84" y="68" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="8.6" fill="#20323b">Cmd=2 | Ver=2 | 00</text>
+
+  <rect x="160" y="30" width="544" height="50" rx="5" fill="#fcfaf5" stroke="#b59f6a" stroke-width="1.4"/>
+  <text x="432" y="48" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.2" font-weight="700" fill="#6b5827">每条 RTE (20 B)：把 v1 全填 0 的保留位激活为 Tag / Mask / Nexthop</text>
+  <text x="432" y="68" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="8.6" fill="#20323b">AFI(2B) | Route Tag(2B, Tag=0) | IP 地址(4B) | 子网掩码(4B, /27) | NextHop(4B, 0.0.0.0) | Metric(4B)</text>
+
+  <!-- Left Box: Multicast vs Broadcast -->
+  <rect x="16" y="92" width="336" height="104" rx="6" fill="#f5f9fa" stroke="#94b2ba" stroke-width="1.2"/>
+  <text x="28" y="112" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.6" font-weight="700" fill="#176779">组播 224.0.0.9 vs 广播 255.255.255.255</text>
+  <text x="28" y="132" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9.5" fill="#20323b">• RIPv1：向 255.255.255.255 全网广播，同段 PC 也被迫拆包</text>
+  <text x="28" y="152" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9.5" fill="#20323b">• RIPv2：发往 224.0.0.9，仅加入 RIPv2 组播组的路由器接收</text>
+  <text x="28" y="172" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9.5" fill="#20323b">• Nexthop 0.0.0.0 表示：以发送方接口 IP (如 .97/.98) 作下一跳</text>
+
+  <!-- Right Box: Silent Interface -->
+  <rect x="368" y="92" width="336" height="104" rx="6" fill="#fdf6f5" stroke="#b44032" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <text x="380" y="112" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.6" font-weight="700" fill="#8f2d21">silent-interface 静默接口实测机理</text>
+  <text x="380" y="132" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9.5" fill="#20323b">• 配在接 PC 的口（GE0/0/0、GE0/0/1），互联口 GE0/0/2 不静默</text>
+  <text x="380" y="152" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9.5" fill="#20323b">• 实测证据：17:04:24/25 定时器照常到期，但零创建任务、零发包</text>
+  <text x="380" y="172" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9.5" fill="#20323b">• 效果：只收不发（抑制向外发送更新），省带宽且防主机嗅探</text>
+</svg>
