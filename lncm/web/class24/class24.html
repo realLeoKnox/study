@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+</head>
+<body>
+<script>
+  let name_arr = ['张三','李四','王五','赵六','陈七']
+  let num_arr = [98,84,35,76,43,5]
+
+  console.log(name_arr[3])
+  console.log(name_arr.length)
+
+  num_arr[3] = 99
+  console.log(name_arr[3])
+
+  num_arr.length = 5
+  console.log(name_arr[5])
+
+  for (var i =0;i<num_arr.length;i++){
+    num_arr[i] += 5
+  }
+  console.log(name_arr[i])
+
+  let new_arr = num_arr.concat(name_arr)
+  console.log(new_arr[0])
+
+  console.log(new_arr.join('/'));
+
+  console.log(name_arr);
+  name_arr.pop()
+  name_arr.push('刘九')
+  name_arr.push('董十')
+  console.log(name_arr[5]);
+
+  console.log(num_arr)
+  num_arr.shift()
+  num_arr.unshift(88)
+  num_arr.unshift(88)
+  console.log(num_arr[5]);
+
+  console.log(num_arr)
+  num_arr.reverse()
+  console.log(num_arr[8])
+
+  console.log(num_arr);
+  console.log(num_arr.slice(2,3))
+
+  console.log(num_arr)
+  num_arr.splice(1,2,77,66)
+  console.log(num_arr[3])
+
+  console.log(name_arr.sort())
+
+  console.log(num_arr);
+  console.log(num_arr.indexOf(88))
+  console.log(num_arr.lastIndexOf(88))
+</script>
+
+</body>
+</html>

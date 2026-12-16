@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+</head>
+<body>
+<p>请输入信息:<input type="text" id="str"> <span id="rst"></span> </p>
+<p><input type="button" value="获取长度" onclick="get_len()"></p>
+<p><input type="button" value="获取索引值为3的内容" onclick="get_cha3()"></p>
+<p><input type="button" value="获取`好`字索引值" onclick="get_hao()"></p>
+<p><input type="button" value="获取倒数第一个出现的`好`字索引值" onclick="get_lasthao()"></p>
+<p><input type="button" value="欢迎语" onclick="get_welcome()"></p>
+<p><input type="button" value="获取索引值为2的单词" onclick="get_split2()"></p>
+<p><input type="button" value="获取切片" onclick="get_slice()"></p>
+<p><input type="button" value="展示敏感词" onclick="get_mgc()"></p>
+<p><input type="button" value="转大写" onclick="to_uper()"></p>
+<p><input type="button" value="转小写" onclick="to_lower()"></p>
+<p><input type="button" value="删除两侧的空白符" onclick="to_trim()"></p>
+<!--好好学习 天天向上-->
+<script>
+  function get_len(){
+    let str = document.getElementById("str").value;
+    alert(str.length)
+  }
+  function get_cha3(){
+    let str = document.getElementById("str").value;
+    alert(str.charAt(3))
+  }
+  function get_hao(){
+    let str = document.getElementById("str").value;
+    alert(str.indexOf('好'))
+  }
+  function get_lasthao(){
+    let str = document.getElementById("str").value;
+    alert(str.lastIndexOf('好'))
+  }
+  function get_welcome(){
+    let str = document.getElementById("str").value;
+    alert(str.concat(':欢迎您'))
+  }
+  function get_split2(){
+    let str = document.getElementById("str").value;
+    let arr = str.split(" ")
+    alert(arr[2])
+  }
+  function get_slice(){
+    let str = document.getElementById("str").value;
+    alert(str.slice(2,6))
+  }
+  function get_mgc(){
+    let str = document.getElementById("str").value;
+    let mgc = '好好'
+    let rst = str.replace(mgc,'<b style="color: red">'+ mgc +'</b>')
+    document.getElementById('rst').innerHTML = rst
+  }
+  function to_uper(){
+    let str = document.getElementById("str").value;
+    alert(str.toUpperCase())
+  }
+  function to_lower(){
+    let str = document.getElementById("str").value;
+    alert(str.toLowerCase())
+  }
+  function to_trim(){
+    let str = document.getElementById("str").value;
+    alert(str.trim())
+  }
+</script>
+
+</body>
+</html>

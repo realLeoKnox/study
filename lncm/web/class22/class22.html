@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+</head>
+<body>
+<p><input type="button" value="欢迎" onclick="welcome()"><br></p>
+<br>
+<p>请输入数据1:<input type="text" id="sj1"></p>
+<p>请输入数据2:<input type="text" id="sj2"></p>
+<p><input type="button" value="比较" onclick="get_max()"></p>
+<br>
+<p>请输入一个三位数:<input type="text" id="num3"></p>
+<p><input type="button" value="检测" onclick="start_check()"></p>
+<br>
+<p><input type="button" value="获取加分值" onclick="get_num()"></p>
+<br>
+
+<!-- 新增：3个输入框与1个按钮 -->
+<p>请输入数值A:<input type="text" id="val1"></p>
+<p>请输入数值B:<input type="text" id="val2"></p>
+<p>请输入数值C:<input type="text" id="val3"></p>
+<p><input type="button" value="计算最终数据" onclick="get_three_half()"></p>
+
+<script>
+  function welcome(){
+    alert("Welcome!");
+  }
+
+  function get_max(){
+    let a = Number(document.getElementById('sj1').value);
+    let b = Number(document.getElementById('sj2').value);
+    bijiao(a,b);
+  }
+  function bijiao(data1,data2){
+    if(data1 >= data2){
+      alert('最大值是'+data1);
+    }else {
+      alert('最大值是'+data2);
+    }
+  }
+
+  function get_num(){
+    let a = Number(document.getElementById('sj1').value);
+    let b = Number(document.getElementById('sj2').value);
+    alert('真正的加分值是'+bijiao1(a,b)/2);
+  }
+  function bijiao1(data1,data2){
+    if(data1 >= data2){
+      return data1;
+    }else {
+      return data2;
+    }
+  }
+
+  /* 题目:设置一个输入框,输入一个三位数,通过封装函数检测该数据,分三种情况反馈:
+  1.能够被7整除
+  2.数字中包含7
+  3.不属于以上任何情况
+   */
+  function start_check() {
+    let val = document.getElementById('num3').value.trim();
+    let num = Number(val);
+
+    if (val === "" || isNaN(num) || !Number.isInteger(num) || num < 100 || num > 999) {
+      alert("请输入一个有效的三位数（100-999）！");
+      return;
+    }
+
+    check_seven(num);
+  }
+
+  function check_seven(n) {
+    let isDivisible = (n % 7 === 0);
+    let hasSeven = String(n).includes('7');
+
+    if (isDivisible && hasSeven) {
+      alert(n + " 既能被7整除，又包含数字7！");
+    } else if (isDivisible) {
+      alert("情况1：" + n + " 能够被7整除");
+    } else if (hasSeven) {
+      alert("情况2：" + n + " 数字中包含7");
+    } else {
+      alert("情况3：" + n + " 不属于以上任何情况");
+    }
+  }
+
+  // 3个输入框一个按钮 封装函数 判断输入框最大值 最大值/2 为最终数据
+  function get_three_half() {
+    let s1 = document.getElementById('val1').value.trim();
+    let s2 = document.getElementById('val2').value.trim();
+    let s3 = document.getElementById('val3').value.trim();
+
+    let n1 = Number(s1);
+    let n2 = Number(s2);
+    let n3 = Number(s3);
+
+    if (s1 === "" || s2 === "" || s3 === "" || isNaN(n1) || isNaN(n2) || isNaN(n3)) {
+      alert("请在三个输入框中都填入有效数字！");
+      return;
+    }
+
+    let finalData = bijiao3(n1, n2, n3) / 2;
+    alert("最终数据是：" + finalData);
+  }
+
+  function bijiao3(d1, d2, d3) {
+    let max = d1;
+    if (d2 > max) {
+      max = d2;
+    }
+    if (d3 > max) {
+      max = d3;
+    }
+    return max;
+  }
+</script>
+</body>
+</html>
