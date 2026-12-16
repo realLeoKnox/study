@@ -26,6 +26,8 @@
 | 20 | [接口多态复习、随堂测验解析与阶段总复习](class20/class20.md) | [PDF](class20/Java入门笔记-第二十课.pdf) |
 | 21 | [接口设计原则、多实现与功能扩展](class21/class21.md) | [PDF](class21/Java入门笔记-第二十一课.pdf) |
 | 22 | [Lambda 表达式、方法引用与枚举](class22/class22.md) | [PDF](class22/Java入门笔记-第二十二课.pdf) |
+| 23 | [内部类与 Java 异常处理](class23/class23.md) | [PDF](class23/Java入门笔记-第二十三课.pdf) |
+| 24 | [Java 字符串处理与正则表达式（分组专题汇总）](class24/class24.md) | [PDF](class24/Java入门笔记-第二十四课.pdf) |
 
 ## 说明
 
