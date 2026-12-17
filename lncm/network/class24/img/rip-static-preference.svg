@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="206" viewBox="0 0 720 206" role="img">
+  <rect width="720" height="206" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="16" y="20" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" font-weight="700" fill="#176779">华为 VRP 选路决策顺序（多条路都能到时，路由器先比什么？）</text>
+
+  <!-- 3-Step Funnel -->
+  <rect x="16" y="30" width="218" height="48" rx="5" fill="#edf4f5" stroke="#176779" stroke-width="1.3"/>
+  <text x="125" y="48" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.2" font-weight="700" fill="#176779">① 最长掩码匹配</text>
+  <text x="125" y="66" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8.8" fill="#20323b">掩码越长越精确，最先比这个</text>
+
+  <line x1="234" y1="54" x2="252" y2="54" stroke="#176779" stroke-width="1.6"/>
+  <polygon points="248,50 256,54 248,58" fill="#176779"/>
+
+  <rect x="256" y="30" width="224" height="48" rx="5" fill="#fdf6f5" stroke="#b44032" stroke-width="1.5"/>
+  <text x="368" y="48" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.2" font-weight="700" fill="#8f2d21">② 优先级 Preference（关键）</text>
+  <text x="368" y="66" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8.8" fill="#20323b">掩码相同，数值越小越优先</text>
+
+  <line x1="480" y1="54" x2="498" y2="54" stroke="#176779" stroke-width="1.6"/>
+  <polygon points="494,50 502,54 494,58" fill="#176779"/>
+
+  <rect x="502" y="30" width="202" height="48" rx="5" fill="#edf4f5" stroke="#94b2ba" stroke-width="1.3"/>
+  <text x="603" y="48" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.2" font-weight="700" fill="#176779">③ 度量值 Metric</text>
+  <text x="603" y="66" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8.8" fill="#20323b">优先级也相同时，RIP 比跳数</text>
+
+  <!-- Priority Scale Bar -->
+  <rect x="16" y="90" width="688" height="44" rx="6" fill="#f5f8f9" stroke="#94b2ba"/>
+  <text x="360" y="108" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9.8" font-weight="700" fill="#20323b">默认优先级大小顺序：直连 Direct (0)  &lt;  OSPF 内部 (10)  &lt;  静态 Static (60)  &lt;  RIP (100)  &lt;  浮动备胎 (120)</text>
+  <text x="360" y="124" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8.8" fill="#8f2d21">大坑警告：若写浮动静态不改 preference，Static(60) &lt; RIP(100) 会直接抢成主路，备胎变正主！</text>
+
+  <!-- Normal vs Failover Comparison -->
+  <rect x="16" y="144" width="336" height="52" rx="5" fill="#e6f2ef" stroke="#176779"/>
+  <text x="28" y="162" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9.8" font-weight="700" fill="#176779">正常状态：走 RIP 主路（Pre 100）</text>
+  <text x="28" y="180" font-family="SF Mono, Menlo, monospace" font-size="8.6" fill="#20323b">PC1 → R1 → R2 → R3 → PC2（3 跳，ttl=252）</text>
+
+  <rect x="368" y="144" width="336" height="52" rx="5" fill="#fdf2f0" stroke="#b44032" stroke-dasharray="4 2"/>
+  <text x="380" y="162" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9.8" font-weight="700" fill="#8f2d21">主路断线：浮动静态上浮（Pre 120）</text>
+  <text x="380" y="180" font-family="SF Mono, Menlo, monospace" font-size="8.6" fill="#20323b">PC1 → R1 → R3 → PC2（2 跳，预期 ttl=253）</text>
+</svg>
