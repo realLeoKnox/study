@@ -28,6 +28,7 @@
 | 22 | [JavaScript 函数定义、参数与返回值](class22/class22.md) | [手抄](class22/class22-手抄版.md) | [PDF](class22/Web前端笔记-第二十二课.pdf) |
 | 23 | [JavaScript 内置对象——String 字符串](class23/class23.md) | [手抄](class23/class23-手抄版.md) | [PDF](class23/Web前端笔记-第二十三课.pdf) |
 | 24 | [JavaScript 内置对象——Array 数组与常用方法](class24/class24.md) | [手抄](class24/class24-手抄版.md) | [PDF](class24/Web前端笔记-第二十四课.pdf) |
+| 25 | [JavaScript 内置对象——Date 时间对象](class25/class25.md) | [手抄](class25/class25-手抄版.md) | [PDF](class25/Web前端笔记-第二十五课.pdf) |
 
 ## 说明
 

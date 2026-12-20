@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+</head>
+<body>
+<div id="time"></div>
+<script>
+  // 1. 定义日期时间方法
+  let d1 = new Date();
+  console.log(d1.toLocaleString());
+
+  let d2 = new Date(1949,9,1,16,30,50);
+  console.log(d2.toLocaleString());
+
+  let d3 = new Date("2027-02-5 0:00:00");
+  console.log(d3.toLocaleString());
+
+  // 2. 获取日期时间参数
+  console.log(d2.getFullYear());
+  console.log(d3.getMonth());
+  console.log(d2.getDate());
+  console.log(d2.getDay());
+  console.log(d2.getHours());
+  console.log(d2.getMinutes());
+  console.log(d2.getSeconds());
+  console.log(d2.getMilliseconds());
+  console.log(d1.getTime());
+
+  // 3.设置日期时间参数方法
+  d3.setFullYear(2028)
+  d3.setMonth(5)
+  d3.setDate(5)
+  console.log(d3.toLocaleString())
+
+  d2.setHours(8)
+  d2.setMinutes(15)
+  d2.setSeconds(15)
+  console.log(d2.toLocaleTimeString())
+
+  // 4.距离2027年春节还有多少天
+  let target = new Date("2027-02-05 0:00:00").getTime();
+  setInterval(function () {
+    let diff = target - new Date().getTime();
+    let d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    let h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    let m = Math.floor((diff / (1000 * 60)) % 60);
+    let s = Math.floor((diff / 1000) % 60);
+    document.getElementById("time").innerText = "距离2027年春节还有：" + d + "天" + h + "小时" + m + "分" + s + "秒";
+  }, 1000);
+</script>
+</body>
+</html>
