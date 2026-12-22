@@ -28,6 +28,8 @@
 | 22 | [Lambda 表达式、方法引用与枚举](class22/class22.md) | [PDF](class22/Java入门笔记-第二十二课.pdf) |
 | 23 | [内部类与 Java 异常处理](class23/class23.md) | [PDF](class23/Java入门笔记-第二十三课.pdf) |
 | 24 | [Java 字符串处理与正则表达式（分组专题汇总）](class24/class24.md) | [PDF](class24/Java入门笔记-第二十四课.pdf) |
+| 25 | [数学计算类与日期时间类（分组专题汇总）](class25/class25.md) | [PDF](class25/Java入门笔记-第二十五课.pdf) |
+| 26 | [包装类、Object 核心方法与 System 类](class26/class26.md) | [PDF](class26/Java入门笔记-第二十六课.pdf) |
 
 ## 说明
 
