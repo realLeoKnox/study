@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web 前端期末交互引导复习站（Class 1–25）</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-soft: #f2f5fa;
+      --ink: #172033;
+      --muted: #5a6578;
+      --border: #dce2ec;
+      --primary: #2457a7;
+      --primary-dark: #193a70;
+      --primary-soft: #eaf1fb;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --ok: #0f766e;
+      --ok-soft: #ccfbf1;
+      --err: #be123c;
+      --err-soft: #ffe4e6;
+      --code-bg: #161d2b;
+      --code-fg: #e6edf7;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(23, 32, 51, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    code, pre {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    p code, li code, td code, .inline-code {
+      background: #e9eef6;
+      color: var(--primary-dark);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #193a70 0%, #2457a7 100%);
+      color: #fff;
+      padding: 20px 16px 16px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: 0.2px;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .stat-pill strong { font-size: 14px; }
+
+    .btn-ghost {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.14); }
+
+    .progress-wrap {
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #5eead4;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .nav-shell {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 16px;
+      max-width: 1152px;
+      margin: 0 auto;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn:hover { background: var(--surface-soft); color: var(--ink); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .badge-err { background: var(--err-soft); color: var(--err); }
+    .tab-btn.active .badge-err { background: rgba(255,255,255,0.22); color: #fff; }
+
+    main {
+      max-width: 1120px;
+      margin: 20px auto 64px;
+      padding: 0 16px;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: var(--primary-dark);
+    }
+
+    .card h3 {
+      margin: 14px 0 8px;
+      font-size: 15px;
+      color: var(--primary);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      min-height: 38px;
+    }
+    .btn:hover { background: var(--surface-soft); }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .btn-ok:hover { filter: brightness(0.92); }
+    .btn-amber { background: var(--accent-soft); color: var(--accent); border-color: #f6d58f; }
+    .btn-sm { padding: 5px 10px; font-size: 12.5px; min-height: 32px; }
+
+    /* Guided Mode Layout */
+    .guided-layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .guided-layout { grid-template-columns: 1fr; }
+    }
+
+    .stage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stage-item {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .stage-item:hover { border-color: var(--primary); }
+    .stage-item.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 2px rgba(36, 87, 167, 0.14);
+    }
+    .stage-item.done { border-left: 4px solid var(--ok); }
+
+    .stage-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .stage-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .stepper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .step-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .step-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .callout {
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-size: 14px;
+    }
+    .callout-info { background: var(--primary-soft); border-left: 4px solid var(--primary); }
+    .callout-warn { background: var(--accent-soft); border-left: 4px solid var(--accent); color: #78350f; }
+    .callout-ok   { background: var(--ok-soft); border-left: 4px solid var(--ok); color: #115e59; }
+    .callout-err  { background: var(--err-soft); border-left: 4px solid var(--err); color: #881337; }
+
+    pre.code-box {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 10px 0;
+    }
+
+    /* Subtabs for Exam Clinics */
+    .subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .subtab-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .subtab-btn.active {
+      background: var(--primary-dark);
+      color: #fff;
+      border-color: var(--primary-dark);
+    }
+
+    /* Visual Box Model & BG Calculator */
+    .calc-controls {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .calc-field label {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .calc-field input {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .box-stage {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 170px;
+      overflow: hidden;
+    }
+    .bm-margin {
+      background: #fef3c7;
+      border: 1px dashed #d97706;
+      padding: 12px;
+      display: inline-block;
+    }
+    .bm-border {
+      background: #93c5fd;
+      display: inline-block;
+    }
+    .bm-padding {
+      background: #a7f3d0;
+      display: inline-block;
+    }
+    .bm-content {
+      background: #2457a7;
+      color: #fff;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+    }
+
+    .bg-stage {
+      position: relative;
+      background: #e2e8f0;
+      border: 2px solid var(--primary);
+      margin: 8px auto;
+      overflow: hidden;
+      border-radius: 6px;
+    }
+    .bg-img-sim {
+      position: absolute;
+      background: rgba(36, 87, 167, 0.35);
+      border: 2px dashed var(--primary-dark);
+      color: var(--primary-dark);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Bug Hunt Clinic */
+    .bug-code {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      border-radius: 10px;
+      padding: 10px 0;
+      overflow-x: auto;
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 13px;
+    }
+    .bug-line {
+      display: flex;
+      padding: 4px 14px;
+      cursor: pointer;
+      border-left: 3px solid transparent;
+      transition: background 0.12s;
+    }
+    .bug-line:hover { background: rgba(255, 255, 255, 0.08); }
+    .bug-line.found {
+      background: rgba(16, 185, 129, 0.22);
+      border-left-color: #34d399;
+    }
+    .bug-line.miss {
+      background: rgba(244, 63, 94, 0.16);
+      border-left-color: #fb7185;
+    }
+    .bug-ln {
+      width: 28px;
+      flex-shrink: 0;
+      color: #7c8ba1;
+      user-select: none;
+    }
+
+    /* Cloze blanks in Skeletons */
+    .cloze-blank {
+      display: inline-block;
+      background: #f59e0b;
+      color: #172033;
+      padding: 0 7px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 700;
+      user-select: none;
+      margin: 0 1px;
+    }
+    .cloze-blank.revealed {
+      background: #10b981;
+      color: #052e16;
+    }
+
+    /* Quiz cards */
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .q-tag {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .q-stem {
+      font-weight: 600;
+      font-size: 14.5px;
+      margin-bottom: 10px;
+    }
+    .opt-list {
+      display: grid;
+      gap: 8px;
+    }
+    .opt-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fafbfd;
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 13.8px;
+      transition: all 0.12s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .opt-btn.correct { background: var(--ok-soft); border-color: var(--ok); color: #064e3b; font-weight: 600; }
+    .opt-btn.wrong { background: var(--err-soft); border-color: var(--err); color: #881337; }
+    .opt-btn:disabled { cursor: default; }
+
+    .explain-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      font-size: 13.5px;
+      border-left: 3px solid var(--primary);
+    }
+
+    /* Cheat Sheet Table */
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    table.ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    table.ref-table th, table.ref-table td {
+      border: 1px solid var(--border);
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.ref-table th {
+      background: var(--primary);
+      color: #fff;
+    }
+    table.ref-table tr:nth-child(even) td { background: #f8fafd; }
+
+    .mantra-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      background: #fff;
+    }
+    .mantra-item.checked {
+      background: #f0fdfa;
+      border-color: #99f6e4;
+    }
+    .mantra-item input { margin-top: 4px; transform: scale(1.15); }
+
+    .flex-between {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .muted { color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="header-row">
+        <div class="brand">
+          <h1>Web 前端期末交互引导复习站</h1>
+          <p>覆盖 Class 1–25 全考点 · 闯关引导 + 五大应试专栏 + 24 题实战刷题 + 错题复盘（离线单文件版）</p>
+        </div>
+        <div class="stats-bar">
+          <span class="stat-pill">关卡进度：<strong id="stat-stages">0/6</strong></span>
+          <span class="stat-pill">刷题正确率：<strong id="stat-acc">—</strong></span>
+          <span class="stat-pill">错题本：<strong id="stat-mistakes">0</strong></span>
+          <button class="btn-ghost" id="btn-reset-all" type="button">重置进度</button>
+        </div>
+      </div>
+      <div class="progress-wrap" aria-label="总体复习进度">
+        <div class="progress-fill" id="overall-progress"></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-shell">
+    <div class="nav-tabs" role="tablist">
+      <button class="tab-btn active" data-view="guided" type="button">1. 引导式闯关复习</button>
+      <button class="tab-btn" data-view="clinics" type="button">2. 应试专栏与工具</button>
+      <button class="tab-btn" data-view="quiz" type="button">3. 考前刷题与模拟</button>
+      <button class="tab-btn" data-view="cheatsheet" type="button">4. 易混对比速查</button>
+      <button class="tab-btn" data-view="mistakes" type="button">
+        5. 错题本 <span class="badge badge-err" id="tab-mistake-badge">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- VIEW 1: GUIDED MODE -->
+    <section class="view active" id="view-guided">
+      <div class="guided-layout">
+        <aside>
+          <div class="card" style="padding: 14px;">
+            <div class="flex-between" style="margin-bottom: 10px;">
+              <strong style="font-size: 14.5px; color: var(--primary-dark);">6 关复习路线</strong>
+              <span class="muted">按顺序推进</span>
+            </div>
+            <div class="stage-list" id="stage-list"></div>
+          </div>
+        </aside>
+        <div id="stage-detail"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: EXAM CLINICS -->
+    <section class="view" id="view-clinics">
+      <div class="subtabs" id="clinic-subtabs">
+        <button class="subtab-btn active" data-clinic="calc" type="button">盒模型 & 背景速算器</button>
+        <button class="subtab-btn" data-clinic="traps" type="button">读代码写输出陷阱</button>
+        <button class="subtab-btn" data-clinic="bugs" type="button">代码改错找茬诊所</button>
+        <button class="subtab-btn" data-clinic="skeletons" type="button">7 套必背大题骨架（可默写）</button>
+        <button class="subtab-btn" data-clinic="mantras" type="button">考场 16 条抢分口诀</button>
+      </div>
+      <div id="clinic-content"></div>
+    </section>
+
+    <!-- VIEW 3: QUIZ ENGINE -->
+    <section class="view" id="view-quiz">
+      <div class="card">
+        <div class="flex-between">
+          <div>
+            <h2 style="margin-bottom: 4px;">期末实战题库（24 题全覆盖）</h2>
+            <div class="muted">选择分类逐题练习，或开启“10 题随机模拟考”；答错自动收入错题本。</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="btn-mock-exam" type="button">开始 10 题模拟小测</button>
+            <button class="btn" id="btn-show-all-quiz" type="button">恢复全部 24 题</button>
+          </div>
+        </div>
+        <div class="subtabs" id="quiz-filters" style="margin-top: 12px; margin-bottom: 0;">
+          <button class="subtab-btn active" data-cat="all" type="button">全部 (24)</button>
+          <button class="subtab-btn" data-cat="html" type="button">HTML (Class 1–8)</button>
+          <button class="subtab-btn" data-cat="css" type="button">CSS (Class 9–15)</button>
+          <button class="subtab-btn" data-cat="js-core" type="button">JS 基础与流程 (Class 16–22)</button>
+          <button class="subtab-btn" data-cat="js-obj" type="button">内置对象 (Class 23–25)</button>
+        </div>
+      </div>
+      <div id="quiz-summary"></div>
+      <div id="quiz-list"></div>
+    </section>
+
+    <!-- VIEW 4: CHEAT SHEET -->
+    <section class="view" id="view-cheatsheet">
+      <div class="card">
+        <h2>高频易混概念对比速查（支持实时检索）</h2>
+        <input class="search-input" id="cheat-search" type="search" placeholder="输入关键词过滤：例如 slice、getDay、border、readonly、===、sort、margin...">
+        <div style="overflow-x:auto;">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th style="width: 16%;">模块</th>
+                <th style="width: 24%;">易混对子</th>
+                <th style="width: 38%;">核心区别</th>
+                <th style="width: 22%;">考场秒记</th>
+              </tr>
+            </thead>
+            <tbody id="cheat-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: MISTAKES -->
+    <section class="view" id="view-mistakes">
+      <div class="card">
+        <div class="flex-between">
+          <div>
+            <h2 style="margin-bottom: 4px;">我的错题本与踩坑复盘</h2>
+            <div class="muted">刷题答错或读代码专栏点“踩坑了”会自动收集到这里，重做正确后可一键移出。</div>
+          </div>
+          <button class="btn" id="btn-clear-mistakes" type="button">清空错题本</button>
+        </div>
+      </div>
+      <div id="mistakes-list"></div>
+    </section>
+  </main>
+
+  <script>
+    // ====================== 1. DATA ======================
+    const STAGES = [
+      {
+        id: "s1",
+        num: "第 1 关",
+        range: "Class 1–8",
+        title: "HTML 语义、路径锚点、表格与表单上传",
+        goal: "抓牢标签语义、相对路径、表格合并减格法则和表单上传铁律。",
+        points: [
+          { t: "文本与容器", d: "<code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code> 表层级；<code>&lt;p&gt;</code> 内不放 <code>&lt;div&gt;</code>，<code>&lt;span&gt;</code> 内不放 <code>&lt;div&gt;</code>；<code>&lt;br&gt;</code>/<code>&lt;hr&gt;</code>/<code>&lt;img&gt;</code> 是空元素；保留原空格换行用 <code>&lt;pre&gt;</code>，不换行空格用 <code>&amp;nbsp;</code>。" },
+          { t: "路径与页内锚点", d: "<code>./</code> 当前目录，<code>../</code> 上一级；锚点入口 <code>href=\"#ch2\"</code>，目标 <code>id=\"ch2\"</code>（目标不写 <code>#</code>，页内唯一）。" },
+          { t: "表格与合并", d: "<code>table { border-collapse: collapse; }</code> 合并双线；<code>colspan</code> 跨列、<code>rowspan</code> 跨行，被占用位置必须少写对应单元格。" },
+          { t: "表单与文件上传铁律", d: "控件有 <code>name</code> 才提交；<code>readonly</code> 会提交、<code>disabled</code> 不提交；<code>radio</code> 同 <code>name</code> 互斥；<code>&lt;textarea&gt;</code> 默认值写在双标签之间；文件上传必配 <code>method=\"post\"</code> + <code>enctype=\"multipart/form-data\"</code> + <code>type=\"file\"</code>。" }
+        ],
+        pitfalls: [
+          "<code>post</code> 只是把数据放进请求体，<strong>不等于加密</strong>；密码框 <code>type=\"password\"</code> 也只是遮挡显示。",
+          "<code>&lt;form name=\"f\"&gt;</code> 不能代替控件自己的 <code>name</code>；电话/学号用 <code>type=\"tel\"</code> 不要用 <code>number</code>。",
+          "<code>title</code> 是悬停提示，不能代替图片必填的 <code>alt</code>。"
+        ],
+        checkIds: ["q1", "q3", "q5"]
+      },
+      {
+        id: "s2",
+        num: "第 2 关",
+        range: "Class 9–15",
+        title: "CSS 权重、display、盒模型、浮动与背景",
+        goal: "会算标准盒模型总尺寸与背景图百分比偏移，牢记 LVHA 和高度塌陷。",
+        points: [
+          { t: "选择器与 LVHA", d: "优先级 <strong>ID &gt; 类 &gt; 标签</strong>，同级后覆盖前；<code>li a</code> 是后代，<code>li &gt; a</code> 是直接子代；链接伪类严格按 <strong>LVHA</strong>（<code>:link</code> → <code>:visited</code> → <code>:hover</code> → <code>:active</code>）。" },
+          { t: "display 三模式", d: "<code>block</code> 独占一行可设宽高；<code>inline</code> 同行排列设宽高/上下 margin 无效；<code>inline-block</code> 同行且可设宽高。常用 <code>a { display: block; }</code>、<code>img { display: block; }</code> 消底缝。" },
+          { t: "标准盒模型与居中", d: "<code>实际宽 = width + 左右padding + 左右border</code>；<code>border</code> 不写样式（如 <code>solid</code>）不显示；<code>#f000</code> 透明边框仍占位；上下相邻 <code>margin</code> 会合并取较大值；定宽 + <code>margin: 0 auto</code> 居中容器，<code>text-align: center</code> 居中文字。" },
+          { t: "浮动与背景定位", d: "<code>float</code> 脱离文档流、文字环绕；子全浮动引发父高度塌陷（课堂解法：父写定高）；背景定位 <code>偏移 = (盒 - 图) × 百分比</code>，先水平后垂直。" }
+        ],
+        pitfalls: [
+          "<code>rgba()</code> 只让该颜色透明，<code>opacity</code> 会让整个元素及文字一起透明。",
+          "<code>border-radius: 50%</code> 画标准椭圆/圆；正方形设 <code>50%</code> 是正圆。",
+          "单行文字垂直居中经典组合：<code>line-height</code> 等于容器 <code>height</code>。"
+        ],
+        checkIds: ["q6", "q7", "q9"]
+      },
+      {
+        id: "s3",
+        num: "第 3 关",
+        range: "Class 16–19",
+        title: "JS 类型转换、作用域与运算符",
+        goal: "秒杀 parseInt/parseFloat/Number、var/let/const、a--/--a、== vs === 和闰年公式。",
+        points: [
+          { t: "引入与 typeof 口径", d: "外部脚本推荐 <code>&lt;script src=\"...\" defer&gt;&lt;/script&gt;</code>（带 <code>src</code> 不要再写内联代码）。老师口径：5 种常见原始类型 + Object + Function（ES6+ 另含 symbol/bigint）。必记：<code>typeof null === \"object\"</code>、<code>typeof [] === \"object\"</code>、<code>typeof NaN === \"number\"</code>。" },
+          { t: "字符串转数值", d: "<code>parseInt</code>（大写 <code>I</code>）遇小数点直接截断不四舍五入，首字符非数字/正负号或空串返回 <code>NaN</code>；<code>parseFloat</code> 认第 1 个小数点和科学计数法（<code>.2e2</code> → <code>20</code>）；<code>Number(\"\")</code> 返回 <code>0</code>。" },
+          { t: "变量作用域与 const", d: "命名只能以字母、<code>_</code>、<code>$</code> 开头；<code>var</code> 无块级作用域，<code>let</code>/<code>const</code> 有块级作用域；<code>const</code> 声明必赋值，同作用域不可重赋值/重声明。" },
+          { t: "运算符与两大案例", d: "<code>a--</code> 先取值后减 1，<code>--a</code> 先减 1 再取值；<code>100 == \"100\"</code> 为 <code>true</code>，<code>100 === \"100\"</code> 为 <code>false</code>；计算器加法前必用 <code>parseFloat()</code>；闰年：<code>(y%4==0 &amp;&amp; y%100!=0) || y%400==0</code>。" }
+        ],
+        pitfalls: [
+          "<code>&lt;input&gt;.value</code> 读出永远是字符串，做 <code>+</code> 不转数字会变成字符串拼接！",
+          "<code>a % 6</code> 只算余数不修改 <code>a</code>，<code>a %= 6</code> 才会写回 <code>a</code>。",
+          "不要把比较 <code>==</code> 写成赋值 <code>=</code>，不要把 <code>&amp;&amp;</code> / <code>||</code> 写成单符号。"
+        ],
+        checkIds: ["q11", "q12", "q14"]
+      },
+      {
+        id: "s4",
+        num: "第 4 关",
+        range: "Class 20–22",
+        title: "分支、循环、跳转与函数封装",
+        goal: "掌握多分支排序、switch 防穿透、三大循环区别、break/continue 以及函数 return。",
+        points: [
+          { t: "条件分支", d: "<code>if...else if...else</code> 自上而下短路命中，区间阈值必须单调排列（如 <code>90→80→70→60</code>）；三目 <code>条件 ? 真 : 假</code>；<code>switch</code> 按 <code>===</code> 严格匹配，每个 <code>case</code> 后写 <code>break</code> 防穿透。" },
+          { t: "三大循环与高斯求和", d: "<code>for</code> / <code>while</code> 先判断后执行（最少 0 次）；<code>do...while</code> <strong>先执行后判断（至少 1 次）</strong>；1 加到 100 条件写 <code>&lt;= 100</code> 或 <code>&lt; 101</code>（结果 5050）。" },
+          { t: "break vs continue", d: "<code>break</code> 彻底终止整个循环（圆面积 &gt;100 停止）；<code>continue</code> 跳过本次剩余语句进入下一轮（跳过 7 及 7 的倍数：<code>n !== 0 &amp;&amp; n % 7 === 0</code>）。" },
+          { t: "函数与 return", d: "定义函数别忘调用；<code>return</code> 一是把结果交还调用处继续运算（如最大值 <code>/ 2</code>），二是立即结束函数（校验失败用空 <code>return;</code> 提前退出）；无 <code>return</code> 返回 <code>undefined</code>。" }
+        ],
+        pitfalls: [
+          "<code>if (score &gt;= 90);</code> 括号后多写分号会让条件失效！",
+          "<code>alert()</code> 只负责弹窗显示，不能代替 <code>return</code>；拿无返回值函数去 <code>/ 2</code> 会得 <code>NaN</code>。",
+          "<code>while</code> 循环体里漏写 <code>k++</code>，或把 <code>continue</code> 写在 <code>k++</code> 前面，都会死循环！"
+        ],
+        checkIds: ["q15", "q16", "q17"]
+      },
+      {
+        id: "s5",
+        num: "第 5 关",
+        range: "Class 23–24",
+        title: "内置对象 String 与 Array",
+        goal: "牢记 String 全不改原串，Array 改原数组 vs 不改原数组双阵营，攻克 sort 与 splice。",
+        points: [
+          { t: "String 十大方法", d: "<code>length</code> 是属性不加括号；<code>charAt</code>、<code>indexOf</code>/<code>lastIndexOf</code>（找不到返回 <code>-1</code>）、<code>concat</code>、<code>split</code>（拆数组）、<code>slice</code>（留头不留尾）、<code>replace</code>（默认换第 1 个）、<code>toUpperCase</code>/<code>toLowerCase</code>、<code>trim</code>（只去两端空白）。<strong>全部不改原串</strong>。" },
+          { t: "Array 不改原数组（5 个）", d: "<code>concat()</code>、<code>join(sep)</code>（默认英文逗号）、<code>slice(s, e)</code>（留头不留尾）、<code>indexOf()</code>、<code>lastIndexOf()</code>。" },
+          { t: "Array 改变原数组（7 个）", d: "<code>pop()</code> 尾删返元素、<code>push()</code> 尾添返<strong>新长度</strong>、<code>shift()</code> 头删返元素、<code>unshift()</code> 头添返<strong>新长度</strong>、<code>reverse()</code> 倒序、<code>splice(idx, n, ...items)</code> 删插返被删数组、<code>sort()</code> 原地排序。" },
+          { t: "经典高频组合", d: "数字升序 <code>arr.sort((a, b) =&gt; a - b)</code>；敏感词高亮 <code>str.replace(w, '&lt;b style=\"color:red\"&gt;'+w+'&lt;/b&gt;')</code> + <code>innerHTML</code>；字符串/数组互转 <code>split()</code> ⇄ <code>join()</code>。" }
+        ],
+        pitfalls: [
+          "<code>[10, 2, 1].sort()</code> 默认按字符串编码排，结果是 <code>[1, 10, 2]</code>！",
+          "<code>push</code> / <code>unshift</code> 的返回值是<strong>新长度</strong>，不是数组本身！",
+          "<code>indexOf</code> 判断包含必须写 <code>!== -1</code>，不能写 <code>if (str.indexOf(...))</code>（索引 0 是假值但表示找到了）。"
+        ],
+        checkIds: ["q18", "q19", "q21"]
+      },
+      {
+        id: "s6",
+        num: "第 6 关",
+        range: "Class 25 + 综合",
+        title: "内置对象 Date 与期末综合大题",
+        goal: "死记 Date 两个 0（月份 0–11、周日 0）与倒计时毫秒换算公式，完成考前收官。",
+        points: [
+          { t: "Date 三种创建", d: "<code>new Date()</code> 当前时间；<code>new Date(y, m, d, h, min, s, ms)</code> 月份是 <code>0–11</code>（最少 2 参数，单数字会被当毫秒数）；<code>new Date(\"2027-02-05 00:00:00\")</code> 字符串月份正常 <code>1–12</code>。" },
+          { t: "get* 与 set* 方法", d: "<code>getFullYear()</code> 四位年、<code>getMonth()</code> <strong>0–11（显示+1）</strong>、<code>getDate()</code> 几号 1–31、<code>getDay()</code> <strong>星期 0–6（0=周日）</strong>、<code>getTime()</code> 1970 至今毫秒时间戳。<code>set*</code> 直接改原对象，没有 <code>setDay()</code>。" },
+          { t: "本地格式化", d: "<code>toLocaleDateString()</code> 年月日、<code>toLocaleTimeString()</code> 时分秒、<code>toLocaleString()</code> 完整日期时间。" },
+          { t: "春节倒计时公式", d: "<code>diff = target - new Date().getTime()</code>：天 <code>Math.floor(diff/86400000)</code>、时 <code>Math.floor((diff/3600000)%24)</code>、分 <code>Math.floor((diff/60000)%60)</code>、秒 <code>Math.floor((diff/1000)%60)</code>，配合 <code>setInterval(fn, 1000)</code>。" }
+        ],
+        pitfalls: [
+          "<code>new Date(1949, 9, 1)</code> 是 1949 年 <strong>10 月</strong> 1 日，不是 9 月！",
+          "<code>new Date(2026)</code> 是 1970-01-01 加 2026 毫秒，不是 2026 年！",
+          "倒计时时/分/秒别忘分别 <code>% 24</code>、<code>% 60</code>、<code>% 60</code> 和 <code>Math.floor()</code> 取整。"
+        ],
+        checkIds: ["q22", "q23", "q24"]
+      }
+    ];
+
+    const TRAPS = [
+      {
+        id: "t1", title: "前后置自减（Class 18 原题）",
+        code: `let a = 100;\nconsole.log(a--);\nconsole.log(--a);`,
+        answer: "依次输出：100、98",
+        explain: "a-- 先返回旧值 100 输出，再把 a 减为 99；接着 --a 先把 99 减为 98，再输出 98。"
+      },
+      {
+        id: "t2", title: "parseInt / parseFloat / Number（Class 18）",
+        code: `console.log(parseInt("-12.9ab"));\nconsole.log(parseFloat(".2e2"));\nconsole.log(Number(""));`,
+        answer: "-12、20、0",
+        explain: "parseInt 遇小数点直接截断得 -12；parseFloat 支持科学计数法 0.2×10² = 20；Number(\"\") 得 0，而 parseInt(\"\") 得 NaN。"
+      },
+      {
+        id: "t3", title: "== 与 === 以及字符串拼接（Class 19）",
+        code: `let a = 100;\nconsole.log(a == "100");\nconsole.log(a === "100");\nconsole.log("10" + 20);`,
+        answer: 'true、false、"1020"',
+        explain: "== 只比值会隐式转换；=== 要求值和类型都相同；+ 遇到字符串直接做拼接。"
+      },
+      {
+        id: "t4", title: "typeof 三个反直觉结果（Class 17）",
+        code: `console.log(typeof null);\nconsole.log(typeof []);\nconsole.log(typeof NaN);`,
+        answer: '"object"、"object"、"number"',
+        explain: "typeof null 是历史遗留；数组本质是对象，判断数组用 Array.isArray()；NaN 仍属于 number 类型。"
+      },
+      {
+        id: "t5", title: "var 与 let 块级作用域（Class 18）",
+        code: `if (true) { var a = 1; }\nconsole.log(a);\nif (true) { let b = 2; }\nconsole.log(b);`,
+        answer: "第 1 个输出 1；第 2 个报 ReferenceError",
+        explain: "ES5 的 var 没有块级作用域，穿透 if 块；ES6 的 let 仅在当前 {} 块内有效。"
+      },
+      {
+        id: "t6", title: "switch 漏写 break 穿透（Class 21）",
+        code: `let k = "你好";\nswitch (k) {\n  case "你好": console.log("A");\n  case "再见": console.log("B"); break;\n  default: console.log("C");\n}`,
+        answer: "依次输出：A、B",
+        explain: '命中 "你好" 后没有 break，会继续穿透执行 "再见" 分支，直到遇到 break 才跳出。'
+      },
+      {
+        id: "t7", title: "do...while 至少执行一次（Class 21）",
+        code: `let x = 10;\ndo { console.log(x); } while (x < 5);\nwhile (x < 5) { console.log(x); }`,
+        answer: "第 1 个输出 10；第 2 个无输出",
+        explain: "do...while 先执行循环体再判断条件，即使条件一开始为假也至少执行 1 次。"
+      },
+      {
+        id: "t8", title: "push 返回长度 & 默认 sort 坑（Class 24）",
+        code: `let arr = ["a", "b"];\nconsole.log(arr.push("c", "d"));\nconsole.log([10, 2, 1].sort());`,
+        answer: "4、[1, 10, 2]",
+        explain: "push/unshift 返回修改后的新长度（4）；sort() 默认按字符串编码排序，数字升序要写 (a,b)=>a-b。"
+      },
+      {
+        id: "t9", title: "slice 不改原数组 vs splice 改原数组（Class 24）",
+        code: `let a = [1, 2, 3, 4];\nconsole.log(a.slice(1, 3), a.length);\nlet b = [1, 2, 3, 4];\nconsole.log(b.splice(1, 2), b.length);`,
+        answer: "[2, 3] 4；[2, 3] 2",
+        explain: "slice(1,3) 留头不留尾且不改原数组（长仍 4）；splice(1,2) 从索引 1 删 2 个，原数组只剩 [1, 4]（长 2）。"
+      },
+      {
+        id: "t10", title: "Date 月份 0–11 与星期 0–6（Class 25）",
+        code: `let d = new Date(1949, 9, 1);\nconsole.log(d.getFullYear(), d.getMonth(), d.getDay());\nconsole.log(new Date(2026).getFullYear());`,
+        answer: "1949 9 6；1970",
+        explain: "数字构造时 9 表示 10 月，1949-10-01 是周六（6）；只传 1 个数字 2026 会被当作 1970 年起的毫秒数！"
+      }
+    ];
+
+    const BUGS = [
+      {
+        id: "b1",
+        title: "诊所 1：HTML 表单文件上传与多行文本（找出 2 处错误）",
+        lines: [
+          `<form action="/upload" method="get">`,
+          `  <label for="intro">简介：</label>`,
+          `  <textarea id="intro" name="intro" value="默认简介"></textarea>`,
+          `  <input type="file" name="avatar">`,
+          `  <button type="submit">上传</button>`,
+          `</form>`
+        ],
+        bugs: {
+          0: "错误 1：文件上传必须使用 method=\"post\" 且加上 enctype=\"multipart/form-data\"。",
+          2: "错误 2：<textarea> 的默认内容必须写在双标签之间（<textarea>默认简介</textarea>），不能用 value 属性。"
+        }
+      },
+      {
+        id: "b2",
+        title: "诊所 2：CSS 边框、居中与链接伪类（找出 2 处错误）",
+        lines: [
+          `.card {`,
+          `  border: 2px #2457a7;`,
+          `  margin: 0 auto;`,
+          `}`,
+          `a:hover { color: red; }`,
+          `a:link { color: #333; }`
+        ],
+        bugs: {
+          1: "错误 1：border 漏写样式（默认 none 看不到边框），应写 border: 2px solid #2457a7;（且 .card 需固定宽度才能用 margin: 0 auto 居中）。",
+          5: "错误 2：链接伪类违反 LVHA 顺序！:link 写在 :hover 后面会覆盖悬停效果，应先写 :link 再写 :hover。"
+        }
+      },
+      {
+        id: "b3",
+        title: "诊所 3：JS 计算器与条件分号（找出 2 处错误）",
+        lines: [
+          `function calc() {`,
+          `  let n1 = document.getElementById("ipt1").value;`,
+          `  let n2 = document.getElementById("ipt2").value;`,
+          `  let sum = n1 + n2;`,
+          `  if (sum >= 100); {`,
+          `    alert("超过100");`,
+          `  }`,
+          `}`
+        ],
+        bugs: {
+          3: "错误 1：.value 取出来是字符串，直接 n1 + n2 会变成字符串拼接，应先用 parseFloat() 或 Number() 转换。",
+          4: "错误 2：if (sum >= 100); 括号后误加了分号，导致 if 变成空语句，后面的弹窗无论条件真假都会执行！"
+        }
+      },
+      {
+        id: "b4",
+        title: "诊所 4：函数返回值与三位数判 7（找出 2 处错误）",
+        lines: [
+          `function getMax(a, b) {`,
+          `  if (a >= b) alert(a);`,
+          `  else alert(b);`,
+          `}`,
+          `let half = getMax(10, 20) / 2;`,
+          `if (n % 7 === 0) alert("被7整除");`,
+          `else if (n % 7 === 0 && String(n).includes("7")) alert("两者都满足");`
+        ],
+        bugs: {
+          1: "错误 1：getMax 只做了 alert 没有 return，导致调用处拿到 undefined，除以 2 变成 NaN；应改为 return a / return b。",
+          6: "错误 2：同时满足两个条件的分支写在了单条件后面，会被前面的 n % 7 === 0 拦截永远无法命中，必须把组合条件放最前面。"
+        }
+      },
+      {
+        id: "b5",
+        title: "诊所 5：String 方法与敏感词高亮（找出 2 处错误）",
+        lines: [
+          `let str = "好好学习 天天向上";`,
+          `console.log(str.length());`,
+          `if (str.indexOf("好")) {`,
+          `  let rst = str.replace("好", '<b style="color:red">好</b>');`,
+          `  document.getElementById("rst").innerHTML = rst;`,
+          `}`
+        ],
+        bugs: {
+          1: "错误 1：length 是字符串的属性，不能加括号！应写成 str.length。",
+          2: "错误 2：\"好\" 在索引 0 处，if (0) 为假会误判为未找到！判断是否包含必须写 str.indexOf(\"好\") !== -1。"
+        }
+      },
+      {
+        id: "b6",
+        title: "诊所 6：Array 排序与 Date 月份（找出 2 处错误）",
+        lines: [
+          `let scores = [100, 25, 9, 80];`,
+          `scores.sort();`,
+          `let christmas = new Date(2026, 12, 25);`,
+          `console.log(christmas.getFullYear());`
+        ],
+        bugs: {
+          1: "错误 1：数字数组直接 sort() 会按字符串编码排成 [100, 25, 80, 9]，升序必须写 scores.sort((a, b) => a - b)。",
+          2: "错误 2：Date 数字构造的月份是 0–11，12 月应写 11（写 12 会顺延变成 2027 年 1 月 25 日）！"
+        }
+      }
+    ];
+
+    const SKELETONS = [
+      {
+        title: "骨架 1：表单文件上传 + 单选互斥（Class 7–8）",
+        lines: [
+          `<form action="/upload" method="[[post]]" enctype="[[multipart/form-data]]">`,
+          `  <label><input type="radio" name="[[sex]]" value="m" checked>男</label>`,
+          `  <label><input type="radio" name="[[sex]]" value="f">女</label>`,
+          `  <input type="[[file]]" name="photo">`,
+          `  <button type="submit">提交</button>`,
+          `</form>`
+        ]
+      },
+      {
+        title: "骨架 2：固定版心居中 + 浮动导航防塌陷（Class 13–15）",
+        lines: [
+          `.header { [[height]]: 79px; background-color: #000; }`,
+          `.center { width: 980px; height: 79px; margin: [[0 auto]]; }`,
+          `.center li { float: [[left]]; list-style: [[none]]; }`,
+          `.a1:[[hover]] { background-image: url(./images/b1.jpg); }`
+        ]
+      },
+      {
+        title: "骨架 3：简易计算器读写 + 闰年判断（Class 19）",
+        lines: [
+          `function qiuhe() {`,
+          `  let n1 = [[parseFloat]](document.getElementById("ipt1").[[value]]);`,
+          `  let n2 = [[parseFloat]](document.getElementById("ipt2").[[value]]);`,
+          `  document.getElementById("ipt3").value = n1 + n2;`,
+          `}`,
+          `let isLeap = (year % 4 == 0 [[&&]] year % 100 [[!=]] 0) [[||]] (year % 400 == 0);`
+        ]
+      },
+      {
+        title: "骨架 4：成绩多分支分级（Class 20，从高到低）",
+        lines: [
+          `if (score >= [[90]]) alert("优秀");`,
+          `[[else if]] (score >= 80) alert("良好");`,
+          `else if (score >= 70) alert("中等");`,
+          `else if (score >= 60) alert("及格");`,
+          `[[else]] alert("不及格");`
+        ]
+      },
+      {
+        title: "骨架 5：switch 关键词 + 高斯求和 + 跳过 7 的倍数（Class 21）",
+        lines: [
+          `switch (key) {`,
+          `  case "你好": alert("欢迎"); [[break]];`,
+          `  [[default]]: alert("请输入正确关键词");`,
+          `}`,
+          `let sum = 0; for (let i = 1; i [[<= 100]]; i++) sum += i;`,
+          `for (let n = 0; n <= 100; n++) {`,
+          `  if (n !== 0 && n % 7 === 0) [[continue]];`,
+          `  console.log(n);`,
+          `}`
+        ]
+      },
+      {
+        title: "骨架 6：三数取最大值折半函数（Class 22）",
+        lines: [
+          `function bijiao3(d1, d2, d3) {`,
+          `  let max = [[d1]];`,
+          `  if (d2 > max) max = d2;`,
+          `  if (d3 > max) max = d3;`,
+          `  [[return]] max;`,
+          `}`,
+          `let finalData = bijiao3(n1, n2, n3) / 2;`
+        ]
+      },
+      {
+        title: "骨架 7：敏感词标红 + 数组排序 + 春节倒计时（Class 23–25）",
+        lines: [
+          `let rst = str.[[replace]](mgc, '<b style="color:red">' + mgc + '</b>');`,
+          `document.getElementById("rst").[[innerHTML]] = rst;`,
+          `nums.[[sort]]((a, b) => [[a - b]]);`,
+          `let diff = new Date("2027-02-05 00:00:00").[[getTime]]() - new Date().getTime();`,
+          `let d = [[Math.floor]](diff / (1000 * 60 * 60 * 24));`,
+          `let h = Math.floor((diff / (1000 * 60 * 60)) [[% 24]]);`,
+          `let m = Math.floor((diff / (1000 * 60)) [[% 60]]);`
+        ]
+      }
+    ];
+
+    const MANTRAS = [
+      "HTML 嵌套铁律：<p> 和 <span> 里不能放 <div>；<li> 放进 <ul>/<ol>。",
+      "页内锚点口诀：入口 href=\"#id\" 带井号，目标 id=\"id\" 不带井号且唯一。",
+      "表格合并口诀：colspan 跨列、rowspan 跨行，占了几格就少写几格。",
+      "表单提交三件套：控件必有 name；readonly 会提交、disabled 不提交；post 不等于加密。",
+      "文件上传铁律：method=\"post\" + enctype=\"multipart/form-data\" + input type=\"file\"。",
+      "CSS 优先级与伪类：ID > 类 > 标签；链接伪类严格按 LVHA 顺序写。",
+      "居中区分：text-align: center 居中文字，定宽 + margin: 0 auto 居中块级容器。",
+      "盒模型速算：实际宽 = width + 左右 padding + 左右 border；border 不写样式看不见。",
+      "浮动与背景：子全浮动父塌陷（父写定高）；背景百分比偏移 = (盒子 - 图片) × %。",
+      "JS 取值防坑：<input>.value 永远是字符串，做加法前必用 parseFloat() / Number()。",
+      "parseInt 与 parseFloat：parseInt（大写 I）遇小数点截断，parseFloat 认第 1 个小数点和 e。",
+      "作用域与运算符：let/const 块级作用域；a-- 先用后减，--a 先减再用；100 === \"100\" 为 false。",
+      "分支循环细节：if 括号后不加分号；switch 别忘 break；do...while 至少执行 1 次。",
+      "函数核心：要拿结果继续算必须写 return，alert 只弹窗不交值。",
+      "内置对象改不改原值：String 全不改；Array 中 push/pop/shift/unshift/reverse/splice/sort 会改原数组。",
+      "Date 牢记两个 0：月份 0–11（显示+1），星期 0–6（周日是 0）；getDate 是几号、getDay 是星期。"
+    ];
+
+    const QUIZ = [
+      // HTML (5)
+      { id: "q1", cat: "html", tag: "HTML · Class 4", stem: "关于 HTML 页内锚点跳转，下列写法完全正确的是？", opts: ["入口写 href=\"ch2\"，目标写 id=\"#ch2\"", "入口写 href=\"#ch2\"，目标写 id=\"ch2\"", "入口写 href=\"#ch2\"，目标写 id=\"#ch2\"", "入口写 target=\"#ch2\"，目标写 name=\"ch2\""], ans: 1, exp: "锚点入口 href 加 #，目标元素的 id 属性不加 #，且同一页面 id 应唯一。" },
+      { id: "q2", cat: "html", tag: "HTML · Class 5", stem: "在 3 列 HTML 表格的某一行中，第一个单元格写了 colspan=\"2\"，那么这一行一共应该写几个 td/th 单元格？", opts: ["1 个", "2 个", "3 个", "4 个"], ans: 1, exp: "colspan=\"2\" 占掉了 2 列，总列数是 3，所以这一行再写 1 个单元格即可，一共 2 个。" },
+      { id: "q3", cat: "html", tag: "HTML · Class 7", stem: "要让 HTML 表单支持文件上传，必须同时具备哪项配置？", opts: ["method=\"get\" 与 enctype=\"text/plain\"", "method=\"post\" 与 enctype=\"multipart/form-data\"", "method=\"post\" 与 type=\"text\"", "只需要 input type=\"file\"，form 属性随便"], ans: 1, exp: "文件上传必考铁律：form 必须设 method=\"post\" 和 enctype=\"multipart/form-data\"，内部配合 input type=\"file\"。" },
+      { id: "q4", cat: "html", tag: "HTML · Class 7", stem: "关于表单控件的 readonly 和 disabled 属性，说法正确的是？", opts: ["两者提交表单时都会把值发给服务器", "两者提交表单时都不会把值发给服务器", "readonly 的值会提交，disabled 的值不会提交", "disabled 的值会提交，readonly 的值不会提交"], ans: 2, exp: "readonly 只是只读但仍参与提交；disabled 表示禁用，提交表单时会被浏览器忽略。" },
+      { id: "q5", cat: "html", tag: "HTML · Class 7–8", stem: "下列关于表单控件的说法中，错误的是？", opts: ["同一组单选按钮（radio）必须设置相同的 name", "<textarea> 的默认文字应写在 value 属性中", "电话号码输入框推荐用 type=\"tel\" 而不是 number", "表单控件没有 name 属性时数据不会提交"], ans: 1, exp: "<textarea> 的默认内容必须写在 <textarea>默认内容</textarea> 两个标签之间，不能用 value。" },
+
+      // CSS (5)
+      { id: "q6", cat: "css", tag: "CSS · Class 12", stem: "为了避免链接样式互相覆盖，四个链接伪类在 CSS 中的推荐书写顺序是？", opts: [":hover → :active → :link → :visited", ":link → :visited → :hover → :active", ":link → :hover → :visited → :active", ":visited → :link → :active → :hover"], ans: 1, exp: "记住口诀 LVHA（LoVe HAte）：:link → :visited → :hover → :active。" },
+      { id: "q7", cat: "css", tag: "CSS · Class 14", stem: "标准盒模型下，某 div 设置 width: 220px; padding-left: 15px; border-left: 4px dashed #f00; border-right: 4px dashed #f00;，它的实际总宽度是多少？", opts: ["220px", "235px", "243px", "258px"], ans: 2, exp: "标准盒模型实际宽 = 220 + 15（左padding）+ 4（左border）+ 4（右border）= 243px（Class 14 课堂原题）。" },
+      { id: "q8", cat: "css", tag: "CSS · Class 12", stem: "关于 CSS 的 display 显示模式，下列说法正确的是？", opts: ["行内元素（inline）可以直接设置 width 和 height 生效", "块级元素（block）默认在同一行水平排列", "给 <a> 设置 display: block 后就可以设宽高且整块可点击", "img 默认是 block 块级元素，底部不会有缝隙"], ans: 2, exp: "inline 设宽高无效；block 独占一行；img 默认是行内置换元素（底部有约 4px 缝隙，常设 display: block 消除）。" },
+      { id: "q9", cat: "css", tag: "CSS · Class 15", stem: "盒子尺寸 900px × 600px，背景图片 640px × 640px，设置 background-position: 50% 50%; 后，图片左上角坐标 (x, y) 是？", opts: ["(450, 300)", "(130, -20)", "(260, -40)", "(320, 320)"], ans: 1, exp: "公式：(盒 - 图) × 百分比。x = (900 - 640) × 50% = 130，y = (600 - 640) × 50% = -20（Class 15 课堂原题）。" },
+      { id: "q10", cat: "css", tag: "CSS · Class 13–14", stem: "某父容器未设置 height，内部所有子元素都设置了 float: left，会出现什么现象？", opts: ["父容器自动撑开到所有子元素高度之和", "父容器发生高度塌陷，高度变为 0", "所有子元素会重叠在左上角", "margin: 0 auto 会自动居中浮动元素"], ans: 1, exp: "子元素浮动脱离文档流，未设高度的父容器会高度塌陷为 0（课堂案例通过给父容器写固定 height 解决）。" },
+
+      // JS Core (7)
+      { id: "q11", cat: "js-core", tag: "JS · Class 17–18", stem: "下列四个表达式的执行结果依次是：parseInt(\"-12.9px\")、parseFloat(\".2e2\")、typeof null、typeof []", opts: ["-13、0.2、\"null\"、\"array\"", "-12、20、\"object\"、\"object\"", "-12、NaN、\"object\"、\"array\"", "NaN、20、\"null\"、\"object\""], ans: 1, exp: "parseInt 遇小数点截断得 -12；parseFloat(\".2e2\") = 0.2×100 = 20；typeof null 和 typeof [] 都是 \"object\"。" },
+      { id: "q12", cat: "js-core", tag: "JS · Class 18", stem: "执行 let a = 100; console.log(a--); console.log(--a); 后，控制台依次输出什么？", opts: ["100、99", "99、98", "100、98", "99、99"], ans: 2, exp: "a-- 先输出 100 再把 a 变为 99；--a 先把 99 减为 98 再输出 98。" },
+      { id: "q13", cat: "js-core", tag: "JS · Class 18", stem: "关于变量命名与声明，下列说法完全正确的是？", opts: ["let 2a = 3 是合法的变量声明", "const 声明常量时可以先不赋值，后面再补赋值", "if (true) { let b = 2; } 在块外访问 b 会报 ReferenceError", "var 声明的变量具有块级作用域"], ans: 2, exp: "变量不能以数字开头；const 声明时必须赋值；var 没有块级作用域，let 具有块级作用域。" },
+      { id: "q14", cat: "js-core", tag: "JS · Class 19", stem: "设 let a = 100, b = 50, c = 150;，以下哪项结果为 false？", opts: ["a == \"100\"", "a > c || a > b", "!(a > c - b)", "a === \"100\""], ans: 3, exp: "a 是 number，\"100\" 是 string，=== 严格比较值和类型，所以 a === \"100\" 为 false；其余三项均为 true。" },
+      { id: "q15", cat: "js-core", tag: "JS · Class 20", stem: "在成绩分级 if...else if 结构中，如果把 if (score >= 60) alert('及格') 写在最前面、else if (score >= 90) alert('优秀') 写在后面，输入 95 会发生什么？", opts: ["弹窗提示“优秀”", "先弹窗“及格”，再弹窗“优秀”", "只弹窗提示“及格”", "报语法错误"], ans: 2, exp: "多分支自上而下短路执行，95 先满足 >= 60 就会只执行“及格”并立即结束整个 if 结构。" },
+      { id: "q16", cat: "js-core", tag: "JS · Class 21", stem: "关于循环与跳转语句，说法错误的是？", opts: ["do...while 即使初始条件为假，循环体也会至少执行 1 次", "switch 的 case 后面漏写 break 会发生向下穿透", "continue 会直接终止整个循环，不再执行后续轮次", "高斯求 1 到 100 的和时，for 循环条件应写 i <= 100 或 i < 101"], ans: 2, exp: "continue 只跳过“本次”循环剩余语句进入下一轮；彻底终止整个循环的是 break。" },
+      { id: "q17", cat: "js-core", tag: "JS · Class 22", stem: "函数 function max(a, b) { alert(a >= b ? a : b); } 没有写 return，那么 max(10, 20) / 2 的计算结果是？", opts: ["10", "20", "0", "NaN"], ans: 3, exp: "不写 return 的函数默认返回 undefined，undefined / 2 的结果是 NaN。" },
+
+      // JS Built-in Objects (7)
+      { id: "q18", cat: "js-obj", tag: "String · Class 23", stem: "设 let s = \"好好学习 天天向上\";，则 s.length、s.indexOf(\"好\")、s.slice(2, 6) 的结果依次是？", opts: ["8、1、\"学习 天天\"", "9、0、\"学习 天\"", "9、1、\"学习 天\"", "8、0、\"好学习 \""], ans: 1, exp: "含中间 1 个空格共 9 个字符；第一个“好”在索引 0；slice(2,6) 留头不留尾取索引 2,3,4,5 即 \"学习 天\"。" },
+      { id: "q19", cat: "js-obj", tag: "String · Class 23", stem: "下列关于 String 方法的说法中，正确的是？", opts: ["str.trim() 会删除字符串中间和两端的所有空格", "str.toUpperCase() 会直接修改原字符串 str", "str.split(\" \") 的返回值是一个数组", "str.indexOf(\"x\") 找不到时返回 0"], ans: 2, exp: "trim 只去两端空白；String 方法均不改原串；indexOf 找不到返回 -1；split 返回拆分后的字符串数组。" },
+      { id: "q20", cat: "js-obj", tag: "Array · Class 24", stem: "执行 let arr = [\"pingan\", \"leo\"]; let r = arr.push(\"robin\", \"hi\"); 后，r 的值是？", opts: ["[\"pingan\", \"leo\", \"robin\", \"hi\"]", "\"hi\"", "4", "2"], ans: 2, exp: "push() 和 unshift() 会原地修改原数组，并返回修改后的新数组长度（4）。" },
+      { id: "q21", cat: "js-obj", tag: "Array · Class 24", stem: "下列哪一组数组方法【全部】会直接改变原数组？", opts: ["concat、join、slice", "pop、push、splice、sort", "slice、indexOf、reverse", "join、shift、lastIndexOf"], ans: 1, exp: "改变原数组 7 大金刚：pop、push、shift、unshift、reverse、splice、sort；concat/join/slice/indexOf/lastIndexOf 不改原数组。" },
+      { id: "q22", cat: "js-obj", tag: "Date · Class 25", stem: "执行 let d = new Date(1949, 9, 1); 后，d 表示的日期以及 d.getMonth() 的返回值分别是？", opts: ["1949年9月1日，返回 9", "1949年10月1日，返回 9", "1949年10月1日，返回 10", "1949年9月1日，返回 8"], ans: 1, exp: "JS Date 月份从 0 开始计（0=1月，9=10月），所以表示 1949 年 10 月 1 日，getMonth() 返回 9。" },
+      { id: "q23", cat: "js-obj", tag: "Date · Class 25", stem: "关于 Date 对象的 getDate()、getDay() 与 new Date(2026)，说法正确的是？", opts: ["getDay() 返回 1–31 表示几号", "getDay() 返回 0 表示星期一", "getDate() 返回几号（1–31），getDay() 返回星期几（0 表示周日）", "new Date(2026) 创建的是 2026 年 1 月 1 日"], ans: 2, exp: "getDate 取几号（1–31），getDay 取星期（0–6，0 是周日）；new Date(2026) 只传 1 个数字会被当成 1970-01-01 起的 2026 毫秒。" },
+      { id: "q24", cat: "js-obj", tag: "Date · Class 25", stem: "已知目标时间与当前时间相差 diff 毫秒，计算倒计时中“剩余小时数（0–23）”的正确表达式是？", opts: ["Math.floor(diff / (1000 * 60 * 60))", "Math.floor((diff / (1000 * 60 * 60)) % 24)", "Math.floor((diff / (1000 * 60)) % 60)", "Math.floor((diff / 1000) % 24)"], ans: 1, exp: "diff / (1000 * 60 * 60) 得总小时数，再 % 24 去掉整天数部分，最后 Math.floor() 向下取整。" }
+    ];
+
+    const CHEATSHEET = [
+      { mod: "HTML", pair: "readonly vs disabled", diff: "readonly 只读但提交表单时会发送数据；disabled 禁用且不会提交数据。", tip: "只读能交，禁用不交" },
+      { mod: "HTML", pair: "href=\"#id\" vs id=\"id\"", diff: "锚点跳转入口的 href 必须加 #；目标元素的 id 属性不加 #。", tip: "入口带 #，目标不带 #" },
+      { mod: "HTML", pair: "get vs post", diff: "get 参数拼在 URL 后（适合搜索）；post 放请求体（适合大/表单/上传），但 post 不等于加密。", tip: "post ≠ 加密，上传必配 multipart" },
+      { mod: "CSS", pair: "text-align:center vs margin:0 auto", diff: "text-align: center 让内部文字/行内内容居中；固定宽度 + margin: 0 auto 让块级容器自身水平居中。", tip: "文字用 text-align，盒子用定宽+0 auto" },
+      { mod: "CSS", pair: "display 三模式", diff: "block 独占一行可设宽高；inline 同行且设宽高无效；inline-block 同行且可设宽高。", tip: "行内宽高无效，转块/行内块才行" },
+      { mod: "CSS", pair: "li a vs li > a", diff: "空格（后代选择器）选内部所有层级的 a；>（子代选择器）只选直接子元素 a。", tip: "空格全后代，大于号只亲儿子" },
+      { mod: "CSS", pair: "rgba() vs opacity", diff: "rgba() 仅让当前背景色或文字色透明；opacity 会让整个元素连同内部文字一起透明。", tip: "rgba 局部透明，opacity 整体透明" },
+      { mod: "JS 基础", pair: "parseInt vs parseFloat vs Number", diff: "parseInt 遇小数点截断；parseFloat 认第 1 个小数点和科学计数法；Number 要求整体合法且空串得 0。", tip: "parseInt 截断，Number(\"\") 是 0" },
+      { mod: "JS 基础", pair: "var vs let vs const", diff: "var 无块级作用域；let 块级可重赋值；const 块级声明必赋值且不可重绑定（对象属性可改）。", tip: "let/const 有块级，const 必初值" },
+      { mod: "JS 基础", pair: "== vs === vs =", diff: "= 是赋值；== 只比值会隐式转类型（100==\"100\" 为 true）；=== 比值和类型（为 false）。", tip: "两等比值，三等比值又比类型" },
+      { mod: "JS 流程", pair: "break vs continue", diff: "break 彻底结束当前整个循环或 switch；continue 跳过本次循环剩余语句进入下一轮。", tip: "break 全停，continue 跳一次" },
+      { mod: "DOM", pair: "innerText vs innerHTML", diff: "innerText 按纯文本输出（标签原样显示）；innerHTML 会解析其中的 HTML 标签（如敏感词标红）。", tip: "要渲染标签必须用 innerHTML" },
+      { mod: "Array", pair: "slice vs splice", diff: "slice(s,e) 不改原数组、留头不留尾截取；splice(idx,n,...) 原地修改原数组、删除/插入并返回被删项数组。", tip: "带 p 的 splice 会改原数组" },
+      { mod: "Array", pair: "push/unshift vs pop/shift", diff: "push(尾添)/unshift(头添) 返回新长度；pop(尾删)/shift(头删) 返回被删元素。4 个全改原数组。", tip: "添加返长度，删除返元素" },
+      { mod: "Date", pair: "getDate() vs getDay()", diff: "getDate() 返回几号（1–31）；getDay() 返回星期几（0–6，0 表示星期日）。", tip: "Date 几号，Day 星期（周日是 0）" },
+      { mod: "Date", pair: "数字月份 vs 字符串月份", diff: "new Date(1949, 9, 1) 月份 0–11（9=10月）；new Date(\"2027-02-05\") 字符串月份正常 1–12。", tip: "数字月从 0 起，字符串月从 1 起" }
+    ];
+
+    // ====================== 2. STATE ======================
+    const STORAGE_KEY = "web_final_review_v1";
+    const defaultState = () => ({
+      activeView: "guided",
+      activeStage: "s1",
+      stageStep: 0, // 0: points, 1: pitfalls, 2: check
+      completedStages: [],
+      activeClinic: "calc",
+      clozeMode: false,
+      quizAnswers: {},   // { qid: chosenIndex }
+      mistakes: [],      // array of qid
+      trapMissed: [],    // array of trap id
+      trapOk: [],        // array of trap id
+      mantrasDone: [],   // array of index
+      bugsFound: {},     // { bugId: [lineIdx, ...] }
+      quizCat: "all",
+      mockIds: null      // array of 10 qids or null
+    });
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        return Object.assign(defaultState(), JSON.parse(raw));
+      } catch (e) {
+        return defaultState();
+      }
+    }
+    let state = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      renderHeaderStats();
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    // ====================== 3. HEADER & NAV ======================
+    function renderHeaderStats() {
+      const doneCount = state.completedStages.length;
+      document.getElementById("stat-stages").textContent = `${doneCount}/${STAGES.length}`;
+
+      const answeredIds = Object.keys(state.quizAnswers);
+      let correct = 0;
+      answeredIds.forEach(id => {
+        const q = QUIZ.find(x => x.id === id);
+        if (q && state.quizAnswers[id] === q.ans) correct++;
+      });
+      document.getElementById("stat-acc").textContent = answeredIds.length
+        ? `${Math.round((correct / answeredIds.length) * 100)}% (${correct}/${answeredIds.length})`
+        : "未作答";
+
+      const mTotal = state.mistakes.length + state.trapMissed.length;
+      document.getElementById("stat-mistakes").textContent = String(mTotal);
+      document.getElementById("tab-mistake-badge").textContent = String(mTotal);
+
+      const stageRatio = doneCount / STAGES.length;
+      const quizRatio = Math.min(1, answeredIds.length / QUIZ.length);
+      const pct = Math.round((stageRatio * 0.6 + quizRatio * 0.4) * 100);
+      document.getElementById("overall-progress").style.width = `${pct}%`;
+    }
+
+    function switchView(viewId) {
+      state.activeView = viewId;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.view === viewId));
+      document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + viewId));
+      if (viewId === "guided") renderGuided();
+      if (viewId === "clinics") renderClinic();
+      if (viewId === "quiz") renderQuiz();
+      if (viewId === "cheatsheet") renderCheatSheet();
+      if (viewId === "mistakes") renderMistakes();
+      saveState();
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+
+    document.getElementById("btn-reset-all").addEventListener("click", () => {
+      if (!confirm("确定清空所有关卡进度、刷题记录和错题本吗？")) return;
+      state = defaultState();
+      saveState();
+      switchView("guided");
+    });
+
+    // ====================== 4. VIEW 1: GUIDED MODE ======================
+    function renderGuided() {
+      const listEl = document.getElementById("stage-list");
+      listEl.innerHTML = STAGES.map(st => {
+        const done = state.completedStages.includes(st.id);
+        const active = state.activeStage === st.id;
+        return `
+          <button class="stage-item ${active ? "active" : ""} ${done ? "done" : ""}" data-stage="${st.id}" type="button">
+            <div class="stage-meta">
+              <span>${st.num} · ${st.range}</span>
+              <span>${done ? "✅ 已通关" : "进行中"}</span>
+            </div>
+            <div class="stage-title">${st.title}</div>
+          </button>`;
+      }).join("");
+
+      listEl.querySelectorAll(".stage-item").forEach(el => {
+        el.addEventListener("click", () => {
+          state.activeStage = el.dataset.stage;
+          state.stageStep = 0;
+          saveState();
+          renderGuided();
+        });
+      });
+
+      const st = STAGES.find(s => s.id === state.activeStage) || STAGES[0];
+      const idx = STAGES.indexOf(st);
+      const isDone = state.completedStages.includes(st.id);
+      const detailEl = document.getElementById("stage-detail");
+
+      let stepBody = "";
+      if (state.stageStep === 0) {
+        stepBody = `
+          <div class="callout callout-info"><strong>本关目标：</strong>${st.goal}</div>
+          <div class="grid-2">
+            ${st.points.map(p => `
+              <div class="card" style="margin-bottom:0; background:#fbfcfe;">
+                <h3 style="margin-top:0;">${p.t}</h3>
+                <div style="font-size:13.8px;">${p.d}</div>
+              </div>`).join("")}
+          </div>
+          <div class="flex-between" style="margin-top:16px;">
+            <span class="muted">看完这 4 张核心卡，进入下一步扫清易错坑位</span>
+            <button class="btn btn-primary" id="btn-next-step" type="button">下一步：查看本关应试避坑 →</button>
+          </div>`;
+      } else if (state.stageStep === 1) {
+        stepBody = `
+          <div class="callout callout-warn">
+            <strong>本关高频考坑（做题前必扫一眼）：</strong>
+            <ul style="margin:8px 0 0; padding-left:20px;">
+              ${st.pitfalls.map(x => `<li style="margin-bottom:6px;">${x}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="flex-between" style="margin-top:16px;">
+            <button class="btn" id="btn-prev-step" type="button">← 返回核心纲要</button>
+            <button class="btn btn-primary" id="btn-next-step" type="button">下一步：做 3 题过关检验 →</button>
+          </div>`;
+      } else {
+        const qs = st.checkIds.map(id => QUIZ.find(q => q.id === id)).filter(Boolean);
+        const allCorrect = qs.every(q => state.quizAnswers[q.id] === q.ans);
+        stepBody = `
+          <div class="callout ${allCorrect ? "callout-ok" : "callout-info"}">
+            ${allCorrect ? "🎉 本关检验题全部答对！可以标记通关并进入下一关。" : "完成下方 3 道过关检验题（答错会自动加入错题本并给出解析）："}
+          </div>
+          <div id="stage-quiz-host">${qs.map((q, i) => renderQuizCardHTML(q, i + 1)).join("")}</div>
+          <div class="flex-between" style="margin-top:14px;">
+            <button class="btn" id="btn-prev-step" type="button">← 返回避坑提示</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-ok" id="btn-mark-done" type="button">${isDone ? "✅ 本关已通关" : "标记本关通关"}</button>
+              ${idx < STAGES.length - 1 ? `<button class="btn btn-primary" id="btn-next-stage" type="button">进入下一关（${STAGES[idx + 1].num}） →</button>` : `<button class="btn btn-primary" id="btn-go-clinics" type="button">全部学完！进入应试专栏 →</button>`}
+            </div>
+          </div>`;
+      }
+
+      detailEl.innerHTML = `
+        <div class="card">
+          <div class="flex-between" style="margin-bottom:10px;">
+            <div>
+              <span class="q-tag">${st.num} · ${st.range}</span>
+              <h2 style="margin:6px 0 0;">${st.title}</h2>
+            </div>
+            <span class="muted">${isDone ? "✅ 已通关" : "未通关"}</span>
+          </div>
+          <div class="stepper">
+            <button class="step-pill ${state.stageStep === 0 ? "active" : ""}" data-step="0" type="button">Step 1 核心纲要</button>
+            <button class="step-pill ${state.stageStep === 1 ? "active" : ""}" data-step="1" type="button">Step 2 应试避坑</button>
+            <button class="step-pill ${state.stageStep === 2 ? "active" : ""}" data-step="2" type="button">Step 3 过关检验</button>
+          </div>
+          ${stepBody}
+        </div>`;
+
+      detailEl.querySelectorAll(".step-pill").forEach(b => {
+        b.addEventListener("click", () => {
+          state.stageStep = Number(b.dataset.step);
+          saveState();
+          renderGuided();
+        });
+      });
+
+      const nextBtn = detailEl.querySelector("#btn-next-step");
+      if (nextBtn) nextBtn.addEventListener("click", () => { state.stageStep++; saveState(); renderGuided(); });
+      const prevBtn = detailEl.querySelector("#btn-prev-step");
+      if (prevBtn) prevBtn.addEventListener("click", () => { state.stageStep--; saveState(); renderGuided(); });
+
+      const markBtn = detailEl.querySelector("#btn-mark-done");
+      if (markBtn) markBtn.addEventListener("click", () => {
+        if (!state.completedStages.includes(st.id)) state.completedStages.push(st.id);
+        saveState();
+        renderGuided();
+      });
+
+      const nextStageBtn = detailEl.querySelector("#btn-next-stage");
+      if (nextStageBtn) nextStageBtn.addEventListener("click", () => {
+        if (!state.completedStages.includes(st.id)) state.completedStages.push(st.id);
+        state.activeStage = STAGES[idx + 1].id;
+        state.stageStep = 0;
+        saveState();
+        renderGuided();
+      });
+
+      const goClinics = detailEl.querySelector("#btn-go-clinics");
+      if (goClinics) goClinics.addEventListener("click", () => {
+        if (!state.completedStages.includes(st.id)) state.completedStages.push(st.id);
+        switchView("clinics");
+      });
+
+      const host = detailEl.querySelector("#stage-quiz-host");
+      if (host) bindQuizEvents(host, () => renderGuided());
+    }
+
+    // ====================== 5. VIEW 2: EXAM CLINICS ======================
+    document.querySelectorAll("#clinic-subtabs .subtab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.activeClinic = btn.dataset.clinic;
+        saveState();
+        renderClinic();
+      });
+    });
+
+    function renderClinic() {
+      document.querySelectorAll("#clinic-subtabs .subtab-btn").forEach(b =>
+        b.classList.toggle("active", b.dataset.clinic === state.activeClinic)
+      );
+      const box = document.getElementById("clinic-content");
+
+      if (state.activeClinic === "calc") {
+        box.innerHTML = `
+          <div class="grid-2">
+            <div class="card">
+              <h2>标准盒模型总尺寸速算器（Class 14）</h2>
+              <p class="muted" style="margin-top:0;">调参数实时算总宽/总高，考试不再漏加 padding 和 border。</p>
+              <div class="calc-controls">
+                <div class="calc-field"><label>width (px)</label><input id="bm-w" type="number" value="220"></div>
+                <div class="calc-field"><label>height (px)</label><input id="bm-h" type="number" value="100"></div>
+                <div class="calc-field"><label>左右 padding 各 (px)</label><input id="bm-px" type="number" value="15"></div>
+                <div class="calc-field"><label>上下 padding 各 (px)</label><input id="bm-py" type="number" value="15"></div>
+                <div class="calc-field"><label>单边 border (px)</label><input id="bm-b" type="number" value="4"></div>
+                <div class="calc-field"><label>单边 margin (px)</label><input id="bm-m" type="number" value="10"></div>
+              </div>
+              <div class="box-stage">
+                <div class="bm-margin" id="vis-m">
+                  <div class="bm-border" id="vis-b">
+                    <div class="bm-padding" id="vis-p">
+                      <div class="bm-content" id="vis-c">content</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="callout callout-info" id="bm-formula" style="margin-top:12px;"></div>
+            </div>
+
+            <div class="card">
+              <h2>背景图百分比定位速算器（Class 15）</h2>
+              <p class="muted" style="margin-top:0;">默认预置 Class 15 原题（盒子 900×600，图片 640×640，50% 50%）。</p>
+              <div class="calc-controls">
+                <div class="calc-field"><label>盒子宽 (px)</label><input id="bg-bw" type="number" value="900"></div>
+                <div class="calc-field"><label>盒子高 (px)</label><input id="bg-bh" type="number" value="600"></div>
+                <div class="calc-field"><label>图片宽 (px)</label><input id="bg-iw" type="number" value="640"></div>
+                <div class="calc-field"><label>图片高 (px)</label><input id="bg-ih" type="number" value="640"></div>
+                <div class="calc-field"><label>水平位置 (%)</label><input id="bg-px" type="number" value="50"></div>
+                <div class="calc-field"><label>垂直位置 (%)</label><input id="bg-py" type="number" value="50"></div>
+              </div>
+              <div class="bg-stage" id="bg-stage" style="width:270px; height:180px;">
+                <div class="bg-img-sim" id="bg-img-sim">背景图</div>
+              </div>
+              <div class="callout callout-info" id="bg-formula" style="margin-top:12px;"></div>
+            </div>
+          </div>`;
+
+        const updateBM = () => {
+          const w = Number(document.getElementById("bm-w").value) || 0;
+          const h = Number(document.getElementById("bm-h").value) || 0;
+          const px = Math.max(0, Number(document.getElementById("bm-px").value) || 0);
+          const py = Math.max(0, Number(document.getElementById("bm-py").value) || 0);
+          const b = Math.max(0, Number(document.getElementById("bm-b").value) || 0);
+          const m = Number(document.getElementById("bm-m").value) || 0;
+          const totalW = w + px * 2 + b * 2;
+          const totalH = h + py * 2 + b * 2;
+          const scale = Math.min(1, 200 / Math.max(1, totalW));
+          document.getElementById("vis-c").style.width = Math.max(56, w * scale) + "px";
+          document.getElementById("vis-c").style.height = Math.max(36, h * scale) + "px";
+          document.getElementById("vis-c").textContent = `${w}×${h}`;
+          document.getElementById("vis-p").style.padding = `${Math.min(20, py * scale)}px ${Math.min(24, px * scale)}px`;
+          document.getElementById("vis-b").style.padding = `${Math.min(10, Math.max(1, b * scale))}px`;
+          document.getElementById("vis-m").style.padding = `${Math.min(18, Math.max(2, Math.abs(m) * scale))}px`;
+          document.getElementById("bm-formula").innerHTML =
+            `<strong>实际总宽：</strong><code>${w} + ${px}×2 + ${b}×2 = ${totalW}px</code><br>` +
+            `<strong>实际总高：</strong><code>${h} + ${py}×2 + ${b}×2 = ${totalH}px</code><br>` +
+            `<span class="muted">占外部布局宽（含左右 margin）：${totalW + m * 2}px；透明边框仍计入总宽！</span>`;
+        };
+        ["bm-w","bm-h","bm-px","bm-py","bm-b","bm-m"].forEach(id =>
+          document.getElementById(id).addEventListener("input", updateBM)
+        );
+        updateBM();
+
+        const updateBG = () => {
+          const bw = Math.max(1, Number(document.getElementById("bg-bw").value) || 1);
+          const bh = Math.max(1, Number(document.getElementById("bg-bh").value) || 1);
+          const iw = Math.max(1, Number(document.getElementById("bg-iw").value) || 1);
+          const ih = Math.max(1, Number(document.getElementById("bg-ih").value) || 1);
+          const px = Number(document.getElementById("bg-px").value) || 0;
+          const py = Number(document.getElementById("bg-py").value) || 0;
+          const x = ((bw - iw) * px) / 100;
+          const y = ((bh - ih) * py) / 100;
+          const scale = Math.min(270 / bw, 170 / bh);
+          const st = document.getElementById("bg-stage");
+          st.style.width = Math.round(bw * scale) + "px";
+          st.style.height = Math.round(bh * scale) + "px";
+          const im = document.getElementById("bg-img-sim");
+          im.style.width = Math.round(iw * scale) + "px";
+          im.style.height = Math.round(ih * scale) + "px";
+          im.style.left = Math.round(x * scale) + "px";
+          im.style.top = Math.round(y * scale) + "px";
+          im.textContent = `${iw}×${ih}`;
+          document.getElementById("bg-formula").innerHTML =
+            `<strong>水平偏移 x：</strong><code>(${bw} - ${iw}) × ${px}% = ${x}px</code><br>` +
+            `<strong>垂直偏移 y：</strong><code>(${bh} - ${ih}) × ${py}% = ${y}px</code><br>` +
+            `<span class="muted">${x < 0 || y < 0 ? "出现负值说明图片超出盒子边界，超出部分会被裁切。" : "图片完全落在盒子内部，空白处露出 background-color。"}</span>`;
+        };
+        ["bg-bw","bg-bh","bg-iw","bg-ih","bg-px","bg-py"].forEach(id =>
+          document.getElementById(id).addEventListener("input", updateBG)
+        );
+        updateBG();
+
+      } else if (state.activeClinic === "traps") {
+        box.innerHTML = `
+          <div class="callout callout-info" style="margin-top:0;">
+            <strong>使用建议：</strong>先看代码在心里默算输出，再点“揭晓答案”，算错直接点“踩坑了”自动记进错题本！
+          </div>
+          <div class="grid-2">
+            ${TRAPS.map(t => {
+              const ok = state.trapOk.includes(t.id);
+              const missed = state.trapMissed.includes(t.id);
+              return `
+                <div class="card" style="margin-bottom:0;" data-trap-card="${t.id}">
+                  <div class="flex-between">
+                    <h3 style="margin:0;">${t.title}</h3>
+                    <span class="muted">${ok ? "✅ 已掌握" : missed ? "⚠️ 在错题本" : ""}</span>
+                  </div>
+                  <pre class="code-box">${escapeHtml(t.code)}</pre>
+                  <button class="btn btn-primary btn-sm btn-reveal" data-id="${t.id}" type="button">揭晓答案与解析</button>
+                  <div class="trap-ans" id="trap-ans-${t.id}" style="display:none; margin-top:10px;">
+                    <div class="callout callout-ok" style="margin:0 0 8px;">
+                      <strong>正确答案：</strong><code>${escapeHtml(t.answer)}</code><br>
+                      <span>${t.explain}</span>
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                      <button class="btn btn-sm btn-ok btn-trap-ok" data-id="${t.id}" type="button">口算对了 ✅</button>
+                      <button class="btn btn-sm btn-amber btn-trap-miss" data-id="${t.id}" type="button">踩坑了 ❌ 加入错题本</button>
+                    </div>
+                  </div>
+                </div>`;
+            }).join("")}
+          </div>`;
+
+        box.querySelectorAll(".btn-reveal").forEach(b => {
+          b.addEventListener("click", () => {
+            const el = document.getElementById("trap-ans-" + b.dataset.id);
+            el.style.display = el.style.display === "none" ? "block" : "none";
+          });
+        });
+        box.querySelectorAll(".btn-trap-ok").forEach(b => {
+          b.addEventListener("click", () => {
+            const id = b.dataset.id;
+            if (!state.trapOk.includes(id)) state.trapOk.push(id);
+            state.trapMissed = state.trapMissed.filter(x => x !== id);
+            saveState();
+            renderClinic();
+          });
+        });
+        box.querySelectorAll(".btn-trap-miss").forEach(b => {
+          b.addEventListener("click", () => {
+            const id = b.dataset.id;
+            if (!state.trapMissed.includes(id)) state.trapMissed.push(id);
+            state.trapOk = state.trapOk.filter(x => x !== id);
+            saveState();
+            renderClinic();
+          });
+        });
+
+      } else if (state.activeClinic === "bugs") {
+        box.innerHTML = `
+          <div class="callout callout-warn" style="margin-top:0;">
+            <strong>玩法：</strong>直接点击代码里你认为<strong>有错的那一行</strong>，找出每段代码的全部 2 处高频考场 bug！
+          </div>
+          ${BUGS.map(b => {
+            const found = state.bugsFound[b.id] || [];
+            const totalBugs = Object.keys(b.bugs).length;
+            return `
+              <div class="card">
+                <div class="flex-between" style="margin-bottom:8px;">
+                  <h3 style="margin:0;">${b.title}</h3>
+                  <span class="q-tag">已找出 ${found.length} / ${totalBugs}</span>
+                </div>
+                <div class="bug-code" data-bug-id="${b.id}">
+                  ${b.lines.map((ln, idx) => `
+                    <div class="bug-line ${found.includes(idx) ? "found" : ""}" data-line="${idx}">
+                      <span class="bug-ln">${idx + 1}</span>
+                      <span>${escapeHtml(ln)}</span>
+                    </div>`).join("")}
+                </div>
+                <div id="bug-fb-${b.id}" style="margin-top:10px;">
+                  ${found.map(li => `<div class="callout callout-ok" style="margin:6px 0;">第 ${li + 1} 行：${b.bugs[li]}</div>`).join("")}
+                </div>
+              </div>`;
+          }).join("")}`;
+
+        box.querySelectorAll(".bug-code .bug-line").forEach(row => {
+          row.addEventListener("click", () => {
+            const bugId = row.parentElement.dataset.bugId;
+            const li = Number(row.dataset.line);
+            const bugObj = BUGS.find(x => x.id === bugId);
+            const fb = document.getElementById("bug-fb-" + bugId);
+            if (bugObj.bugs[li]) {
+              state.bugsFound[bugId] = state.bugsFound[bugId] || [];
+              if (!state.bugsFound[bugId].includes(li)) state.bugsFound[bugId].push(li);
+              saveState();
+              renderClinic();
+            } else {
+              row.classList.add("miss");
+              const hint = document.createElement("div");
+              hint.className = "callout callout-err";
+              hint.style.margin = "6px 0";
+              hint.textContent = `第 ${li + 1} 行没有语法或考点错误，再检查别的行！`;
+              fb.prepend(hint);
+              setTimeout(() => { row.classList.remove("miss"); hint.remove(); }, 1800);
+            }
+          });
+        });
+
+      } else if (state.activeClinic === "skeletons") {
+        box.innerHTML = `
+          <div class="card">
+            <div class="flex-between">
+              <div>
+                <h2 style="margin-bottom:4px;">上机 / 编程大题 7 套必背骨架</h2>
+                <div class="muted">打开“挖空默写模式”会把核心考点词盖住，点击单个橙色空位即可偷看答案。</div>
+              </div>
+              <button class="btn ${state.clozeMode ? "btn-primary" : "btn-amber"}" id="btn-toggle-cloze" type="button">
+                ${state.clozeMode ? "已开启：挖空默写模式（点击切回完整）" : "开启：挖空默写模式"}
+              </button>
+            </div>
+          </div>
+          <div class="grid-2">
+            ${SKELETONS.map(sk => {
+              const rendered = sk.lines.map(line => {
+                const esc = escapeHtml(line);
+                if (!state.clozeMode) {
+                  return esc.replace(/\[\[([^\]]+)\]\]/g, '<strong style="color:#93c5fd;">$1</strong>');
+                }
+                return esc.replace(/\[\[([^\]]+)\]\]/g, (_, tok) =>
+                  `<span class="cloze-blank" data-ans="${tok}" title="点击查看答案">???</span>`
+                );
+              }).join("\n");
+              return `
+                <div class="card" style="margin-bottom:0;">
+                  <h3 style="margin-top:0;">${sk.title}</h3>
+                  <pre class="code-box">${rendered}</pre>
+                </div>`;
+            }).join("")}
+          </div>`;
+
+        document.getElementById("btn-toggle-cloze").addEventListener("click", () => {
+          state.clozeMode = !state.clozeMode;
+          saveState();
+          renderClinic();
+        });
+        box.querySelectorAll(".cloze-blank").forEach(el => {
+          el.addEventListener("click", () => {
+            if (el.classList.contains("revealed")) {
+              el.classList.remove("revealed");
+              el.textContent = "???";
+            } else {
+              el.classList.add("revealed");
+              el.textContent = el.dataset.ans;
+            }
+          });
+        });
+
+      } else if (state.activeClinic === "mantras") {
+        const done = state.mantrasDone.length;
+        box.innerHTML = `
+          <div class="card">
+            <div class="flex-between" style="margin-bottom:12px;">
+              <div>
+                <h2 style="margin-bottom:4px;">考场 16 条绝杀口诀（逐条勾选背熟）</h2>
+                <div class="muted">已背熟：<strong>${done} / ${MANTRAS.length}</strong> 条</div>
+              </div>
+              <button class="btn btn-sm" id="btn-check-all-mantras" type="button">全部勾选 / 取消</button>
+            </div>
+            ${MANTRAS.map((m, i) => {
+              const ck = state.mantrasDone.includes(i);
+              return `
+                <label class="mantra-item ${ck ? "checked" : ""}">
+                  <input type="checkbox" data-idx="${i}" ${ck ? "checked" : ""}>
+                  <span><strong>${i + 1}. </strong>${escapeHtml(m)}</span>
+                </label>`;
+            }).join("")}
+          </div>`;
+
+        box.querySelectorAll(".mantra-item input").forEach(inp => {
+          inp.addEventListener("change", () => {
+            const idx = Number(inp.dataset.idx);
+            if (inp.checked && !state.mantrasDone.includes(idx)) state.mantrasDone.push(idx);
+            if (!inp.checked) state.mantrasDone = state.mantrasDone.filter(x => x !== idx);
+            saveState();
+            renderClinic();
+          });
+        });
+        document.getElementById("btn-check-all-mantras").addEventListener("click", () => {
+          state.mantrasDone = state.mantrasDone.length === MANTRAS.length ? [] : MANTRAS.map((_, i) => i);
+          saveState();
+          renderClinic();
+        });
+      }
+    }
+
+    // ====================== 6. VIEW 3: QUIZ ENGINE ======================
+    function renderQuizCardHTML(q, displayNo) {
+      const chosen = state.quizAnswers[q.id];
+      const answered = chosen !== undefined;
+      const letters = ["A", "B", "C", "D"];
+      return `
+        <div class="q-card" data-qid="${q.id}">
+          <div class="q-head">
+            <span class="q-tag">${q.tag}</span>
+            <span>第 ${displayNo} 题 ${answered ? (chosen === q.ans ? "· ✅ 正确" : "· ❌ 错误") : ""}</span>
+          </div>
+          <div class="q-stem">${escapeHtml(q.stem)}</div>
+          <div class="opt-list">
+            ${q.opts.map((opt, idx) => {
+              let cls = "";
+              if (answered) {
+                if (idx === q.ans) cls = "correct";
+                else if (idx === chosen) cls = "wrong";
+              }
+              return `<button class="opt-btn ${cls}" data-idx="${idx}" ${answered ? "disabled" : ""} type="button"><strong>${letters[idx]}.</strong> ${escapeHtml(opt)}</button>`;
+            }).join("")}
+          </div>
+          ${answered ? `
+            <div class="explain-box">
+              <strong>解析：</strong>${escapeHtml(q.exp)}
+              <div style="margin-top:8px;">
+                <button class="btn btn-sm btn-redo-q" data-qid="${q.id}" type="button">重做本题</button>
+              </div>
+            </div>` : ""}
+        </div>`;
+    }
+
+    function bindQuizEvents(container, onChange) {
+      container.querySelectorAll(".opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = btn.closest(".q-card").dataset.qid;
+          const idx = Number(btn.dataset.idx);
+          const q = QUIZ.find(x => x.id === qid);
+          state.quizAnswers[qid] = idx;
+          if (idx !== q.ans) {
+            if (!state.mistakes.includes(qid)) state.mistakes.push(qid);
+          } else {
+            state.mistakes = state.mistakes.filter(x => x !== qid);
+          }
+          saveState();
+          onChange();
+        });
+      });
+      container.querySelectorAll(".btn-redo-q").forEach(btn => {
+        btn.addEventListener("click", () => {
+          delete state.quizAnswers[btn.dataset.qid];
+          saveState();
+          onChange();
+        });
+      });
+    }
+
+    document.querySelectorAll("#quiz-filters .subtab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.mockIds = null;
+        state.quizCat = btn.dataset.cat;
+        saveState();
+        renderQuiz();
+      });
+    });
+
+    document.getElementById("btn-mock-exam").addEventListener("click", () => {
+      const shuffled = [...QUIZ].sort(() => Math.random() - 0.5).slice(0, 10).map(q => q.id);
+      shuffled.forEach(id => { delete state.quizAnswers[id]; });
+      state.mockIds = shuffled;
+      saveState();
+      renderQuiz();
+    });
+
+    document.getElementById("btn-show-all-quiz").addEventListener("click", () => {
+      state.mockIds = null;
+      state.quizCat = "all";
+      saveState();
+      renderQuiz();
+    });
+
+    function renderQuiz() {
+      document.querySelectorAll("#quiz-filters .subtab-btn").forEach(b =>
+        b.classList.toggle("active", !state.mockIds && b.dataset.cat === state.quizCat)
+      );
+      const list = state.mockIds
+        ? state.mockIds.map(id => QUIZ.find(q => q.id === id)).filter(Boolean)
+        : (state.quizCat === "all" ? QUIZ : QUIZ.filter(q => q.cat === state.quizCat));
+
+      const answered = list.filter(q => state.quizAnswers[q.id] !== undefined);
+      const right = answered.filter(q => state.quizAnswers[q.id] === q.ans);
+      const sumEl = document.getElementById("quiz-summary");
+      if (state.mockIds) {
+        sumEl.innerHTML = `
+          <div class="callout ${answered.length === list.length ? "callout-ok" : "callout-info"}">
+            <strong>模拟小测模式（随机 10 题）：</strong>已答 ${answered.length}/${list.length}，当前得分 <strong>${right.length * 10} / 100</strong>
+          </div>`;
+      } else {
+        sumEl.innerHTML = "";
+      }
+
+      const host = document.getElementById("quiz-list");
+      host.innerHTML = list.map((q, i) => renderQuizCardHTML(q, i + 1)).join("");
+      bindQuizEvents(host, () => renderQuiz());
+    }
+
+    // ====================== 7. VIEW 4: CHEAT SHEET ======================
+    function renderCheatSheet() {
+      const kw = (document.getElementById("cheat-search").value || "").trim().toLowerCase();
+      const rows = CHEATSHEET.filter(r =>
+        !kw || (r.mod + r.pair + r.diff + r.tip).toLowerCase().includes(kw)
+      );
+      document.getElementById("cheat-tbody").innerHTML = rows.length
+        ? rows.map(r => `
+            <tr>
+              <td><span class="q-tag">${r.mod}</span></td>
+              <td><strong>${escapeHtml(r.pair)}</strong></td>
+              <td>${escapeHtml(r.diff)}</td>
+              <td style="color:var(--primary-dark); font-weight:600;">${escapeHtml(r.tip)}</td>
+            </tr>`).join("")
+        : `<tr><td colspan="4" class="muted" style="text-align:center;">没有匹配到相关易混词条，换个关键词试试。</td></tr>`;
+    }
+    document.getElementById("cheat-search").addEventListener("input", renderCheatSheet);
+
+    // ====================== 8. VIEW 5: MISTAKES ======================
+    document.getElementById("btn-clear-mistakes").addEventListener("click", () => {
+      state.mistakes = [];
+      state.trapMissed = [];
+      saveState();
+      renderMistakes();
+    });
+
+    function renderMistakes() {
+      const host = document.getElementById("mistakes-list");
+      const mQs = state.mistakes.map(id => QUIZ.find(q => q.id === id)).filter(Boolean);
+      const mTraps = state.trapMissed.map(id => TRAPS.find(t => t.id === id)).filter(Boolean);
+
+      if (!mQs.length && !mTraps.length) {
+        host.innerHTML = `<div class="card"><div class="callout callout-ok" style="margin:0;">目前错题本为空 🎉 去做刷题或读代码陷阱挑战一下吧！</div></div>`;
+        return;
+      }
+
+      let html = "";
+      if (mQs.length) {
+        html += `<h3 style="margin:6px 0 10px; color:var(--primary-dark);">刷题错题（${mQs.length} 题，重做答对自动移出）</h3>`;
+        html += mQs.map((q, i) => renderQuizCardHTML(q, i + 1)).join("");
+      }
+      if (mTraps.length) {
+        html += `<h3 style="margin:18px 0 10px; color:var(--primary-dark);">读代码踩坑项（${mTraps.length} 题）</h3>`;
+        html += mTraps.map(t => `
+          <div class="card">
+            <div class="flex-between">
+              <h3 style="margin:0;">${t.title}</h3>
+              <button class="btn btn-sm btn-ok btn-clear-trap" data-id="${t.id}" type="button">已弄懂，移出 ✅</button>
+            </div>
+            <pre class="code-box">${escapeHtml(t.code)}</pre>
+            <div class="callout callout-ok" style="margin:0;"><strong>答案：</strong><code>${escapeHtml(t.answer)}</code> —— ${t.explain}</div>
+          </div>`).join("");
+      }
+
+      host.innerHTML = html;
+      bindQuizEvents(host, () => renderMistakes());
+      host.querySelectorAll(".btn-clear-trap").forEach(b => {
+        b.addEventListener("click", () => {
+          state.trapMissed = state.trapMissed.filter(x => x !== b.dataset.id);
+          if (!state.trapOk.includes(b.dataset.id)) state.trapOk.push(b.dataset.id);
+          saveState();
+          renderMistakes();
+        });
+      });
+    }
+
+    // ====================== 9. INIT ======================
+    renderHeaderStats();
+    switchView(state.activeView || "guided");
+  </script>
+</body>
+</html>
