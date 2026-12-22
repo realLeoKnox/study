@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>计算机网络 · 期末交互引导式复习与应试专栏</title>
+<style>
+  :root {
+    --bg: #f4f7f8;
+    --surface: #ffffff;
+    --surface-alt: #edf4f5;
+    --border: #d5e0e3;
+    --primary: #176779;
+    --primary-dark: #114e5c;
+    --accent: #8f2d21;
+    --accent-bg: #fdf2f0;
+    --warn: #6b5827;
+    --warn-bg: #fcfaf5;
+    --ok: #1d6b47;
+    --ok-bg: #eaf6ef;
+    --text: #1c2c34;
+    --muted: #5b6b73;
+    --mono: "SF Mono", Menlo, Monaco, Consolas, monospace;
+    --sans: "Hiragino Sans GB", "PingFang SC", "Noto Sans CJK SC", -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.55;
+    font-size: 15px;
+  }
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: #ffffff;
+    border-bottom: 1.5px solid var(--primary);
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 18px;
+    color: var(--primary);
+  }
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .progress-pill {
+    font-size: 12.5px;
+    background: var(--surface-alt);
+    color: var(--primary);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+
+  .container {
+    max-width: 1220px;
+    margin: 18px auto 40px;
+    padding: 0 16px;
+  }
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* Guided Layout */
+  .guided-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  .guided-grid > *, .two-col > * {
+    min-width: 0;
+  }
+  @media (max-width: 860px) {
+    .guided-grid { grid-template-columns: 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    header.topbar { position: static; padding: 10px 14px; }
+  }
+  .sidebar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    position: sticky;
+    top: 76px;
+  }
+  @media (max-width: 860px) {
+    .sidebar { position: static; }
+  }
+  .sidebar h3 {
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: var(--primary);
+  }
+  .step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 6px;
+    border: 1px solid transparent;
+    transition: background .15s;
+  }
+  .step-item:hover { background: var(--surface-alt); }
+  .step-item.active {
+    background: var(--surface-alt);
+    border-color: var(--primary);
+  }
+  .step-num {
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+  .step-item.active .step-num { background: var(--primary); color: #fff; }
+  .step-item.done .step-num { background: var(--ok); color: #fff; }
+  .step-title { font-size: 13.5px; font-weight: 600; }
+  .step-sub { font-size: 11.5px; color: var(--muted); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    color: var(--primary);
+  }
+  .card h3 {
+    margin: 14px 0 6px;
+    font-size: 15px;
+    color: var(--primary-dark);
+  }
+  .callout {
+    background: var(--surface-alt);
+    border-left: 4px solid var(--primary);
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin: 10px 0;
+    font-size: 13.8px;
+  }
+  .callout.warn {
+    background: var(--accent-bg);
+    border-left-color: var(--accent);
+  }
+  .callout.tip {
+    background: var(--warn-bg);
+    border-left-color: var(--warn);
+  }
+  .callout strong.tag {
+    display: inline-block;
+    margin-bottom: 3px;
+    color: var(--primary-dark);
+  }
+  .callout.warn strong.tag { color: var(--accent); }
+  .callout.tip strong.tag { color: var(--warn); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 13.5px;
+  }
+  th, td {
+    border-bottom: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface-alt);
+    color: var(--primary-dark);
+    font-weight: 700;
+  }
+  code {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    background: #eef3f5;
+    padding: 1.5px 5px;
+    border-radius: 4px;
+    color: #134a57;
+  }
+  pre {
+    background: #17242b;
+    color: #e6f0f3;
+    padding: 12px 14px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .btn-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .btn {
+    border: 1px solid var(--primary);
+    background: var(--primary);
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 7px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn.secondary {
+    background: #fff;
+    color: var(--primary);
+  }
+  .btn.ok {
+    background: var(--ok);
+    border-color: var(--ok);
+  }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Two column grids for exam columns & labs */
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 16px;
+  }
+  .input-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 10px 0;
+  }
+  input[type="text"], input[type="number"], select {
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+  .result-box {
+    background: #f8fbfc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    font-size: 13.5px;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+  td, th {
+    word-break: break-word;
+  }
+
+  /* Quiz styles */
+  .quiz-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .q-badge {
+    background: var(--surface-alt);
+    color: var(--primary);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  .q-opts { display: grid; gap: 7px; margin-top: 10px; }
+  .q-opt {
+    text-align: left;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    background: #fff;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13.5px;
+    transition: all .12s;
+  }
+  .q-opt:hover { border-color: var(--primary); background: #f8fbfc; }
+  .q-opt.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+  .q-opt.wrong { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
+  .q-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 7px;
+    background: var(--warn-bg);
+    border-left: 3.5px solid var(--warn);
+    font-size: 13.2px;
+    display: none;
+  }
+  .q-exp.show { display: block; }
+
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 7px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .checklist-item:last-child { border-bottom: none; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>计算机网络 · 期末交互引导式复习平台</h1>
+    <p>覆盖第 1–24 课核心纲要 · 老师口径纠偏 · 4 个互动模拟器 · 16 道高频真题</p>
+  </div>
+  <nav class="nav-tabs" role="tablist">
+    <button class="tab-btn active" data-view="guided">1. 引导式复习</button>
+    <button class="tab-btn" data-view="columns">2. 应试专栏</button>
+    <button class="tab-btn" data-view="labs">3. 互动模拟器</button>
+    <button class="tab-btn" data-view="quiz">4. 刷题闯关</button>
+  </nav>
+  <div class="progress-pill" id="overallProgress">复习进度：0 / 6 模块</div>
+</header>
+
+<main class="container">
+
+  <!-- VIEW 1: GUIDED REVIEW -->
+  <section id="view-guided" class="view active">
+    <div class="guided-grid">
+      <aside class="sidebar">
+        <h3>六步引导式通关路线</h3>
+        <div id="stepList"></div>
+        <div style="margin-top:12px;font-size:12px;color:var(--muted);">
+          提示：点击左侧模块跳转，每学完一章点「标记本模块已掌握」，进度自动保存本地浏览器。
+        </div>
+      </aside>
+      <div id="guidedContent"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: EXAM STRATEGY COLUMNS -->
+  <section id="view-columns" class="view">
+    <div class="two-col">
+      <div class="card">
+        <h2>应试专栏 A · 教材踩坑与老师口径纠偏</h2>
+        <p style="font-size:13.5px;color:var(--muted);">第 2 课老师明确提醒：<strong>考试以老师讲授和课件为准</strong>，以下 6 处教材简写/错误在选择题里极易丢分：</p>
+        <table>
+          <thead><tr><th>高频考点</th><th>教材常见误导</th><th>正确结论 / 课堂口径</th></tr></thead>
+          <tbody>
+            <tr><td><code>ping</code> 协议</td><td>与 UDP 有关、对方确认收到</td><td><strong>基于 ICMP</strong>（Echo Request/Reply），无端口，不走 TCP/UDP</td></tr>
+            <tr><td>曼彻斯特编码</td><td>不同教材 0/1 跳变方向相反</td><td><strong>先看题目定义</strong>；答题先写“按本题/课堂约定 0=…”</td></tr>
+            <tr><td>链路层可靠性</td><td>“不可靠物理信道上实现可靠传输”</td><td>仅 HDLC 成立；<strong>以太网只用 CRC 检错并丢弃坏帧，不重传</strong></td></tr>
+            <tr><td>MAC 地址可变性</td><td>“固化在网卡中不可修改”</td><td>OS 可修改、虚拟机用虚拟 MAC、手机会做 <strong>MAC 随机化</strong></td></tr>
+            <tr><td>三层交换 vs 路由</td><td>易误以为可完全替代</td><td><strong>不能完全替代</strong>：广域网接口与复杂路由仍靠路由器</td></tr>
+            <tr><td><code>silent-interface</code></td><td>课件简写“不参与收发”</td><td>第 23 课实测：<strong>定时器照常到期但零发包（只收不发）</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>应试专栏 B · 华为 VRP 高频命令急救卡</h2>
+        <p style="font-size:13.5px;color:var(--muted);">简答、配置填空与实验排错直接套用：</p>
+        <pre># 1. VLAN 与 Trunk（第 16 课）
+port link-type access / trunk
+port default vlan 10
+port trunk allow-pass vlan 10 20
+
+# 2. 静态、默认与浮动静态路由（第 18-19、24 课）
+ip route-static 192.168.30.0 24 192.168.12.2
+ip route-static 0.0.0.0 0 202.100.1.2
+# 给 RIP(Pre=100) 当备胎必须大于 100！
+ip route-static 192.168.30.0 24 192.168.13.3 preference 120
+
+# 3. RIPv2 协同配置（第 23-24 课）
+rip 1
+ version 2
+ undo summary
+ network 192.168.1.0          # 必须写主类网络号
+ silent-interface GE 0/0/0    # 只配接 PC 的口
+ default-route originate      # 边界设备注入默认路由
+
+# 4. 查看与调试（看完必关！）
+display ip routing-table
+display rip 1 neighbor / route
+terminal monitor &amp; terminal debugging &amp; debugging rip 1
+undo debugging all</pre>
+      </div>
+
+      <div class="card">
+        <h2>应试专栏 C · 三大必考计算秒杀套路</h2>
+        <div class="callout tip">
+          <strong class="tag">1. 子网划分“块大小速算法”</strong><br/>
+          对 <code>/25</code>–<code>/30</code>，直接算块大小 <code>B = 2^(32 - n)</code>：<br/>
+          <code>/25</code>→128（可用126）｜<code>/26</code>→64（可用62）｜<code>/27</code>→32（可用30）｜<code>/30</code>→4（可用2）。<br/>
+          网络号 = 小于等于给定 IP 的最大 <code>B</code> 的倍数；广播 = 网络号 + <code>B - 1</code>。
+        </div>
+        <div class="callout tip">
+          <strong class="tag">2. IPv4 分片“8 字节整除”铁律</strong><br/>
+          每片最大载荷 <code>L = floor((MTU - 20) / 8) * 8</code>。<br/>
+          片偏移 <code>Offset = 已发数据字节数 / 8</code>；除最后一片 <code>MF = 0</code> 外，其余 <code>MF = 1</code>。
+        </div>
+        <div class="callout tip">
+          <strong class="tag">3. HDLC 0 比特填充 &amp; RIP 报文长度</strong><br/>
+          HDLC 发送端每见<strong>连续 5 个 1</strong> 强行插 <strong>1 个 0</strong>；RIP 更新报文总长 = <code>4 + N × 20</code> 字节（1 条=24B，2 条=44B，4 条=84B）。
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>应试专栏 D · 考前 10 分钟速览自检表</h2>
+        <div id="checklistBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: INTERACTIVE LABS -->
+  <section id="view-labs" class="view">
+    <div class="two-col">
+      <!-- Lab 1: Subnet Calculator -->
+      <div class="card">
+        <h2>互动实验室 1 · VLSM / 子网速算器</h2>
+        <p style="font-size:13px;color:var(--muted);">输入课堂真题（如 <code>192.168.1.128/27</code>、<code>192.168.1.96/30</code> 或任意 C 类地址）：</p>
+        <div class="input-row">
+          <input type="text" id="subIp" value="192.168.1.128" style="width:150px;" />
+          <span>/</span>
+          <input type="number" id="subCidr" value="27" min="24" max="30" style="width:70px;" />
+          <button class="btn" onclick="calcSubnet()">立即计算</button>
+          <button class="btn secondary" onclick="setSubnetPreset('192.168.1.96',30)">试算 /30</button>
+        </div>
+        <div class="result-box" id="subnetOut"></div>
+      </div>
+
+      <!-- Lab 2: IPv4 Fragmentation Simulator -->
+      <div class="card">
+        <h2>互动实验室 2 · IPv4 分片模拟器</h2>
+        <p style="font-size:13px;color:var(--muted);">输入原 IP 数据报总长度（含 20B 固定首部）与链路 MTU：</p>
+        <div class="input-row">
+          <label>总长(B): <input type="number" id="fragLen" value="3000" min="40" max="65535" style="width:85px;" /></label>
+          <label>MTU(B): <input type="number" id="fragMtu" value="1500" min="68" max="9000" style="width:85px;" /></label>
+          <button class="btn" onclick="calcFrag()">模拟分片</button>
+          <button class="btn secondary" onclick="setFragPreset(1500, 620)">MTU=620 考题</button>
+        </div>
+        <div class="result-box" id="fragOut"></div>
+      </div>
+
+      <!-- Lab 3: Huawei VRP Route Preference Simulator -->
+      <div class="card">
+        <h2>互动实验室 3 · 华为 VRP 选路裁决器（第 24 课）</h2>
+        <p style="font-size:13px;color:var(--muted);">模拟从 <strong>R1 去往 PC2 (<code>192.168.30.0/24</code>)</strong>，切换配置与链路状态，看哪条路进路由表：</p>
+        <div class="input-row">
+          <select id="vrpScenario" onchange="calcVrp()">
+            <option value="normal">场景 1：正常协同（RIP Pre=100 vs 浮动静态 Pre=120）</option>
+            <option value="down">场景 2：主路 R1-R2 shutdown（仅剩浮动静态 Pre=120）</option>
+            <option value="forgot">场景 3：踩坑！写浮动静态忘了改 Pre（默认 Static=60 vs RIP=100）</option>
+            <option value="lpm">场景 4：最长掩码优先（/25 静态 vs /24 RIP）</option>
+          </select>
+        </div>
+        <div class="result-box" id="vrpOut"></div>
+      </div>
+
+      <!-- Lab 4: ARP 8-Field Drill -->
+      <div class="card">
+        <h2>互动实验室 4 · ARP 请求/应答八字段对照（第 20–21 课）</h2>
+        <p style="font-size:13px;color:var(--muted);">对比“同网段通信”与“跨网段经默认网关通信”，最易写错的是<strong>目标 IP / 目的 MAC</strong>：</p>
+        <div class="input-row">
+          <button class="btn" id="arpBtnSame" onclick="showArp('same')">同网段（PC1 ping PC2）</button>
+          <button class="btn secondary" id="arpBtnCross" onclick="showArp('cross')">跨网段（PC1 ping 对端网段）</button>
+        </div>
+        <div class="result-box" id="arpOut"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: QUIZ DRILL -->
+  <section id="view-quiz" class="view">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 style="margin:0;">期末实战刷题闯关（16 题）</h2>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--muted);" id="quizScore">当前得分：0 / 16（点击选项即时批改并显示应试技巧）</p>
+        </div>
+        <button class="btn secondary" onclick="resetQuiz()">重置错题与得分</button>
+      </div>
+      <div class="quiz-filter" style="margin-top:12px;">
+        <button class="tab-btn active" onclick="filterQuiz('all', this)">全部 (16)</button>
+        <button class="tab-btn" onclick="filterQuiz('concept', this)">概念与纠偏 (6)</button>
+        <button class="tab-btn" onclick="filterQuiz('calc', this)">子网与分片计算 (5)</button>
+        <button class="tab-btn" onclick="filterQuiz('lab', this)">路由与排错实操 (5)</button>
+      </div>
+    </div>
+    <div id="quizContainer"></div>
+  </section>
+
+</main>
+
+<script>
+// ================= GUIDED MODULES DATA =================
+const modules = [
+  {
+    id: 0,
+    title: "模块 1：物理层、编码与交换",
+    sub: "第 1–3 课 · 夯实基础概念",
+    html: `
+      <div class="card">
+        <h2>模块 1：网络分类、编码调制与交换技术（第 1–3 课）</h2>
+        <div class="callout">
+          <strong class="tag">核心定位</strong><br/>
+          覆盖范围（PAN &lt; LAN &lt; MAN &lt; WAN）、资源/通信两级子网、双工模式、模拟调制与数字编码、PCM、多路复用、三大交换方式。
+        </div>
+        <table>
+          <thead><tr><th>考点</th><th>关键结论</th><th>应试提醒</th></tr></thead>
+          <tbody>
+            <tr><td>WAN vs LAN</td><td>广域网最典型特征：<strong>无固定拓扑</strong></td><td>第 12 课随堂题原题</td></tr>
+            <tr><td>数字编码</td><td>曼彻斯特：比特中间必跳变，<strong>波特率 = 2 × 比特率</strong></td><td>题干没写约定先写明“按课堂/本题约定”</td></tr>
+            <tr><td>PCM 语音</td><td>采样 8 kHz × 8 bit = <strong>64 kbps</strong></td><td>三步：采样 → 量化 → 编码</td></tr>
+            <tr><td>多路复用</td><td>FDM（频分）、TDM（时分）、STDM（统计时分）、WDM（波分）</td><td>STDM 动态按需分配，效率高于同步 TDM</td></tr>
+            <tr><td>数据交换</td><td>电路交换（专路低时延） vs 报文交换 vs <strong>分组交换（互联网核心）</strong></td><td>分组交换支持存储转发与动态选路</td></tr>
+          </tbody>
+        </table>
+        <div class="callout warn">
+          <strong class="tag">老师口径纠偏</strong><br/>
+          教材说 <code>ping</code> 与 UDP 有关是错误的！<strong><code>ping</code> 用 ICMP（Echo Request/Reply）</strong>，直接封在 IP 中，没有端口号。
+        </div>
+      </div>`
+  },
+  {
+    id: 1,
+    title: "模块 2：OSI 与 TCP/IP 协议栈",
+    sub: "第 4–5 课 · 模型、PDU 与端口",
+    html: `
+      <div class="card">
+        <h2>模块 2：协议三要素、OSI 七层与 TCP/UDP（第 4–5 课）</h2>
+        <div class="callout">
+          <strong class="tag">协议三要素</strong><br/>
+          <strong>语法</strong>（格式与结构）、<strong>语义</strong>（控制信息含义与动作）、<strong>时序</strong>（事件顺序与速率匹配）。
+        </div>
+        <table>
+          <thead><tr><th>OSI 层次</th><th>TCP/IP 对应</th><th>PDU 名称</th><th>典型协议 / 设备</th></tr></thead>
+          <tbody>
+            <tr><td>应用 / 表示 / 会话</td><td>应用层</td><td>报文 / Data</td><td>HTTP(80)、HTTPS(443)、DNS(53)、DHCP(67/68)、FTP(20/21)、SSH(22)</td></tr>
+            <tr><td>传输层</td><td>传输层</td><td><strong>报文段 Segment</strong></td><td>TCP（可靠、三次握手/四次挥手） vs UDP（无连接、8B 首部、RIP 520）</td></tr>
+            <tr><td>网络层</td><td>网际层</td><td><strong>分组 / 包 Packet</strong></td><td>IP、ICMP、ARP；<strong>路由器</strong></td></tr>
+            <tr><td>数据链路层</td><td>网络接口层</td><td><strong>帧 Frame</strong></td><td>以太网、802.1Q、HDLC、PPP；<strong>二层交换机</strong></td></tr>
+            <tr><td>物理层</td><td>网络接口层</td><td><strong>比特 Bit</strong></td><td>双绞线、光纤、<strong>集线器（Hub）</strong></td></tr>
+          </tbody>
+        </table>
+      </div>`
+  },
+  {
+    id: 2,
+    title: "模块 3：IPv4 子网与分片计算",
+    sub: "第 6–8 课 · 必考大题核心",
+    html: `
+      <div class="card">
+        <h2>模块 3：IPv4 编址、VLSM、分片与 IPv6（第 6–8 课）</h2>
+        <div class="callout tip">
+          <strong class="tag">三大私有地址段（必背）</strong><br/>
+          A 类：<code>10.0.0.0/8</code> ｜ B 类：<code>172.16.0.0 – 172.31.255.255 (/12)</code> ｜ C 类：<code>192.168.0.0/16</code><br/>
+          环回保留：<code>127.0.0.0/8</code> ｜ D 类组播：<code>224–239</code>（RIPv2 用 <code>224.0.0.9</code>）
+        </div>
+        <h3>VLSM 与点对点链路</h3>
+        <ul>
+          <li>可用主机数 = <code>2^(32 - n) - 2</code>（扣除网络号与全 1 广播地址）。</li>
+          <li>路由器互联点对点链路优选 <strong><code>/30</code>（<code>255.255.255.252</code>）</strong>，恰好 2 个可用地址。</li>
+        </ul>
+        <h3>IPv4 分片与 TTL</h3>
+        <ul>
+          <li>固定首部 <strong>20 B</strong>；每过一台路由器 <strong>TTL 减 1</strong>（eNSP 主机初始 TTL = <code>255</code>）。</li>
+          <li>分片三字段：<strong>Identification</strong>（同包相同）、<strong>Flags（DF / MF）</strong>、<strong>Fragment Offset（以 8 字节为单位）</strong>。</li>
+          <li>IPv6：<strong>128 位</strong>、40 字节固定首部、无广播、过渡技术为双栈 / 隧道 / 协议转换。</li>
+        </ul>
+      </div>`
+  },
+  {
+    id: 3,
+    title: "模块 4：交换机、VLAN 与广域网",
+    sub: "第 8–16 课 · 冲突域/广播域/802.1Q",
+    html: `
+      <div class="card">
+        <h2>模块 4：局域网、VLAN Trunk 与广域网链路（第 8–16 课）</h2>
+        <div class="callout">
+          <strong class="tag">域隔离口诀</strong><br/>
+          Hub 啥也不隔；<strong>二层交换机隔冲突域、不隔广播域</strong>；<strong>路由器（与划 VLAN 的三层交换）既隔冲突域又隔广播域</strong>。
+        </div>
+        <ul>
+          <li><strong>CSMA/CD</strong>：先听后发、边听边发、冲突停发、随机退避；只用于半双工共享介质，全双工交换机无冲突。</li>
+          <li><strong>VLAN 与 802.1Q Trunk（第 16 课）</strong>：Access 口接主机不带 Tag；Trunk 口互联打 4 字节 Tag；接口刚 UP 时 <strong>STP 约需 30 秒</strong>才开始转发。</li>
+          <li><strong>广域网“三兄弟”（第 14 课）</strong>：
+            <ul>
+              <li><strong>HDLC</strong>：面向比特，可靠，<strong>0 比特填充（连续 5 个 1 插 0）</strong>，厂商私有。</li>
+              <li><strong>PPP</strong>：开放标准，<strong>LCP + NCP</strong>；认证支持 <strong>PAP（明文两次）</strong> 与 <strong>CHAP（密文三次挑战）</strong>。</li>
+              <li><strong>帧中继（FR）</strong>：把纠错重传留给高层换高速，靠 DLCI 转发。</li>
+            </ul>
+          </li>
+        </ul>
+      </div>`
+  },
+  {
+    id: 4,
+    title: "模块 5：网管、故障与安全技术",
+    sub: "第 15、17–18 课 · 概念辨析",
+    html: `
+      <div class="card">
+        <h2>模块 5：网络管理、故障排查与网络安全（第 15、17–18 课）</h2>
+        <table>
+          <thead><tr><th>主题</th><th>核心要点</th></tr></thead>
+          <tbody>
+            <tr><td>网管五大功能</td><td>FCAPS：<strong>故障、配置、计费、性能、安全</strong>管理</td></tr>
+            <tr><td>故障排查四法</td><td><strong>分层法</strong>（自底向上）、<strong>分块法</strong>、<strong>分段法</strong>、<strong>替换法</strong></td></tr>
+            <tr><td>加密与混合加密</td><td>对称快但密钥分发难；非对称安全但慢；<strong>HTTPS 混合加密（非对称传会话密钥 + 对称传数据）</strong></td></tr>
+            <tr><td>数字签名 vs 证书</td><td>签名用发送方<strong>私钥</strong>（防抵赖/防篡改）；证书由 <strong>CA</strong> 用私钥签名背书公钥归属</td></tr>
+            <tr><td>防火墙 &amp; IDS</td><td>状态检测防火墙被动拦截；<strong>IDS 主动巡查</strong>（HIDS/NIDS；误用检测 MD / 异常检测 AD）</td></tr>
+          </tbody>
+        </table>
+      </div>`
+  },
+  {
+    id: 5,
+    title: "模块 6：ARP 与静态/RIPv2 协同",
+    sub: "第 18–24 课 · eNSP 综合压轴",
+    html: `
+      <div class="card">
+        <h2>模块 6：ARP 抓包与静态/浮动/RIPv2 协同（第 18–24 课）</h2>
+        <div class="callout warn">
+          <strong class="tag">华为 VRP 选路铁律（必考压轴）</strong><br/>
+          选路顺序：<strong>① 最长掩码匹配 → ② 优先级 Preference（小优先） → ③ 度量 Metric（小优先）</strong>。<br/>
+          默认优先级：<code>Direct (0) &lt; OSPF (10) &lt; Static (60) &lt; RIP (100)</code>。<br/>
+          <strong>给 RIP 主路当备胎的浮动静态路由，必须写 <code>preference 120</code>（&gt;100）！</strong>
+        </div>
+        <ul>
+          <li><strong>ARP 跨网段</strong>：主机 ARP 请求<strong>默认网关 IP</strong>；跨路由器转发时 <strong>IP 全程不变，源目 MAC 逐跳重写</strong>。</li>
+          <li><strong>RIPv1 vs RIPv2</strong>：v1 广播 <code>255.255.255.255</code>、无掩码、强制自动汇总（<code>4/5/3</code> 不对称）；v2 组播 <strong><code>224.0.0.9</code></strong>、携带掩码支持 VLSM、<strong><code>undo summary</code></strong>、<strong><code>silent-interface</code></strong>（定时器到期零发包）、<strong><code>default-route originate</code></strong> 注入默认路由。</li>
+          <li><strong>eNSP <code>ttl</code> 判路</strong>：初始 TTL=255，经过 3 台路由器（<code>R1→R2→R4</code>）实测为 <code>ttl=252</code>；切到 2 跳备份链路（<code>R1→R3</code>）变为 <code>ttl=253</code>。</li>
+        </ul>
+      </div>`
+  }
+];
+
+const checklistItems = [
+  "默写 OSI 七层与每层 PDU（Bit / Frame / Packet / Segment）",
+  "背熟 A/B/C 三类私有地址与 ping 基于 ICMP（无端口）",
+  "30 秒内算出 /25–/30 掩码、块大小、网络号、广播与可用主机范围",
+  "熟练计算 IPv4 分片（载荷需被 8 整除，Offset = 已发字节/8，MF 标志）",
+  "记住 HDLC 0 比特填充（见 5 个 1 插 0）与 PPP PAP/CHAP 区别",
+  "写对同网段与跨网段 ARP 请求/应答的源目 MAC 与 IP",
+  "记住华为优先级 Direct(0) < OSPF(10) < Static(60) < RIP(100) < 浮动(120)",
+  "熟背 RIPv2 核心：version 2 / undo summary / network 主类 / silent-interface / default-route originate"
+];
+
+const quizData = [
+  { cat: "concept", type: "纠偏", q: "教材称 ping 与 UDP 有关，实际上课老师强调 ping 基于什么协议？", opts: ["TCP 端口 80", "UDP 端口 520", "ICMP（无端口）", "ARP 广播"], ans: 2, exp: "第 2 课重点纠偏：ping 基于网络层 ICMP 的 Echo Request / Echo Reply，直接封装在 IP 中，不走 TCP/UDP，没有端口号。" },
+  { cat: "concept", type: "基础", q: "与局域网（LAN）相比，广域网（WAN）最典型的拓扑特征是？", opts: ["星型拓扑", "总线型拓扑", "无固定拓扑（不规则网状）", "双环拓扑"], ans: 2, exp: "第 12 课随堂题原题：广域网跨地域互联，通常为不规则网状、无固定拓扑。" },
+  { cat: "concept", type: "编码", q: "曼彻斯特编码因为每个比特中间必有跳变，其波特率与比特率的关系是？", opts: ["波特率 = 比特率", "波特率 = 2 × 比特率", "波特率 = 0.5 × 比特率", "无固定关系"], ans: 1, exp: "第 3 课核心：曼彻斯特编码自带同步时钟，每个比特占 2 个码元状态，编码效率 50%，波特率是比特率的 2 倍。" },
+  { cat: "concept", type: "设备", q: "下列关于网络互联设备隔离域的说法，正确的是？", opts: ["Hub 隔离冲突域", "二层交换机既隔冲突域又隔广播域", "二层交换机隔冲突域，不隔广播域", "三层交换机可完全替代核心路由器做广域网互联"], ans: 2, exp: "第 12–13 课重点：二层交换机每端口一个冲突域，但同 VLAN 仍在同一广播域；三层交换机端口类型简单，不能完全替代路由器。" },
+  { cat: "concept", type: "广域网", q: "在 PPP 认证协议中，采用三次握手、仅传哈希密文不传明文口令的是？", opts: ["PAP", "CHAP", "LCP", "NCP"], ans: 1, exp: "第 14 课重点：PAP 是两次握手明文认证；CHAP 是三次握手挑战认证，安全性更高。" },
+  { cat: "concept", type: "安全", q: "HTTPS 在建立连接和传输数据时采用的加密策略是？", opts: ["全程仅用对称加密", "全程仅用非对称加密", "非对称交换会话密钥 + 对称加密传数据（混合加密）", "仅使用数字签名不加密"], ans: 2, exp: "第 18 课重点：非对称安全但慢，对称快但密钥分发难，HTTPS 结合二者优势。" },
+
+  { cat: "calc", type: "子网", q: "子网 192.168.1.128/27 的可用主机地址范围是？（第 23 课前测原题）", opts: [".128 – .158", ".129 – .158", ".129 – .159", ".128 – .159"], ans: 1, exp: "速算技巧：/27 块大小 = 2^(32-27) = 32。网段 .128~.159，掐头(.128 网络号)去尾(.159 广播)，可用为 .129–.158。" },
+  { cat: "calc", type: "子网", q: "/30 子网（如 192.168.1.96/30）共有几个可用主机地址？", opts: ["1 个", "2 个", "4 个", "30 个"], ans: 1, exp: "/30 块大小 = 2^2 = 4（.96~.99），去掉网络号和广播地址只剩 2 个可用地址，专用于路由器点对点链路。" },
+  { cat: "calc", type: "分片", q: "总长 3000 B（含 20 B 首部）的 IP 数据报通过 MTU=1500 B 的链路，第 2 片的 Fragment Offset 和 MF 分别是？", opts: ["Offset=185, MF=0", "Offset=185, MF=1", "Offset=1480, MF=0", "Offset=370, MF=0"], ans: 1, exp: "载荷 2980 B，每片最大载荷 1480 B。第 1 片发 0–1479 (1480B)；第 2 片发 1480–2959 (1480B)，Offset=1480/8=185，后面还有第 3 片(20B)故 MF=1！" },
+  { cat: "calc", type: "HDLC", q: "HDLC 协议对数据比特流 01111110111110 进行 0 比特填充后的结果长度增加几位？", opts: ["0 位", "1 位", "2 位", "3 位"], ans: 2, exp: "第 14 课原题规律：每连续遇到 5 个 1 就插 1 个 0！原串有两段连续 5 个 1（前段 6 个 1 遇第 5 个插 0，后段 5 个 1 后再插 0），共增加 2 位。" },
+  { cat: "calc", type: "RIP", q: "R1 在 RIPv2 中向邻居发送包含 2 条路由的 Response 更新报文，其 RIP 报文长度是多少字节？", opts: ["24 B", "40 B", "44 B", "84 B"], ans: 2, exp: "第 22–23 课实测验证：RIP 报头 4 B + 每条 RTE 20 B → 4 + 2 × 20 = 44 B。" },
+
+  { cat: "lab", type: "ARP", q: "PC1 (192.168.1.1/24) 要 ping 跨网段的 192.168.2.1，PC1 发出的第一个 ARP 请求帧的目标 IP 是？", opts: ["192.168.2.1", "192.168.1.254（默认网关）", "255.255.255.255", "192.168.2.254"], ans: 1, exp: "第 20–21 课实验铁律：跨网段通信时，主机先把包交给默认网关，因此 ARP 请求的是默认网关的 IP，绝不是远端主机 IP。" },
+  { cat: "lab", type: "RIPv2", q: "要让 RIPv2 携带子网掩码且不在主类边界合并子网，必须配合使用哪两条命令？", opts: ["version 1 和 summary", "version 2 和 undo summary", "version 2 和 silent-interface", "default-route originate 和 undo shutdown"], ans: 1, exp: "第 23 课重点：version 2 开启无类更新与组播 224.0.0.9，undo summary 关闭自动汇总。" },
+  { cat: "lab", type: "选路", q: "在华为路由器上为 RIPv2 主链路（Pre=100）配置一条浮动静态备份路由，preference 应设为？", opts: ["0", "60", "100", "120（或任意 >100）"], ans: 3, exp: "第 24 课大坑：静态默认 Pre=60 < RIP Pre=100（数值越小越优先）。不改 preference 的话静态会抢成主路，必须设大于 100（如 120）。" },
+  { cat: "lab", type: "协同", q: "实验十一中，边界路由器 R2 已经配好去外网的静态默认路由，用哪句命令能自动把默认路由下发给内网 R1 和 R3？", opts: ["network 0.0.0.0", "default-route originate", "silent-interface all", "undo summary"], ans: 1, exp: "第 24 课核心命令：在 R2 的 rip 1 视图下配置 default-route originate，即可向 RIP 域注入 0.0.0.0/0。" },
+  { cat: "lab", type: "排错", q: "eNSP 中 PC1 ping Server1 收到 ttl=252 的回显，而断掉主路切到 R1→R3 备份斜边后 PC1 ping PC2，预期 ttl 变为？", opts: ["251", "252", "253", "255"], ans: 2, exp: "第 24 课实测推理：eNSP 主机初始 TTL=255。经 3 台路由（R1→R2→R3）减 3 得 252；切到斜边仅经 2 台路由（R1→R3）减 2 得 253。" }
+];
+
+// ================= STATE & NAVIGATION =================
+let currentStep = 0;
+let doneSteps = new Set(JSON.parse(localStorage.getItem("net_done_steps") || "[]"));
+let checkedList = new Set(JSON.parse(localStorage.getItem("net_checklist") || "[]"));
+let quizAnswers = {};
+let activeFilter = "all";
+
+document.querySelectorAll(".nav-tabs .tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".nav-tabs .tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const v = btn.dataset.view;
+    document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
+    document.getElementById("view-" + v).classList.add("active");
+  });
+});
+
+function updateProgressUI() {
+  document.getElementById("overallProgress").textContent = `复习进度：${doneSteps.size} / ${modules.length} 模块`;
+}
+
+function renderSidebar() {
+  const list = document.getElementById("stepList");
+  list.innerHTML = modules.map((m, idx) => `
+    <div class="step-item ${idx === currentStep ? "active" : ""} ${doneSteps.has(m.id) ? "done" : ""}" onclick="selectStep(${idx})">
+      <span class="step-num">${doneSteps.has(m.id) ? "✓" : idx + 1}</span>
+      <div>
+        <div class="step-title">${m.title}</div>
+        <div class="step-sub">${m.sub}</div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function renderGuidedContent() {
+  const m = modules[currentStep];
+  const isDone = doneSteps.has(m.id);
+  document.getElementById("guidedContent").innerHTML = `
+    ${m.html}
+    <div class="card">
+      <div class="btn-row">
+        <button class="btn secondary" onclick="selectStep(${currentStep - 1})" ${currentStep === 0 ? "disabled" : ""}>← 上一模块</button>
+        <button class="btn ${isDone ? "ok" : "secondary"}" onclick="toggleDone(${m.id})">
+          ${isDone ? "✓ 本模块已掌握（点击取消）" : "标记本模块已掌握"}
+        </button>
+        <button class="btn" onclick="selectStep(${currentStep + 1})" ${currentStep === modules.length - 1 ? "disabled" : ""}>下一模块 →</button>
+      </div>
+    </div>
+  `;
+}
+
+function selectStep(idx) {
+  if (idx < 0 || idx >= modules.length) return;
+  currentStep = idx;
+  renderSidebar();
+  renderGuidedContent();
+}
+
+function toggleDone(id) {
+  if (doneSteps.has(id)) doneSteps.delete(id);
+  else doneSteps.add(id);
+  localStorage.setItem("net_done_steps", JSON.stringify([...doneSteps]));
+  updateProgressUI();
+  renderSidebar();
+  renderGuidedContent();
+}
+
+// ================= CHECKLIST =================
+function renderChecklist() {
+  const box = document.getElementById("checklistBox");
+  box.innerHTML = checklistItems.map((txt, i) => `
+    <label class="checklist-item">
+      <input type="checkbox" ${checkedList.has(i) ? "checked" : ""} onchange="toggleCheck(${i})" />
+      <span style="font-size:13.5px;${checkedList.has(i) ? "text-decoration:line-through;color:var(--muted);" : ""}">${txt}</span>
+    </label>
+  `).join("");
+}
+function toggleCheck(i) {
+  if (checkedList.has(i)) checkedList.delete(i);
+  else checkedList.add(i);
+  localStorage.setItem("net_checklist", JSON.stringify([...checkedList]));
+  renderChecklist();
+}
+
+// ================= LAB 1: SUBNET =================
+function setSubnetPreset(ip, cidr) {
+  document.getElementById("subIp").value = ip;
+  document.getElementById("subCidr").value = cidr;
+  calcSubnet();
+}
+function calcSubnet() {
+  const ipStr = document.getElementById("subIp").value.trim();
+  const cidr = parseInt(document.getElementById("subCidr").value, 10);
+  const parts = ipStr.split(".").map(Number);
+  const out = document.getElementById("subnetOut");
+  if (parts.length !== 4 || parts.some(p => isNaN(p) || p < 0 || p > 255) || isNaN(cidr) || cidr < 24 || cidr > 30) {
+    out.innerHTML = `<span style="color:var(--accent);">请输入合法 IPv4 地址和 /24–/30 掩码前缀。</span>`;
+    return;
+  }
+  const hostBits = 32 - cidr;
+  const blockSize = Math.pow(2, hostBits);
+  const lastMask = 256 - blockSize;
+  const netLast = Math.floor(parts[3] / blockSize) * blockSize;
+  const bcastLast = netLast + blockSize - 1;
+  const prefix = `${parts[0]}.${parts[1]}.${parts[2]}`;
+  out.innerHTML = `
+    <div><strong>子网掩码：</strong><code>255.255.255.${lastMask}</code>（<code>/${cidr}</code>）</div>
+    <div><strong>速算块大小：</strong><code>2^${hostBits} = ${blockSize}</code> ｜ <strong>可用主机数：</strong><code>${blockSize - 2}</code> 个</div>
+    <div><strong>网络地址：</strong><code>${prefix}.${netLast}/${cidr}</code></div>
+    <div><strong>可用范围：</strong><code>${prefix}.${netLast + 1} – ${prefix}.${bcastLast - 1}</code></div>
+    <div><strong>广播地址：</strong><code>${prefix}.${bcastLast}</code></div>
+  `;
+}
+
+// ================= LAB 2: FRAGMENTATION =================
+function setFragPreset(len, mtu) {
+  document.getElementById("fragLen").value = len;
+  document.getElementById("fragMtu").value = mtu;
+  calcFrag();
+}
+function calcFrag() {
+  const totalLen = parseInt(document.getElementById("fragLen").value, 10);
+  const mtu = parseInt(document.getElementById("fragMtu").value, 10);
+  const out = document.getElementById("fragOut");
+  if (isNaN(totalLen) || isNaN(mtu) || totalLen <= 20 || mtu < 68) {
+    out.innerHTML = `<span style="color:var(--accent);">请输入合法总长度（&gt;20）与 MTU（≥68）。</span>`;
+    return;
+  }
+  const dataLen = totalLen - 20;
+  const maxPayload = Math.floor((mtu - 20) / 8) * 8;
+  if (totalLen <= mtu) {
+    out.innerHTML = `无需分片！原总长 ${totalLen} B ≤ MTU ${mtu} B（<code>MF=0, Offset=0</code>）。`;
+    return;
+  }
+  let sent = 0, idx = 1, rows = "";
+  while (sent < dataLen) {
+    const payload = Math.min(maxPayload, dataLen - sent);
+    const mf = (sent + payload < dataLen) ? 1 : 0;
+    const offset = sent / 8;
+    rows += `<tr><td>第 ${idx} 片</td><td>${payload + 20} B</td><td>${payload} B</td><td><code>MF=${mf}</code></td><td><code>${offset}</code> (${sent}/8)</td></tr>`;
+    sent += payload;
+    idx++;
+  }
+  out.innerHTML = `
+    <div style="margin-bottom:6px;">原数据载荷 = <code>${dataLen} B</code>，单片最大载荷 = <code>floor((${mtu}-20)/8)*8 = ${maxPayload} B</code></div>
+    <table><thead><tr><th>分片</th><th>总长</th><th>数据</th><th>标志</th><th>片偏移 Offset</th></tr></thead><tbody>${rows}</tbody></table>
+  `;
+}
+
+// ================= LAB 3: VRP PREFERENCE =================
+function calcVrp() {
+  const v = document.getElementById("vrpScenario").value;
+  const out = document.getElementById("vrpOut");
+  if (v === "normal") {
+    out.innerHTML = `
+      <div><strong>胜出路由：</strong><code>RIPv2 (Pre=100, Cost=2)</code> → NextHop <code>192.168.12.2</code></div>
+      <div><strong>备胎状态：</strong>浮动静态 <code>Pre=120</code> 隐藏在备份中，不进激活路由表。</div>
+      <div><strong>转发路径：</strong><code>PC1 → R1 → R2 → R3 → PC2</code>（3 跳，实测 <code>ttl=252</code>）。</div>
+    `;
+  } else if (v === "down") {
+    out.innerHTML = `
+      <div><strong>胜出路由：</strong><span style="color:var(--ok);font-weight:700;">浮动静态上浮！</span> <code>Static (Pre=120)</code> → NextHop <code>192.168.13.3</code></div>
+      <div><strong>切换原因：</strong>R1 <code>GE0/0/1</code> down 后 RIP 路由撤销，<code>Pre=120</code> 静态立刻接管。</div>
+      <div><strong>转发路径：</strong><code>PC1 → R1 → R3 → PC2</code>（仅 2 跳，预期 <code>ttl=253</code>）。</div>
+    `;
+  } else if (v === "forgot") {
+    out.innerHTML = `
+      <div style="color:var(--accent);font-weight:700;">⚠ 选路故障：备胎直接抢成正主！</div>
+      <div><strong>胜出路由：</strong><code>Static (默认 Pre=60)</code> 压过 <code>RIPv2 (Pre=100)</code>！</div>
+      <div><strong>后果：</strong>主路明明没断，流量却全跑去斜边 <code>13.0/24</code>。必须补 <code>preference 120</code>。</div>
+    `;
+  } else {
+    out.innerHTML = `
+      <div><strong>胜出路由：</strong><code>/25 静态路由</code>（即使 <code>Pre=120</code> 也赢过 <code>/24 RIP Pre=100</code>）！</div>
+      <div><strong>原理：</strong>华为选路第 1 步先比<strong>最长掩码匹配</strong>，掩码长度不同时不比优先级。</div>
+    `;
+  }
+}
+
+// ================= LAB 4: ARP =================
+function showArp(mode) {
+  document.getElementById("arpBtnSame").className = mode === "same" ? "btn" : "btn secondary";
+  document.getElementById("arpBtnCross").className = mode === "cross" ? "btn" : "btn secondary";
+  const out = document.getElementById("arpOut");
+  if (mode === "same") {
+    out.innerHTML = `
+      <div><strong>同网段（192.168.1.1 → 192.168.1.2）</strong>：直接请求目标主机 MAC</div>
+      <table><thead><tr><th>字段</th><th>ARP 请求帧</th><th>ARP 应答帧</th></tr></thead><tbody>
+        <tr><td>以太网目的 MAC</td><td><code>FF:FF:FF:FF:FF:FF</code> (广播)</td><td><code>PC1 MAC</code> (单播)</td></tr>
+        <tr><td>ARP 发送方 IP/MAC</td><td><code>192.168.1.1</code> / <code>PC1 MAC</code></td><td><code>192.168.1.2</code> / <code>PC2 MAC</code></td></tr>
+        <tr><td>ARP 目标 IP</td><td><code>192.168.1.2</code> (对端主机)</td><td><code>192.168.1.1</code></td></tr>
+        <tr><td>ARP 目标 MAC</td><td><code>00:00:00:00:00:00</code> (未知填全0)</td><td><code>PC1 MAC</code></td></tr>
+      </tbody></table>`;
+  } else {
+    out.innerHTML = `
+      <div><strong>跨网段（192.168.1.1 → 192.168.2.1）</strong>：主机只请求<strong>默认网关</strong>！</div>
+      <table><thead><tr><th>字段</th><th>PC1 广播域请求</th><th>网关 (192.168.1.254) 应答</th></tr></thead><tbody>
+        <tr><td>以太网目的 MAC</td><td><code>FF:FF:FF:FF:FF:FF</code> (广播)</td><td><code>PC1 MAC</code> (单播)</td></tr>
+        <tr><td>ARP 发送方 IP/MAC</td><td><code>192.168.1.1</code> / <code>PC1 MAC</code></td><td><code>192.168.1.254</code> / <code>R1_G0/0/0 MAC</code></td></tr>
+        <tr><td>ARP 目标 IP</td><td><strong><code>192.168.1.254</code>（默认网关，非 2.1！）</strong></td><td><code>192.168.1.1</code></td></tr>
+        <tr><td>ARP 目标 MAC</td><td><code>00:00:00:00:00:00</code></td><td><code>PC1 MAC</code></td></tr>
+      </tbody></table>`;
+  }
+}
+
+// ================= QUIZ RENDERER =================
+function renderQuiz() {
+  const container = document.getElementById("quizContainer");
+  const filtered = quizData.map((q, idx) => ({ ...q, idx })).filter(q => activeFilter === "all" || q.cat === activeFilter);
+  container.innerHTML = filtered.map(item => {
+    const picked = quizAnswers[item.idx];
+    const answered = picked !== undefined;
+    const optsHtml = item.opts.map((opt, oi) => {
+      let cls = "q-opt";
+      if (answered) {
+        if (oi === item.ans) cls += " correct";
+        else if (oi === picked) cls += " wrong";
+      }
+      return `<button class="${cls}" onclick="answerQuiz(${item.idx}, ${oi})">${String.fromCharCode(65 + oi)}. ${opt}</button>`;
+    }).join("");
+    return `
+      <div class="q-card">
+        <div class="q-meta">
+          <span class="q-badge">${item.type}</span>
+          <span>第 ${item.idx + 1} / ${quizData.length} 题</span>
+        </div>
+        <div style="font-weight:600;">${item.q}</div>
+        <div class="q-opts">${optsHtml}</div>
+        <div class="q-exp ${answered ? "show" : ""}"><strong>解析与应试技巧：</strong>${item.exp}</div>
+      </div>
+    `;
+  }).join("");
+  const rightCount = Object.entries(quizAnswers).filter(([qi, oi]) => quizData[qi].ans === oi).length;
+  const doneCount = Object.keys(quizAnswers).length;
+  document.getElementById("quizScore").textContent = `已答 ${doneCount} / ${quizData.length} 题 ｜ 正确 ${rightCount} 题`;
+}
+
+function answerQuiz(qi, oi) {
+  quizAnswers[qi] = oi;
+  renderQuiz();
+}
+function filterQuiz(cat, btn) {
+  activeFilter = cat;
+  document.querySelectorAll(".quiz-filter .tab-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderQuiz();
+}
+function resetQuiz() {
+  quizAnswers = {};
+  renderQuiz();
+}
+
+// Init
+updateProgressUI();
+renderSidebar();
+renderGuidedContent();
+renderChecklist();
+calcSubnet();
+calcFrag();
+calcVrp();
+showArp("same");
+renderQuiz();
+</script>
+</body>
+</html>
