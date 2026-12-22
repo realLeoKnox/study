@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="196" viewBox="0 0 720 196" role="img">
+  <rect width="720" height="196" fill="#ffffff"/>
+
+  <text x="16" y="20" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" font-weight="700" fill="#176779">单区域 LSDB 实测解码：四台路由器共持同一份 7 条 LSA（4 Router + 3 Network）</text>
+
+  <!-- Left: Router LSA -->
+  <rect x="16" y="30" width="336" height="104" rx="6" fill="#f5f9fa" stroke="#176779" stroke-width="1.3"/>
+  <text x="28" y="49" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.4" font-weight="700" fill="#176779">1 类 LSA：Router LSA（共 4 条，每台路由器 1 条）</text>
+  <text x="28" y="68" font-family="SF Mono, Menlo, monospace" font-size="8.2" fill="#20323b">LS ID = AdvRouter = 1.1.1.1/2.2.2.2/3.3.3.3/4.4.4.4</text>
+  <text x="28" y="88" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9.3" fill="#20323b">• 描述各自直连链路状态（Len 48 B），全 Area 0 泛洪同步</text>
+  <text x="28" y="106" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9.3" fill="#20323b">• 1.0/24 与 5.0/24 无邻居路由器，仅作 StubNet 记在 1 类里</text>
+  <text x="28" y="124" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9.3" fill="#20323b">• 序列号 Sequence 越大越新；Age 老化上限 3600 s</text>
+
+  <!-- Right: Network LSA -->
+  <rect x="368" y="30" width="336" height="104" rx="6" fill="#fcfaf5" stroke="#b59f6a" stroke-width="1.3"/>
+  <text x="380" y="49" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.4" font-weight="700" fill="#6b5827">2 类 LSA：Network LSA（共 3 条，各段 DR 产生）</text>
+  <text x="380" y="68" font-family="SF Mono, Menlo, monospace" font-size="8.8" fill="#20323b">192.168.2.2 (R2 DR) | .3.3 (R3 DR) | .4.4 (R4 DR)</text>
+  <text x="380" y="88" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9.3" fill="#20323b">• LinkState ID 是该广播网段 DR 的接口 IP（不是网段号！）</text>
+  <text x="380" y="106" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9.3" fill="#20323b">• Len 32 B，Metric 固定显示 0（只描述广播多路访问关系）</text>
+  <text x="380" y="124" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9.3" fill="#20323b">• 只有 1 类 + 2 类 LSA，说明当前仍处于单区域内部</text>
+
+  <!-- Bottom Bar -->
+  <rect x="16" y="144" width="688" height="42" rx="5" fill="#e6f2ef" stroke="#176779"/>
+  <text x="360" y="162" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9.8" font-weight="700" fill="#176779">同一份地图，各自算路：R1–R4 LSDB 完全相同，但以自己为根跑 SPF 后得到不同的 Cost</text>
+  <text x="360" y="178" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="8.6" fill="#20323b">实测 Cost 累加：R1 去 3.0/4.0/5.0 为 Cost 2/3/4；R4 去 3.0/2.0/1.0 为 Cost 2/3/4（每段 GE 默认 Cost=1）</text>
+</svg>
