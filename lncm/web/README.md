@@ -29,11 +29,12 @@
 | 23 | [JavaScript 内置对象——String 字符串](class23/class23.md) | [手抄](class23/class23-手抄版.md) | [PDF](class23/Web前端笔记-第二十三课.pdf) |
 | 24 | [JavaScript 内置对象——Array 数组与常用方法](class24/class24.md) | [手抄](class24/class24-手抄版.md) | [PDF](class24/Web前端笔记-第二十四课.pdf) |
 | 25 | [JavaScript 内置对象——Date 时间对象](class25/class25.md) | [手抄](class25/class25-手抄版.md) | [PDF](class25/Web前端笔记-第二十五课.pdf) |
+| 26 | [JavaScript 内置对象——Math 数学对象与验证码作业](class26/class26.md) | [手抄](class26/class26-手抄版.md) | [PDF](class26/Web前端笔记-第二十六课.pdf) |
 
-## 期末复习（Class 1–25）
+## 期末复习（Class 1–26）
 
 - 核心复习提纲：[期末核心复习提纲.md](final-review/期末核心复习提纲.md) ｜ [可打印 A4 PDF](final-review/Web前端期末核心复习提纲.pdf)
-- 交互引导式复习 Web：[final-review/index.html](final-review/index.html)（单文件离线可用，含 6 关引导、五大应试专栏、24 题刷题与错题本）
+- 交互引导式复习 Web：[final-review/index.html](final-review/index.html)（单文件离线可用，含 6 关引导、五大应试专栏、26 题刷题与错题本）
 
 ## 说明
 

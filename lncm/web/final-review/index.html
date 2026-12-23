@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Web 前端期末交互引导复习站（Class 1–25）</title>
+  <title>Web 前端期末交互引导复习站（Class 1–26）</title>
   <style>
     :root {
       --bg: #f6f4ef;
@@ -606,7 +606,7 @@
       <div class="header-row">
         <div class="brand">
           <h1>Web 前端期末交互引导复习站</h1>
-          <p>覆盖 Class 1–25 全考点 · 闯关引导 + 五大应试专栏 + 24 题实战刷题 + 错题复盘（离线单文件版）</p>
+          <p>覆盖 Class 1–26 全考点 · 闯关引导 + 五大应试专栏 + 26 题实战刷题 + 错题复盘（离线单文件版）</p>
         </div>
         <div class="stats-bar">
           <span class="stat-pill">关卡进度：<strong id="stat-stages">0/6</strong></span>
@@ -656,8 +656,8 @@
         <button class="subtab-btn active" data-clinic="calc" type="button">盒模型 & 背景速算器</button>
         <button class="subtab-btn" data-clinic="traps" type="button">读代码写输出陷阱</button>
         <button class="subtab-btn" data-clinic="bugs" type="button">代码改错找茬诊所</button>
-        <button class="subtab-btn" data-clinic="skeletons" type="button">7 套必背大题骨架（可默写）</button>
-        <button class="subtab-btn" data-clinic="mantras" type="button">考场 16 条抢分口诀</button>
+        <button class="subtab-btn" data-clinic="skeletons" type="button">8 套必背大题骨架（可默写）</button>
+        <button class="subtab-btn" data-clinic="mantras" type="button">考场 18 条抢分口诀</button>
       </div>
       <div id="clinic-content"></div>
     </section>
@@ -667,20 +667,20 @@
       <div class="card">
         <div class="flex-between">
           <div>
-            <h2 style="margin-bottom: 4px;">期末实战题库（24 题全覆盖）</h2>
+            <h2 style="margin-bottom: 4px;">期末实战题库（26 题全覆盖）</h2>
             <div class="muted">选择分类逐题练习，或开启“10 题随机模拟考”；答错自动收入错题本。</div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn btn-primary" id="btn-mock-exam" type="button">开始 10 题模拟小测</button>
-            <button class="btn" id="btn-show-all-quiz" type="button">恢复全部 24 题</button>
+            <button class="btn" id="btn-show-all-quiz" type="button">恢复全部 26 题</button>
           </div>
         </div>
         <div class="subtabs" id="quiz-filters" style="margin-top: 12px; margin-bottom: 0;">
-          <button class="subtab-btn active" data-cat="all" type="button">全部 (24)</button>
+          <button class="subtab-btn active" data-cat="all" type="button">全部 (26)</button>
           <button class="subtab-btn" data-cat="html" type="button">HTML (Class 1–8)</button>
           <button class="subtab-btn" data-cat="css" type="button">CSS (Class 9–15)</button>
           <button class="subtab-btn" data-cat="js-core" type="button">JS 基础与流程 (Class 16–22)</button>
-          <button class="subtab-btn" data-cat="js-obj" type="button">内置对象 (Class 23–25)</button>
+          <button class="subtab-btn" data-cat="js-obj" type="button">内置对象 (Class 23–26)</button>
         </div>
       </div>
       <div id="quiz-summary"></div>
@@ -824,21 +824,21 @@
       {
         id: "s6",
         num: "第 6 关",
-        range: "Class 25 + 综合",
-        title: "内置对象 Date 与期末综合大题",
-        goal: "死记 Date 两个 0（月份 0–11、周日 0）与倒计时毫秒换算公式，完成考前收官。",
+        range: "Class 25–26 + 综合",
+        title: "内置对象 Date、Math 与期末综合大题",
+        goal: "死记 Date 两个 0、倒计时毫秒换算，以及 Math 取整/随机整数与四位彩色验证码。",
         points: [
-          { t: "Date 三种创建", d: "<code>new Date()</code> 当前时间；<code>new Date(y, m, d, h, min, s, ms)</code> 月份是 <code>0–11</code>（最少 2 参数，单数字会被当毫秒数）；<code>new Date(\"2027-02-05 00:00:00\")</code> 字符串月份正常 <code>1–12</code>。" },
-          { t: "get* 与 set* 方法", d: "<code>getFullYear()</code> 四位年、<code>getMonth()</code> <strong>0–11（显示+1）</strong>、<code>getDate()</code> 几号 1–31、<code>getDay()</code> <strong>星期 0–6（0=周日）</strong>、<code>getTime()</code> 1970 至今毫秒时间戳。<code>set*</code> 直接改原对象，没有 <code>setDay()</code>。" },
-          { t: "本地格式化", d: "<code>toLocaleDateString()</code> 年月日、<code>toLocaleTimeString()</code> 时分秒、<code>toLocaleString()</code> 完整日期时间。" },
-          { t: "春节倒计时公式", d: "<code>diff = target - new Date().getTime()</code>：天 <code>Math.floor(diff/86400000)</code>、时 <code>Math.floor((diff/3600000)%24)</code>、分 <code>Math.floor((diff/60000)%60)</code>、秒 <code>Math.floor((diff/1000)%60)</code>，配合 <code>setInterval(fn, 1000)</code>。" }
+          { t: "Date 创建与 get*/set*", d: "<code>new Date(y, m, d)</code> 月份是 <code>0–11</code>（单数字会被当毫秒数）；<code>getMonth()</code> 0–11（显示+1）、<code>getDate()</code> 几号 1–31、<code>getDay()</code> 星期 0–6（0=周日）、<code>getTime()</code> 毫秒时间戳；<code>set*</code> 直接改原对象，无 <code>setDay()</code>。" },
+          { t: "春节倒计时公式", d: "<code>diff = target - new Date().getTime()</code>：天 <code>Math.floor(diff/86400000)</code>、时 <code>Math.floor((diff/3600000)%24)</code>、分 <code>Math.floor((diff/60000)%60)</code>、秒 <code>Math.floor((diff/1000)%60)</code>，配合 <code>setInterval(fn, 1000)</code>。" },
+          { t: "Math 数学对象与数字方法", d: "<strong>不用 new</strong>，直接调用 <code>Math.PI</code>、<code>round</code>（四舍五入）、<code>ceil</code>（向上取整，非 ceiling）、<code>floor</code>（向下取整）、<code>pow</code>、<code>sqrt</code>、<code>abs</code>、<code>min/max</code>；<code>sin/cos</code> 传<strong>弧度</strong>（<code>角度 * Math.PI / 180</code>）；数字用 <code>toFixed(n)</code> 返字符串。" },
+          { t: "Math.random 与四位验证码", d: "<code>Math.random()</code> 返 <code>[0, 1)</code>；<code>[min, max]</code> 随机整数：<code>Math.floor(Math.random()*(max-min+1))+min</code>；彩色倾斜验证码用 <code>yzm=\"\"</code> 拼接、<code>&lt;span style=\"display:inline-block; transform:rotate(...deg)\"&gt;</code> 与 <code>innerHTML</code>。" }
         ],
         pitfalls: [
-          "<code>new Date(1949, 9, 1)</code> 是 1949 年 <strong>10 月</strong> 1 日，不是 9 月！",
-          "<code>new Date(2026)</code> 是 1970-01-01 加 2026 毫秒，不是 2026 年！",
-          "倒计时时/分/秒别忘分别 <code>% 24</code>、<code>% 60</code>、<code>% 60</code> 和 <code>Math.floor()</code> 取整。"
+          "<code>new Date(1949, 9, 1)</code> 是 10 月 1 日；<code>new Date(2026)</code> 是 1970-01-01 加 2026 毫秒！",
+          "<code>new Math()</code> 和 <code>Math.ceiling()</code> 都会报错；<code>Math.sin(30)</code> 算的是 30 弧度不是 30°。",
+          "四位验证码中 <code>&lt;span&gt;</code> 不加 <code>display: inline-block</code> 则 <code>transform: rotate()</code> 不生效！"
         ],
-        checkIds: ["q22", "q23", "q24"]
+        checkIds: ["q22", "q25", "q26"]
       }
     ];
 
@@ -902,6 +902,12 @@
         code: `let d = new Date(1949, 9, 1);\nconsole.log(d.getFullYear(), d.getMonth(), d.getDay());\nconsole.log(new Date(2026).getFullYear());`,
         answer: "1949 9 6；1970",
         explain: "数字构造时 9 表示 10 月，1949-10-01 是周六（6）；只传 1 个数字 2026 会被当作 1970 年起的毫秒数！"
+      },
+      {
+        id: "t11", title: "Math 三种取整与 toFixed（Class 26）",
+        code: `let s = 3.14 + 9.345; // 12.485\nconsole.log(Math.round(s), Math.ceil(s), Math.floor(s));\nconsole.log(typeof (9.345).toFixed(2));`,
+        answer: '12 13 12；"string"',
+        explain: "12.485 四舍五入得 12、向上取整 ceil 得 13、向下取整 floor 得 12；toFixed(n) 返回的是字符串！"
       }
     ];
 
@@ -1084,6 +1090,18 @@
           `let h = Math.floor((diff / (1000 * 60 * 60)) [[% 24]]);`,
           `let m = Math.floor((diff / (1000 * 60)) [[% 60]]);`
         ]
+      },
+      {
+        title: "骨架 8：四位彩色倾斜随机验证码（Class 26）",
+        lines: [
+          `let yzmHtml = [[""]];`,
+          `for (let i = 0; i < 4; i++) {`,
+          `  let num = [[Math.floor]]([[Math.random]]() * 10);`,
+          `  let angle = Math.floor(Math.random() * [[51]]) - 25;`,
+          `  yzmHtml += \`<span style="display:[[inline-block]]; transform:rotate(\${angle}deg);">\${num}</span>\`;`,
+          `}`,
+          `document.getElementById("yzm").[[innerHTML]] = yzmHtml;`
+        ]
       }
     ];
 
@@ -1103,7 +1121,9 @@
       "分支循环细节：if 括号后不加分号；switch 别忘 break；do...while 至少执行 1 次。",
       "函数核心：要拿结果继续算必须写 return，alert 只弹窗不交值。",
       "内置对象改不改原值：String 全不改；Array 中 push/pop/shift/unshift/reverse/splice/sort 会改原数组。",
-      "Date 牢记两个 0：月份 0–11（显示+1），星期 0–6（周日是 0）；getDate 是几号、getDay 是星期。"
+      "Date 牢记两个 0：月份 0–11（显示+1），星期 0–6（周日是 0）；getDate 是几号、getDay 是星期。",
+      "Math 不用 new 直接调：round 四舍五入、ceil 向上（非 ceiling）、floor 向下，sin/cos 用弧度。",
+      "随机整数与验证码：[min, max] 用 Math.floor(Math.random()*(max-min+1))+min；span 旋转必配 display:inline-block。"
     ];
 
     const QUIZ = [
@@ -1137,7 +1157,9 @@
       { id: "q21", cat: "js-obj", tag: "Array · Class 24", stem: "下列哪一组数组方法【全部】会直接改变原数组？", opts: ["concat、join、slice", "pop、push、splice、sort", "slice、indexOf、reverse", "join、shift、lastIndexOf"], ans: 1, exp: "改变原数组 7 大金刚：pop、push、shift、unshift、reverse、splice、sort；concat/join/slice/indexOf/lastIndexOf 不改原数组。" },
       { id: "q22", cat: "js-obj", tag: "Date · Class 25", stem: "执行 let d = new Date(1949, 9, 1); 后，d 表示的日期以及 d.getMonth() 的返回值分别是？", opts: ["1949年9月1日，返回 9", "1949年10月1日，返回 9", "1949年10月1日，返回 10", "1949年9月1日，返回 8"], ans: 1, exp: "JS Date 月份从 0 开始计（0=1月，9=10月），所以表示 1949 年 10 月 1 日，getMonth() 返回 9。" },
       { id: "q23", cat: "js-obj", tag: "Date · Class 25", stem: "关于 Date 对象的 getDate()、getDay() 与 new Date(2026)，说法正确的是？", opts: ["getDay() 返回 1–31 表示几号", "getDay() 返回 0 表示星期一", "getDate() 返回几号（1–31），getDay() 返回星期几（0 表示周日）", "new Date(2026) 创建的是 2026 年 1 月 1 日"], ans: 2, exp: "getDate 取几号（1–31），getDay 取星期（0–6，0 是周日）；new Date(2026) 只传 1 个数字会被当成 1970-01-01 起的 2026 毫秒。" },
-      { id: "q24", cat: "js-obj", tag: "Date · Class 25", stem: "已知目标时间与当前时间相差 diff 毫秒，计算倒计时中“剩余小时数（0–23）”的正确表达式是？", opts: ["Math.floor(diff / (1000 * 60 * 60))", "Math.floor((diff / (1000 * 60 * 60)) % 24)", "Math.floor((diff / (1000 * 60)) % 60)", "Math.floor((diff / 1000) % 24)"], ans: 1, exp: "diff / (1000 * 60 * 60) 得总小时数，再 % 24 去掉整天数部分，最后 Math.floor() 向下取整。" }
+      { id: "q24", cat: "js-obj", tag: "Date · Class 25", stem: "已知目标时间与当前时间相差 diff 毫秒，计算倒计时中“剩余小时数（0–23）”的正确表达式是？", opts: ["Math.floor(diff / (1000 * 60 * 60))", "Math.floor((diff / (1000 * 60 * 60)) % 24)", "Math.floor((diff / (1000 * 60)) % 60)", "Math.floor((diff / 1000) % 24)"], ans: 1, exp: "diff / (1000 * 60 * 60) 得总小时数，再 % 24 去掉整天数部分，最后 Math.floor() 向下取整。" },
+      { id: "q25", cat: "js-obj", tag: "Math · Class 26", stem: "关于 Math 对象，下列说法完全正确的是？", opts: ["使用前必须先 let m = new Math()", "Math.ceiling(6.4) 的结果是 7", "Math.ceil(12.485) 得 13，Math.floor(12.485) 得 12，Math.round(12.485) 得 12", "Math.sin(90) 的返回值是 1"], ans: 2, exp: "Math 无需 new 直接用；向上取整方法名是 Math.ceil()；三角函数传弧度，90° 应写 Math.sin(90 * Math.PI / 180)。" },
+      { id: "q26", cat: "js-obj", tag: "Math · Class 26", stem: "要生成 -25 到 25（包含两端，共 51 个整数）的随机旋转角度，下列写法正确的是？", opts: ["Math.random() * 51 - 25", "Math.floor(Math.random() * 51) - 25", "Math.ceil(Math.random() * 50) - 25", "Math.floor(Math.random() * 50) - 25"], ans: 1, exp: "闭区间 [min, max] 通用公式：Math.floor(Math.random() * (max - min + 1)) + min，即 Math.floor(Math.random() * 51) - 25。" }
     ];
 
     const CHEATSHEET = [
@@ -1156,7 +1178,9 @@
       { mod: "Array", pair: "slice vs splice", diff: "slice(s,e) 不改原数组、留头不留尾截取；splice(idx,n,...) 原地修改原数组、删除/插入并返回被删项数组。", tip: "带 p 的 splice 会改原数组" },
       { mod: "Array", pair: "push/unshift vs pop/shift", diff: "push(尾添)/unshift(头添) 返回新长度；pop(尾删)/shift(头删) 返回被删元素。4 个全改原数组。", tip: "添加返长度，删除返元素" },
       { mod: "Date", pair: "getDate() vs getDay()", diff: "getDate() 返回几号（1–31）；getDay() 返回星期几（0–6，0 表示星期日）。", tip: "Date 几号，Day 星期（周日是 0）" },
-      { mod: "Date", pair: "数字月份 vs 字符串月份", diff: "new Date(1949, 9, 1) 月份 0–11（9=10月）；new Date(\"2027-02-05\") 字符串月份正常 1–12。", tip: "数字月从 0 起，字符串月从 1 起" }
+      { mod: "Date", pair: "数字月份 vs 字符串月份", diff: "new Date(1949, 9, 1) 月份 0–11（9=10月）；new Date(\"2027-02-05\") 字符串月份正常 1–12。", tip: "数字月从 0 起，字符串月从 1 起" },
+      { mod: "Math", pair: "round vs ceil vs floor", diff: "Math.round() 四舍五入；Math.ceil() 向上取整（天花板，非 ceiling）；Math.floor() 向下取整（地板）。", tip: "ceil 天花板向上，floor 地板向下" },
+      { mod: "Math", pair: "Math.random() 随机区间", diff: "Math.random() 返回 [0, 1) 小数（不含 1）；生成 [min, max] 闭区间整数必须乘 (max-min+1) 再 Math.floor + min。", tip: "区间长度是 max-min+1，向下取整" }
     ];
 
     // ====================== 2. STATE ======================
@@ -1600,7 +1624,7 @@
           <div class="card">
             <div class="flex-between">
               <div>
-                <h2 style="margin-bottom:4px;">上机 / 编程大题 7 套必背骨架</h2>
+                <h2 style="margin-bottom:4px;">上机 / 编程大题 8 套必背骨架</h2>
                 <div class="muted">打开“挖空默写模式”会把核心考点词盖住，点击单个橙色空位即可偷看答案。</div>
               </div>
               <button class="btn ${state.clozeMode ? "btn-primary" : "btn-amber"}" id="btn-toggle-cloze" type="button">
@@ -1650,7 +1674,7 @@
           <div class="card">
             <div class="flex-between" style="margin-bottom:12px;">
               <div>
-                <h2 style="margin-bottom:4px;">考场 16 条绝杀口诀（逐条勾选背熟）</h2>
+                <h2 style="margin-bottom:4px;">考场 18 条绝杀口诀（逐条勾选背熟）</h2>
                 <div class="muted">已背熟：<strong>${done} / ${MANTRAS.length}</strong> 条</div>
               </div>
               <button class="btn btn-sm" id="btn-check-all-mantras" type="button">全部勾选 / 取消</button>

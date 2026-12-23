@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+</head>
+<body>
+<p id="yzm"></p>
+<script>
+  let x = 3.14
+  let y = 9.345
+  console.log(x.toString())
+  console.log(x.toFixed(0))
+  console.log(y.toFixed(2))
+
+  console.log(Math.round(x+y))
+  console.log(Math.pow(4,3))
+  console.log(Math.sqrt(Math.pow(4,3)))
+  console.log(Math.abs(Math.sqrt(Math.pow(3,2))-15.6))
+
+  console.log(Math.ceil(x+y))
+  console.log(Math.floor(x+y))
+  console.log(Math.sin(30))
+  console.log(Math.cos(60))
+
+  console.log(Math.min(Math.pow(4,3),-5,88,Math.round(100.03)))
+  console.log(Math.max(Math.pow(4,3),-5,88,Math.round(100.03)))
+
+  console.log(Math.random())
+
+  console.log(Math.PI* Math.pow(100,2))
+
+  let yzm = ''
+  let yzmHtml = ''
+  const colors = ['#e74c3c', '#3498db', '#2ecc71', '#f39c12', '#9b59b6', '#1abc9c']
+
+  for (var i = 0; i < 4; i++) {
+    let num = Math.floor(Math.random() * 10)
+    yzm += num
+
+    // 随机颜色
+    let color = colors[Math.floor(Math.random() * colors.length)]
+    // 随机倾斜角度（-25度 到 25度）
+    let angle = Math.floor(Math.random() * 51) - 25
+
+    // 用 span 包裹每个数字，设置独立样式（inline-block 才能让旋转生效）
+    yzmHtml += `<span style="color:${color}; display:inline-block; transform:rotate(${angle}deg); font-size:28px; font-weight:bold; margin:0 6px;">${num}</span>`
+  }
+
+  document.getElementById('yzm').innerHTML = yzmHtml
+  console.log(yzm)
+
+</script>
+</body>
+</html>

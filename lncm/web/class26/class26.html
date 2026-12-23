@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+  <style>
+    p{
+      width: 60px;
+      height: 30px;
+      border: 1px solid #999;
+      font-size: 22px;
+      text-align: center;
+      line-height: 30px;
+    }
+  </style>
+</head>
+<body>
+<p id="yzm"></p>
+<script>
+  let x = 3.14
+  let y = 9.345
+  console.log(x.toString())
+  console.log(x.toFixed(0))
+  console.log(y.toFixed(2))
+
+  console.log(Math.round(x+y))
+  console.log(Math.pow(4,3))
+  console.log(Math.sqrt(Math.pow(4,3)))
+  console.log(Math.abs(Math.sqrt(Math.pow(3,2))-15.6))
+
+  console.log(Math.ceil(x+y))
+  console.log(Math.floor(x+y))
+  console.log(Math.sin(30))
+  console.log(Math.cos(60))
+
+  console.log(Math.min(Math.pow(4,3),-5,88,Math.round(100.03)))
+  console.log(Math.max(Math.pow(4,3),-5,88,Math.round(100.03)))
+
+  console.log(Math.random())
+
+  console.log(Math.PI* Math.pow(100,2))
+
+  let yzm = ''
+  for (var i = 0;i<4; i++){
+    yzm += Math.floor(Math.random()*10)
+  }
+  document.getElementById('yzm').innerText = yzm
+    console.log(yzm)
+
+</script>
+</body>
+</html>
