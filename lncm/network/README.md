@@ -29,8 +29,9 @@
 | 23 | 2026-12-15（周二） | [实践：RIPv2、VLSM 变长子网与 Debug 实测](class23/class23.md) | 实践课 | [PDF](class23/计算机网络笔记-第二十三课.pdf) |
 | 24 | 2026-12-17（周四） | [实践：RIPv2 与静态/浮动路由协同配置](class24/class24.md) | 实践课 | [PDF](class24/计算机网络笔记-第二十四课.pdf) |
 | 25 | 2026-12-22（周二） | [实践：OSPF 单区域与多区域动态路由配置](class25/class25.md) | 实践课 | [PDF](class25/计算机网络笔记-第二十五课.pdf) |
+| 26 | 2026-12-24（周四） | [实践：BGP 边界网关协议原理与 iBGP 全网实测](class26/class26.md) | 实践课 | [PDF](class26/计算机网络笔记-第二十六课.pdf) |
 
 ## 期末复习专题
 
-- [期末复习总纲与应试指南（第 1–25 课）](final-review/期末复习总纲.md)
-- [交互引导式期末复习 Web（含 4 个模拟器与 18 道真题）](final-review/index.html)
+- [期末复习总纲与应试指南（第 1–26 课）](final-review/期末复习总纲.md)
+- [交互引导式期末复习 Web（含 4 个模拟器与 20 道真题）](final-review/index.html)

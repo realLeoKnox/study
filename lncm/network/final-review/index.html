@@ -363,7 +363,7 @@
 <header class="topbar">
   <div class="brand">
     <h1>计算机网络 · 期末交互引导式复习平台</h1>
-    <p>覆盖第 1–25 课核心纲要 · 老师口径纠偏 · 4 个互动模拟器 · 18 道高频真题</p>
+    <p>覆盖第 1–26 课核心纲要 · 老师口径纠偏 · 4 个互动模拟器 · 20 道高频真题</p>
   </div>
   <nav class="nav-tabs" role="tablist">
     <button class="tab-btn active" data-view="guided">1. 引导式复习</button>
@@ -438,7 +438,16 @@ ospf 1 router-id 1.1.1.1
 display ospf peer brief       # 看邻居是否 Full
 display ospf lsdb             # 1类Router / 2类Network / 3类Sum-Net(多区域)
 
-# 5. 查看与调试（看完必关！）
+# 5. BGP（第 26 课）
+bgp 100
+ router-id 1.1.1.1
+ peer 2.2.2.2 as-number 100
+ peer 2.2.2.2 connect-interface LoopBack0  # Loopback建邻必写！
+ ipv4-family unicast
+  import-route ospf 1
+display bgp peer / routing-table
+
+# 6. 查看与调试（看完必关！）
 display ip routing-table
 display rip 1 neighbor / route
 terminal monitor &amp; terminal debugging &amp; debugging rip 1
@@ -534,16 +543,16 @@ undo debugging all</pre>
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
-          <h2 style="margin:0;">期末实战刷题闯关（18 题）</h2>
-          <p style="margin:4px 0 0;font-size:13px;color:var(--muted);" id="quizScore">当前得分：0 / 18（点击选项即时批改并显示应试技巧）</p>
+          <h2 style="margin:0;">期末实战刷题闯关（20 题）</h2>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--muted);" id="quizScore">当前得分：0 / 20（点击选项即时批改并显示应试技巧）</p>
         </div>
         <button class="btn secondary" onclick="resetQuiz()">重置错题与得分</button>
       </div>
       <div class="quiz-filter" style="margin-top:12px;">
-        <button class="tab-btn active" onclick="filterQuiz('all', this)">全部 (18)</button>
+        <button class="tab-btn active" onclick="filterQuiz('all', this)">全部 (20)</button>
         <button class="tab-btn" onclick="filterQuiz('concept', this)">概念与纠偏 (6)</button>
         <button class="tab-btn" onclick="filterQuiz('calc', this)">子网与分片计算 (5)</button>
-        <button class="tab-btn" onclick="filterQuiz('lab', this)">路由与排错实操 (7)</button>
+        <button class="tab-btn" onclick="filterQuiz('lab', this)">路由与排错实操 (9)</button>
       </div>
     </div>
     <div id="quizContainer"></div>
@@ -674,11 +683,11 @@ const modules = [
   },
   {
     id: 5,
-    title: "模块 6：ARP、RIPv2 与 OSPF",
-    sub: "第 18–25 课 · eNSP 综合压轴",
+    title: "模块 6：ARP、RIPv2、OSPF 与 BGP",
+    sub: "第 18–26 课 · eNSP 综合压轴",
     html: `
       <div class="card">
-        <h2>模块 6：ARP 抓包、RIPv2 与 OSPF 综合（第 18–25 课）</h2>
+        <h2>模块 6：ARP 抓包、RIPv2、OSPF 与 BGP（第 18–26 课）</h2>
         <div class="callout warn">
           <strong class="tag">华为 VRP 选路铁律（必考压轴）</strong><br/>
           选路顺序：<strong>① 最长掩码匹配 → ② 优先级 Preference（小优先） → ③ 度量 Metric（小优先）</strong>。<br/>
@@ -690,6 +699,7 @@ const modules = [
           <li><strong>RIPv1 vs RIPv2</strong>：v1 广播 <code>255.255.255.255</code>、无掩码、强制自动汇总（<code>4/5/3</code> 不对称）；v2 组播 <strong><code>224.0.0.9</code></strong>、携带掩码支持 VLSM、<strong><code>undo summary</code></strong>、<strong><code>silent-interface</code></strong>（定时器到期零发包）、<strong><code>default-route originate</code></strong> 注入默认路由。</li>
           <li><strong>eNSP <code>ttl</code> 判路</strong>：初始 TTL=255，经过 3 台路由器（<code>R1→R2→R4</code>）实测为 <code>ttl=252</code>；切到 2 跳备份链路（<code>R1→R3</code>）变为 <code>ttl=253</code>。</li>
           <li><strong>OSPF 单区域与多区域（第 25 课）</strong>：默认 <code>Pre=10</code>，<code>network</code> 后跟<strong>反掩码</strong>（如 <code>0.0.0.255</code>）；全区域 LSDB 同步 1 类 <code>Router</code> + 2 类 <code>Network</code>（DR 接口 IP），多区域经 ABR 生成 3 类 <code>Sum-Net</code>。</li>
+          <li><strong>BGP 边界网关（第 26 课）</strong>：基于 <strong>TCP 179</strong>（<code>Keepalive 60s / Hold 180s</code>），私有 AS <code>64512–65534</code>；Loopback 建邻必写 <code>connect-interface LoopBack0</code>；<code>Active</code> 是 TCP 失败重试态，不是正常活动。</li>
         </ul>
       </div>`
   }
@@ -726,7 +736,9 @@ const quizData = [
   { cat: "lab", type: "协同", q: "实验十一中，边界路由器 R2 已经配好去外网的静态默认路由，用哪句命令能自动把默认路由下发给内网 R1 和 R3？", opts: ["network 0.0.0.0", "default-route originate", "silent-interface all", "undo summary"], ans: 1, exp: "第 24 课核心命令：在 R2 的 rip 1 视图下配置 default-route originate，即可向 RIP 域注入 0.0.0.0/0。" },
   { cat: "lab", type: "排错", q: "eNSP 中 PC1 ping Server1 收到 ttl=252 的回显，而断掉主路切到 R1→R3 备份斜边后 PC1 ping PC2，预期 ttl 变为？", opts: ["251", "252", "253", "255"], ans: 2, exp: "第 24 课实测推理：eNSP 主机初始 TTL=255。经 3 台路由（R1→R2→R3）减 3 得 252；切到斜边仅经 2 台路由（R1→R3）减 2 得 253。" },
   { cat: "lab", type: "OSPF", q: "在华为 OSPF 中宣告 192.168.2.0/24 网段进入 Area 0，正确的命令写法是？", opts: ["network 192.168.2.0", "network 192.168.2.0 255.255.255.0", "network 192.168.2.0 0.0.0.255", "ip route-static 192.168.2.0 24"], ans: 2, exp: "第 25 课高频坑：RIP 不带掩码，静态写正掩码，OSPF 必须写反掩码（通配符掩码 0.0.0.255）。" },
-  { cat: "lab", type: "OSPF", q: "执行 display ospf lsdb 时看到除了 Router 和 Network 外还出现了 Sum-Net，这说明什么？", opts: ["仍处于单区域", "进入了多区域，Sum-Net 为 ABR 产生的 3 类 LSA", "发生了路由环路", "OSPF 邻居卡在 ExStart"], ans: 1, exp: "第 25 课实测结论：单区域只有 1 类 Router 和 2 类 Network；多区域（如 Area 18/0/36）下 ABR 会生成 3 类 Sum-Net 跨区传递路由。" }
+  { cat: "lab", type: "OSPF", q: "执行 display ospf lsdb 时看到除了 Router 和 Network 外还出现了 Sum-Net，这说明什么？", opts: ["仍处于单区域", "进入了多区域，Sum-Net 为 ABR 产生的 3 类 LSA", "发生了路由环路", "OSPF 邻居卡在 ExStart"], ans: 1, exp: "第 25 课实测结论：单区域只有 1 类 Router 和 2 类 Network；多区域（如 Area 18/0/36）下 ABR 会生成 3 类 Sum-Net 跨区传递路由。" },
+  { cat: "lab", type: "BGP", q: "执行 display bgp peer 时发现邻居状态一直停在 Active，最合理的解释是？", opts: ["邻居已经正常激活可转发", "TCP 179 建连失败正在重试（如路由不可达或漏配 connect-interface LoopBack0）", "两端 AS 号冲突导致 OPEN 失败", "BGP 已收到全部路由"], ans: 1, exp: "第 26 课核心坑：Active 不是正在活动！它表示 TCP 179 建连失败、正在重试（AS/RID 冲突会卡在 OpenSent）。" },
+  { cat: "lab", type: "BGP", q: "BGP 协议报文承载在传输层的哪个协议与端口之上？", opts: ["UDP 520", "IP 协议号 89", "TCP 179", "UDP 179"], ans: 2, exp: "第 26 课实测验证：RIP 用 UDP 520，OSPF 封装在 IP 协议号 89，BGP 基于 TCP 179 端口建立单播会话。" }
 ];
 
 // ================= STATE & NAVIGATION =================

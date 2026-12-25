@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="196" viewBox="0 0 720 196" role="img">
+  <rect width="720" height="196" fill="#ffffff"/>
+
+  <text x="16" y="20" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" font-weight="700" fill="#176779">BGP 路由表实测解码：为什么条数是 14 / 21 / 21 / 14，且 Active Routes = 0？</text>
+
+  <!-- Left: Route Count Formula -->
+  <rect x="16" y="30" width="336" height="106" rx="6" fill="#f5f9fa" stroke="#176779" stroke-width="1.3"/>
+  <text x="28" y="49" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.2" font-weight="700" fill="#176779">7 个全网前缀 ×（1 本地引入 + k 个邻居）</text>
+  <text x="28" y="69" font-family="SF Mono, Menlo, monospace" font-size="8.6" fill="#20323b">前缀：1.1.1.1~4.4.4.4/32 + 192.168.1~3.0 (共7条)</text>
+  <text x="28" y="89" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9.2" fill="#20323b">• R1 / R4（各 1 个 iBGP 邻居）：7 × (1+1) = 14 条</text>
+  <text x="28" y="108" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9.2" fill="#20323b">• R2 / R3（各 2 个 iBGP 邻居）：7 × (1+2) = 21 条</text>
+  <text x="28" y="126" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9" fill="#8f2d21">• iBGP 水平分割：从 R1 收来的不会转给 R3，靠各自引入补齐</text>
+
+  <!-- Right: Symbols & Priority -->
+  <rect x="368" y="30" width="336" height="106" rx="6" fill="#fcfaf5" stroke="#b59f6a" stroke-width="1.3"/>
+  <text x="380" y="49" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.2" font-weight="700" fill="#6b5827">BGP 表标记与优先级（Pre 255 vs OSPF 10）</text>
+  <text x="380" y="69" font-family="SF Mono, Menlo, monospace" font-size="8.6" fill="#20323b">*&gt; (valid + best)  |  * i (iBGP学到, LocPrf=100)</text>
+  <text x="380" y="89" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9.2" fill="#20323b">• NextHop 0.0.0.0 胜出为 *&gt;；Origin 为 ?（import 引入）</text>
+  <text x="380" y="108" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9.2" fill="#20323b">• Received active routes total: 0 并非故障！</text>
+  <text x="380" y="126" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9" fill="#8f2d21">• 原因：OSPF Pre=10 &lt; iBGP Pre=255，全局表由 OSPF 胜出</text>
+
+  <!-- Bottom Banner -->
+  <rect x="16" y="146" width="688" height="40" rx="5" fill="#edf4f5" stroke="#94b2ba"/>
+  <text x="360" y="164" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9.6" font-weight="700" fill="#176779">“BGP 表里有，全局路由表不选它”：在本实验是因为 OSPF 优先级更高；在生产网也可能是下一跳不可达</text>
+  <text x="360" y="179" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="8.4" fill="#20323b">Origin 属性三符号：i = IGP(network 宣告) · e = EGP(历史) · ? = incomplete(import-route 引入)</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="206" viewBox="0 0 720 206" role="img">
+  <rect width="720" height="206" fill="#ffffff"/>
+
+  <text x="16" y="20" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" font-weight="700" fill="#176779">BGP 6 状态机与排错定位：Active 不是“正常活动”，而是“TCP 失败重试”</text>
+
+  <!-- Top Row: Idle -> Connect -> Active -->
+  <rect x="20" y="34" width="136" height="44" rx="6" fill="#f5f9fa" stroke="#94b2ba" stroke-width="1.3"/>
+  <text x="88" y="53" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="10.2" font-weight="700" fill="#20323b">1. Idle</text>
+  <text x="88" y="69" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8.5" fill="#51626c">初始态，等启动/路由</text>
+
+  <line x1="156" y1="56" x2="196" y2="56" stroke="#176779" stroke-width="1.8"/>
+  <polygon points="192,52 200,56 192,60" fill="#176779"/>
+
+  <rect x="200" y="34" width="150" height="44" rx="6" fill="#f5f9fa" stroke="#176779" stroke-width="1.4"/>
+  <text x="275" y="53" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="10.2" font-weight="700" fill="#176779">2. Connect</text>
+  <text x="275" y="69" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8.5" fill="#51626c">发起 TCP 179 连接</text>
+
+  <line x1="350" y1="56" x2="394" y2="56" stroke="#b44032" stroke-width="1.8"/>
+  <polygon points="390,52 398,56 390,60" fill="#b44032"/>
+  <text x="374" y="49" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="7.8" fill="#8f2d21">失败</text>
+
+  <rect x="398" y="34" width="302" height="44" rx="6" fill="#fdf2f0" stroke="#b44032" stroke-width="1.6"/>
+  <text x="549" y="52" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="10.2" font-weight="700" fill="#8f2d21">3. Active（常见故障态！）</text>
+  <text x="549" y="69" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8.4" fill="#8f2d21">TCP 失败重试：查路由不可达 / 漏配 connect-interface LoopBack0</text>
+
+  <!-- Down Arrow from Connect to OpenSent -->
+  <line x1="275" y1="78" x2="275" y2="104" stroke="#176779" stroke-width="1.8"/>
+  <polygon points="271,100 275,108 279,100" fill="#176779"/>
+  <text x="325" y="95" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8" fill="#176779">TCP 179 建连成功，发 OPEN</text>
+
+  <!-- Bottom Row: OpenSent -> OpenConfirm -> Established -->
+  <rect x="20" y="108" width="204" height="46" rx="6" fill="#fcfaf5" stroke="#b59f6a" stroke-width="1.4"/>
+  <text x="122" y="126" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="10.2" font-weight="700" fill="#6b5827">4. OpenSent</text>
+  <text x="122" y="143" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8.3" fill="#20323b">TCP 已通，等对方 OPEN（卡此查 AS/RID）</text>
+
+  <line x1="224" y1="131" x2="254" y2="131" stroke="#176779" stroke-width="1.8"/>
+  <polygon points="250,127 258,131 250,135" fill="#176779"/>
+
+  <rect x="258" y="108" width="204" height="46" rx="6" fill="#f5f9fa" stroke="#94b2ba" stroke-width="1.4"/>
+  <text x="360" y="126" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="10.2" font-weight="700" fill="#176779">5. OpenConfirm</text>
+  <text x="360" y="143" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8.3" fill="#20323b">收到对方 OPEN，互发 Keepalive 确认</text>
+
+  <line x1="462" y1="131" x2="492" y2="131" stroke="#1d6b47" stroke-width="1.8"/>
+  <polygon points="488,127 496,131 488,135" fill="#1d6b47"/>
+
+  <rect x="496" y="108" width="204" height="46" rx="6" fill="#e6f2ef" stroke="#176779" stroke-width="1.8"/>
+  <text x="598" y="126" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="10.2" font-weight="700" fill="#176779">6. Established（正常）</text>
+  <text x="598" y="143" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8.3" fill="#20323b">邻居建好，可发 Update 交换路由</text>
+
+  <!-- Bottom Timers -->
+  <rect x="20" y="164" width="680" height="32" rx="5" fill="#f5f8f9" stroke="#94b2ba"/>
+  <text x="360" y="184" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9.2" font-weight="700" fill="#20323b">实测计时器：Keepalive = 60 sec（保活）｜ Hold Time = 180 sec（超时断邻）｜ 任一阶段收到 Notification 回 Idle</text>
+</svg>
