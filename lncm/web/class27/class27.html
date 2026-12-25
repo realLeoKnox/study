@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+</head>
+<body>
+<p id="shizhong"></p>
+<p>
+  <input type="button" value="暂停" onclick="pause()">
+  <input type="button" value="继续" onclick="start()">
+</p>
+<script>
+  function pause() {
+    clearInterval(s1)
+  }
+  function start() {
+    clearInterval(s1)
+    s1 = setInterval(clock, 1000)
+  }
+
+  function clock(){
+    let now = new Date();
+    console.log(now.toLocaleString());
+    document.getElementById('shizhong').innerText = now.toLocaleString()
+  }
+
+  let s1 = setInterval(clock, 1000)
+
+
+
+  let score_arr = [87,66,53,92,71,36,8,19,98,41]
+  let sum = 0
+  for (var i = 0; i < score_arr.length; i++) {
+    sum += score_arr[i]
+  }
+  console.log("所有同学的总分是:"+ sum)
+
+  console.log("所有同学的平均分是"+Math.round(sum / score_arr.length))
+
+  let bz = 0
+  for (var i = 0; i < score_arr.length; i++) {
+    if (score_arr[i] > bz){
+      bz = score_arr[i]
+    }
+  }
+  console.log("所有同学的最高分是:"+ bz)
+
+  let zd = score_arr[0]
+  for (let i = 1; i < score_arr.length; i++) {
+    if (score_arr[i] < zd) {
+      zd = score_arr[i]
+    }
+  }
+  console.log("所有同学的最低分是:" + zd)
+</script>
+
+</body>
+</html>

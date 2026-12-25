@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Web 前端期末交互引导复习站（Class 1–26）</title>
+  <title>Web 前端期末交互引导复习站（Class 1–27）</title>
   <style>
     :root {
       --bg: #f6f4ef;
@@ -606,7 +606,7 @@
       <div class="header-row">
         <div class="brand">
           <h1>Web 前端期末交互引导复习站</h1>
-          <p>覆盖 Class 1–26 全考点 · 闯关引导 + 五大应试专栏 + 26 题实战刷题 + 错题复盘（离线单文件版）</p>
+          <p>覆盖 Class 1–27 全考点 · 闯关引导 + 五大应试专栏 + 28 题实战刷题 + 错题复盘（离线单文件版）</p>
         </div>
         <div class="stats-bar">
           <span class="stat-pill">关卡进度：<strong id="stat-stages">0/6</strong></span>
@@ -656,8 +656,8 @@
         <button class="subtab-btn active" data-clinic="calc" type="button">盒模型 & 背景速算器</button>
         <button class="subtab-btn" data-clinic="traps" type="button">读代码写输出陷阱</button>
         <button class="subtab-btn" data-clinic="bugs" type="button">代码改错找茬诊所</button>
-        <button class="subtab-btn" data-clinic="skeletons" type="button">8 套必背大题骨架（可默写）</button>
-        <button class="subtab-btn" data-clinic="mantras" type="button">考场 18 条抢分口诀</button>
+        <button class="subtab-btn" data-clinic="skeletons" type="button">9 套必背大题骨架（可默写）</button>
+        <button class="subtab-btn" data-clinic="mantras" type="button">考场 19 条抢分口诀</button>
       </div>
       <div id="clinic-content"></div>
     </section>
@@ -667,20 +667,20 @@
       <div class="card">
         <div class="flex-between">
           <div>
-            <h2 style="margin-bottom: 4px;">期末实战题库（26 题全覆盖）</h2>
+            <h2 style="margin-bottom: 4px;">期末实战题库（28 题全覆盖）</h2>
             <div class="muted">选择分类逐题练习，或开启“10 题随机模拟考”；答错自动收入错题本。</div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn btn-primary" id="btn-mock-exam" type="button">开始 10 题模拟小测</button>
-            <button class="btn" id="btn-show-all-quiz" type="button">恢复全部 26 题</button>
+            <button class="btn" id="btn-show-all-quiz" type="button">恢复全部 28 题</button>
           </div>
         </div>
         <div class="subtabs" id="quiz-filters" style="margin-top: 12px; margin-bottom: 0;">
-          <button class="subtab-btn active" data-cat="all" type="button">全部 (26)</button>
+          <button class="subtab-btn active" data-cat="all" type="button">全部 (28)</button>
           <button class="subtab-btn" data-cat="html" type="button">HTML (Class 1–8)</button>
           <button class="subtab-btn" data-cat="css" type="button">CSS (Class 9–15)</button>
           <button class="subtab-btn" data-cat="js-core" type="button">JS 基础与流程 (Class 16–22)</button>
-          <button class="subtab-btn" data-cat="js-obj" type="button">内置对象 (Class 23–26)</button>
+          <button class="subtab-btn" data-cat="js-obj" type="button">对象与定时 (Class 23–27)</button>
         </div>
       </div>
       <div id="quiz-summary"></div>
@@ -824,21 +824,21 @@
       {
         id: "s6",
         num: "第 6 关",
-        range: "Class 25–26 + 综合",
-        title: "内置对象 Date、Math 与期末综合大题",
-        goal: "死记 Date 两个 0、倒计时毫秒换算，以及 Math 取整/随机整数与四位彩色验证码。",
+        range: "Class 25–27 + 综合",
+        title: "Date、Math、window 定时与综合大题",
+        goal: "死记 Date 两个 0、Math 取整/随机验证码，以及 window 定时器/超时器与数组统计综合。",
         points: [
-          { t: "Date 创建与 get*/set*", d: "<code>new Date(y, m, d)</code> 月份是 <code>0–11</code>（单数字会被当毫秒数）；<code>getMonth()</code> 0–11（显示+1）、<code>getDate()</code> 几号 1–31、<code>getDay()</code> 星期 0–6（0=周日）、<code>getTime()</code> 毫秒时间戳；<code>set*</code> 直接改原对象，无 <code>setDay()</code>。" },
-          { t: "春节倒计时公式", d: "<code>diff = target - new Date().getTime()</code>：天 <code>Math.floor(diff/86400000)</code>、时 <code>Math.floor((diff/3600000)%24)</code>、分 <code>Math.floor((diff/60000)%60)</code>、秒 <code>Math.floor((diff/1000)%60)</code>，配合 <code>setInterval(fn, 1000)</code>。" },
-          { t: "Math 数学对象与数字方法", d: "<strong>不用 new</strong>，直接调用 <code>Math.PI</code>、<code>round</code>（四舍五入）、<code>ceil</code>（向上取整，非 ceiling）、<code>floor</code>（向下取整）、<code>pow</code>、<code>sqrt</code>、<code>abs</code>、<code>min/max</code>；<code>sin/cos</code> 传<strong>弧度</strong>（<code>角度 * Math.PI / 180</code>）；数字用 <code>toFixed(n)</code> 返字符串。" },
-          { t: "Math.random 与四位验证码", d: "<code>Math.random()</code> 返 <code>[0, 1)</code>；<code>[min, max]</code> 随机整数：<code>Math.floor(Math.random()*(max-min+1))+min</code>；彩色倾斜验证码用 <code>yzm=\"\"</code> 拼接、<code>&lt;span style=\"display:inline-block; transform:rotate(...deg)\"&gt;</code> 与 <code>innerHTML</code>。" }
+          { t: "Date 与倒计时（Class 25）", d: "<code>new Date(y, m, d)</code> 月份 <code>0–11</code>（单数字为毫秒数）；<code>getMonth()</code> 0–11（显示+1）、<code>getDate()</code> 几号、<code>getDay()</code> 星期（0=周日）、<code>getTime()</code> 毫秒戳，无 <code>setDay()</code>。倒计时按 <code>86400000 / 3600000 / 60000 / 1000</code> 换算。" },
+          { t: "Math 与四位验证码（Class 26）", d: "<strong>不用 new</strong>，掌握 <code>round/ceil/floor/pow/sqrt/abs/min/max</code> 与弧度制 <code>sin/cos</code>；<code>[min, max]</code> 随机整数：<code>Math.floor(Math.random()*(max-min+1))+min</code>；彩色旋转验证码需 <code>yzm=\"\"</code>、<code>display:inline-block</code> 与 <code>innerHTML</code>。" },
+          { t: "window 定时器与超时器（Class 27）", d: "<code>setInterval(fn, ms)</code> 按周期<strong>重复执行</strong>，<code>clearInterval(id)</code> 取消；<code>setTimeout(fn, ms)</code> 延迟后<strong>只执行 1 次</strong>，<code>clearTimeout(id)</code> 取消。传已有函数名<strong>不加括号 <code>()</code></strong>。" },
+          { t: "动态时钟防叠加 + 数组统计（Class 27）", d: "时钟「继续」前先 <code>clearInterval(s1)</code> 再 <code>setInterval(clock, 1000)</code> 防连点叠加；数组统计求总分、<code>Math.round</code> 平均分及最值时，<strong>最大/最小值初值取 <code>arr[0]</code></strong>（最低分绝不能初值写 0）。" }
         ],
         pitfalls: [
-          "<code>new Date(1949, 9, 1)</code> 是 10 月 1 日；<code>new Date(2026)</code> 是 1970-01-01 加 2026 毫秒！",
-          "<code>new Math()</code> 和 <code>Math.ceiling()</code> 都会报错；<code>Math.sin(30)</code> 算的是 30 弧度不是 30°。",
-          "四位验证码中 <code>&lt;span&gt;</code> 不加 <code>display: inline-block</code> 则 <code>transform: rotate()</code> 不生效！"
+          "<code>new Date(1949, 9, 1)</code> 是 10 月 1 日；<code>new Math()</code> 和 <code>Math.ceiling()</code> 都会报错；<code>&lt;span&gt;</code> 旋转必加 <code>display: inline-block</code>。",
+          "<code>setInterval(clock(), 1000)</code> 误加括号会立刻执行一次且定时失效；连续点「继续」前不先 <code>clearInterval(s1)</code> 会叠加多个定时器关不掉！",
+          "数组求最低分把初值错写成 <code>0</code> 会导致正数数组结果恒为 <code>0</code>，必须用 <code>arr[0]</code> 作初值。"
         ],
-        checkIds: ["q22", "q25", "q26"]
+        checkIds: ["q22", "q25", "q27"]
       }
     ];
 
@@ -908,6 +908,12 @@
         code: `let s = 3.14 + 9.345; // 12.485\nconsole.log(Math.round(s), Math.ceil(s), Math.floor(s));\nconsole.log(typeof (9.345).toFixed(2));`,
         answer: '12 13 12；"string"',
         explain: "12.485 四舍五入得 12、向上取整 ceil 得 13、向下取整 floor 得 12；toFixed(n) 返回的是字符串！"
+      },
+      {
+        id: "t12", title: "setInterval 误加括号 & setTimeout 次数（Class 27）",
+        code: `function tick() { console.log("A"); }\nsetInterval(tick(), 1000);\nsetTimeout(tick, 2000);`,
+        answer: '立即输出一次 "A" 后不再循环；2 秒后再输出一次 "A" 结束',
+        explain: "setInterval(tick(), 1000) 会立刻执行 tick() 并把返回值 undefined 交给定时器导致定时失效（正确应写 tick 不加括号）；setTimeout 延迟 2000ms 后只执行 1 次。"
       }
     ];
 
@@ -1102,6 +1108,22 @@
           `}`,
           `document.getElementById("yzm").[[innerHTML]] = yzmHtml;`
         ]
+      },
+      {
+        title: "骨架 9：动态时钟（暂停/继续防叠加）+ 数组统计（Class 27）",
+        lines: [
+          `function pause() { [[clearInterval]](s1); }`,
+          `function start() {`,
+          `  [[clearInterval]](s1); // 先清旧定时器防叠加`,
+          `  s1 = [[setInterval]]([[clock]], 1000);`,
+          `}`,
+          `function clock() {`,
+          `  document.getElementById("shizhong").innerText = new Date().toLocaleString();`,
+          `}`,
+          `let s1 = setInterval(clock, 1000);`,
+          `let min = [[arr[0]]]; // 求最值初值取首项`,
+          `for (let i = 1; i < arr.length; i++) if (arr[i] < min) min = arr[i];`
+        ]
       }
     ];
 
@@ -1123,7 +1145,8 @@
       "内置对象改不改原值：String 全不改；Array 中 push/pop/shift/unshift/reverse/splice/sort 会改原数组。",
       "Date 牢记两个 0：月份 0–11（显示+1），星期 0–6（周日是 0）；getDate 是几号、getDay 是星期。",
       "Math 不用 new 直接调：round 四舍五入、ceil 向上（非 ceiling）、floor 向下，sin/cos 用弧度。",
-      "随机整数与验证码：[min, max] 用 Math.floor(Math.random()*(max-min+1))+min；span 旋转必配 display:inline-block。"
+      "随机整数与验证码：[min, max] 用 Math.floor(Math.random()*(max-min+1))+min；span 旋转必配 display:inline-block。",
+      "window 定时与数组最值：setInterval 循环、setTimeout 单次，传函数名不加 ()，重启先 clearInterval 防叠加；数组求最值初值取 arr[0]。"
     ];
 
     const QUIZ = [
@@ -1159,7 +1182,9 @@
       { id: "q23", cat: "js-obj", tag: "Date · Class 25", stem: "关于 Date 对象的 getDate()、getDay() 与 new Date(2026)，说法正确的是？", opts: ["getDay() 返回 1–31 表示几号", "getDay() 返回 0 表示星期一", "getDate() 返回几号（1–31），getDay() 返回星期几（0 表示周日）", "new Date(2026) 创建的是 2026 年 1 月 1 日"], ans: 2, exp: "getDate 取几号（1–31），getDay 取星期（0–6，0 是周日）；new Date(2026) 只传 1 个数字会被当成 1970-01-01 起的 2026 毫秒。" },
       { id: "q24", cat: "js-obj", tag: "Date · Class 25", stem: "已知目标时间与当前时间相差 diff 毫秒，计算倒计时中“剩余小时数（0–23）”的正确表达式是？", opts: ["Math.floor(diff / (1000 * 60 * 60))", "Math.floor((diff / (1000 * 60 * 60)) % 24)", "Math.floor((diff / (1000 * 60)) % 60)", "Math.floor((diff / 1000) % 24)"], ans: 1, exp: "diff / (1000 * 60 * 60) 得总小时数，再 % 24 去掉整天数部分，最后 Math.floor() 向下取整。" },
       { id: "q25", cat: "js-obj", tag: "Math · Class 26", stem: "关于 Math 对象，下列说法完全正确的是？", opts: ["使用前必须先 let m = new Math()", "Math.ceiling(6.4) 的结果是 7", "Math.ceil(12.485) 得 13，Math.floor(12.485) 得 12，Math.round(12.485) 得 12", "Math.sin(90) 的返回值是 1"], ans: 2, exp: "Math 无需 new 直接用；向上取整方法名是 Math.ceil()；三角函数传弧度，90° 应写 Math.sin(90 * Math.PI / 180)。" },
-      { id: "q26", cat: "js-obj", tag: "Math · Class 26", stem: "要生成 -25 到 25（包含两端，共 51 个整数）的随机旋转角度，下列写法正确的是？", opts: ["Math.random() * 51 - 25", "Math.floor(Math.random() * 51) - 25", "Math.ceil(Math.random() * 50) - 25", "Math.floor(Math.random() * 50) - 25"], ans: 1, exp: "闭区间 [min, max] 通用公式：Math.floor(Math.random() * (max - min + 1)) + min，即 Math.floor(Math.random() * 51) - 25。" }
+      { id: "q26", cat: "js-obj", tag: "Math · Class 26", stem: "要生成 -25 到 25（包含两端，共 51 个整数）的随机旋转角度，下列写法正确的是？", opts: ["Math.random() * 51 - 25", "Math.floor(Math.random() * 51) - 25", "Math.ceil(Math.random() * 50) - 25", "Math.floor(Math.random() * 50) - 25"], ans: 1, exp: "闭区间 [min, max] 通用公式：Math.floor(Math.random() * (max - min + 1)) + min，即 Math.floor(Math.random() * 51) - 25。" },
+      { id: "q27", cat: "js-obj", tag: "window · Class 27", stem: "在动态时钟的「继续」按钮函数 start() 中，正确且能防止连续点击叠加定时器的写法是？", opts: ["s1 = setInterval(clock(), 1000);", "clearInterval(s1); s1 = setInterval(clock, 1000);", "clearTimeout(s1); s1 = setTimeout(clock, 1000);", "s1 = setInterval(clock, 1);"], ans: 1, exp: "启动前先 clearInterval(s1) 清除旧定时器防止叠加，且传函数名 clock 不能加括号 ()，1 秒是 1000 毫秒。" },
+      { id: "q28", cat: "js-obj", tag: "window / Array · Class 27", stem: "关于 setTimeout() 与数组求最低分（如成绩数组 [87, 66, 53, 8, 98]），下列说法正确的是？", opts: ["setTimeout(fn, 2000) 会每隔 2 秒重复执行一次 fn", "求成绩数组最低分时，把变量初始化为 let min = 0 最安全", "setTimeout(fn, 2000) 延迟 2 秒后只执行 1 次；求最低分应初始化为 arr[0]", "取消 setTimeout 设置的超时器必须调用 clearInterval()"], ans: 2, exp: "setTimeout 只执行 1 次（用 clearTimeout 取消）；数组求最低分若初始化为 0，所有正数都比 0 大会错得 0，必须取 arr[0]。" }
     ];
 
     const CHEATSHEET = [
@@ -1180,7 +1205,9 @@
       { mod: "Date", pair: "getDate() vs getDay()", diff: "getDate() 返回几号（1–31）；getDay() 返回星期几（0–6，0 表示星期日）。", tip: "Date 几号，Day 星期（周日是 0）" },
       { mod: "Date", pair: "数字月份 vs 字符串月份", diff: "new Date(1949, 9, 1) 月份 0–11（9=10月）；new Date(\"2027-02-05\") 字符串月份正常 1–12。", tip: "数字月从 0 起，字符串月从 1 起" },
       { mod: "Math", pair: "round vs ceil vs floor", diff: "Math.round() 四舍五入；Math.ceil() 向上取整（天花板，非 ceiling）；Math.floor() 向下取整（地板）。", tip: "ceil 天花板向上，floor 地板向下" },
-      { mod: "Math", pair: "Math.random() 随机区间", diff: "Math.random() 返回 [0, 1) 小数（不含 1）；生成 [min, max] 闭区间整数必须乘 (max-min+1) 再 Math.floor + min。", tip: "区间长度是 max-min+1，向下取整" }
+      { mod: "Math", pair: "Math.random() 随机区间", diff: "Math.random() 返回 [0, 1) 小数（不含 1）；生成 [min, max] 闭区间整数必须乘 (max-min+1) 再 Math.floor + min。", tip: "区间长度是 max-min+1，向下取整" },
+      { mod: "window", pair: "setInterval vs setTimeout", diff: "setInterval(fn, ms) 按指定毫秒循环重复执行（配 clearInterval）；setTimeout(fn, ms) 延迟指定毫秒后仅执行 1 次（配 clearTimeout）。", tip: "Interval 循环跑，Timeout 只跑 1 次" },
+      { mod: "window", pair: "setInterval(clock, 1000) vs clock()", diff: "传函数名 clock 是把函数交给定时器按秒调用；误加括号 clock() 会立即执行一次并传入 undefined 导致定时失效。", tip: "定时回调只写函数名，绝不加 ()" }
     ];
 
     // ====================== 2. STATE ======================
@@ -1624,7 +1651,7 @@
           <div class="card">
             <div class="flex-between">
               <div>
-                <h2 style="margin-bottom:4px;">上机 / 编程大题 8 套必背骨架</h2>
+                <h2 style="margin-bottom:4px;">上机 / 编程大题 9 套必背骨架</h2>
                 <div class="muted">打开“挖空默写模式”会把核心考点词盖住，点击单个橙色空位即可偷看答案。</div>
               </div>
               <button class="btn ${state.clozeMode ? "btn-primary" : "btn-amber"}" id="btn-toggle-cloze" type="button">
@@ -1674,7 +1701,7 @@
           <div class="card">
             <div class="flex-between" style="margin-bottom:12px;">
               <div>
-                <h2 style="margin-bottom:4px;">考场 18 条绝杀口诀（逐条勾选背熟）</h2>
+                <h2 style="margin-bottom:4px;">考场 19 条绝杀口诀（逐条勾选背熟）</h2>
                 <div class="muted">已背熟：<strong>${done} / ${MANTRAS.length}</strong> 条</div>
               </div>
               <button class="btn btn-sm" id="btn-check-all-mantras" type="button">全部勾选 / 取消</button>
